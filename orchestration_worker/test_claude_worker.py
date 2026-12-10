@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from datetime import datetime, timezone
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from openpyxl import Workbook as OpenpyxlWorkbook
 
@@ -171,11 +171,23 @@ class WriteTests(unittest.TestCase):
 
     def test_drive_save_refuses_changed_version(self):
         session = Mock()
-        session.get.return_value.json.return_value = {"version": "8", "capabilities": {"canEdit": True}}
+        session.get.return_value.json.return_value = {"md5Checksum": "other", "capabilities": {"canEdit": True}}
         book = cw.Workbook(Mock(session=session))
         with self.assertRaises(cw.StaleWrite):
             book.save(queue([task("A")]), "test")
         session.patch.assert_not_called()
+
+
+class FetchTests(unittest.TestCase):
+    def test_fetch_uses_content_md5_and_retries_reads(self):
+        import hashlib
+        content = workbook_bytes([task("A")])
+        meta = Mock(); meta.json.return_value = {"md5Checksum": hashlib.md5(content).hexdigest(), "capabilities": {"canEdit": True}}
+        torn = Mock(content=b"partial"); good = Mock(content=content)
+        session = Mock(); session.get.side_effect = [meta, torn, meta, good]
+        with patch.object(cw.time, "sleep"):
+            q = cw.Workbook(Mock(session=session)).fetch()
+        self.assertEqual(q.version, hashlib.md5(content).hexdigest())
 
 
 class ResultTests(unittest.TestCase):

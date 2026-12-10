@@ -17,6 +17,7 @@ The controller is the only thing that writes to the workbook.
 """
 
 import argparse
+import hashlib
 import io
 import json
 import os
@@ -24,6 +25,7 @@ import re
 import subprocess
 import sys
 import threading
+import time
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -171,7 +173,7 @@ class Workbook:
 
     def metadata(self):
         response = self.session.get(DRIVE_API + "/files/" + WORKBOOK_FILE_ID, params={
-            "fields": "id,name,version,modifiedTime,trashed,capabilities(canEdit)",
+            "fields": "id,name,md5Checksum,modifiedTime,trashed,capabilities(canEdit)",
             "supportsAllDrives": "true"}, timeout=30)
         response.raise_for_status()
         data = response.json()
@@ -179,26 +181,30 @@ class Workbook:
             raise Stop("Workbook is trashed or not writable by this sign-in")
         return data
 
-    def fetch(self):
-        meta = self.metadata()
-        response = self.session.get(DRIVE_API + "/files/" + WORKBOOK_FILE_ID,
-                                    params={"alt": "media", "supportsAllDrives": "true"}, timeout=60)
-        response.raise_for_status()
-        after = self.metadata()
-        if after["version"] != meta["version"]:
-            raise StaleWrite("Workbook changed during download")
-        return Queue.load(response.content, meta["version"])
+    def fetch(self, attempts=3):
+        """Download a consistent copy. The guard token is the content md5, not Drive's
+        `version`, which also moves on Drive's own post-upload metadata updates."""
+        for attempt in range(attempts):
+            meta = self.metadata()
+            response = self.session.get(DRIVE_API + "/files/" + WORKBOOK_FILE_ID,
+                                        params={"alt": "media", "supportsAllDrives": "true"}, timeout=60)
+            response.raise_for_status()
+            if hashlib.md5(response.content).hexdigest() == meta.get("md5Checksum"):
+                return Queue.load(response.content, meta["md5Checksum"])
+            time.sleep(5 * (attempt + 1))  # reads may be retried; writes never are
+        raise StaleWrite("Workbook kept changing during download")
 
     def save(self, queue, reason):
-        if self.metadata()["version"] != queue.version:
+        if self.metadata().get("md5Checksum") != queue.version:
             raise StaleWrite("Workbook changed since it was read (" + reason + ")")
         buffer = io.BytesIO()
         queue.workbook.save(buffer)
         response = self.session.patch(UPLOAD_API + "/files/" + WORKBOOK_FILE_ID, params={
-            "uploadType": "media", "supportsAllDrives": "true", "fields": "id,version"},
+            "uploadType": "media", "supportsAllDrives": "true", "fields": "id,md5Checksum"},
             data=buffer.getvalue(), headers={"Content-Type": XLSX_MIME}, timeout=120)
         response.raise_for_status()
-        if response.json().get("id") != WORKBOOK_FILE_ID:
+        uploaded = response.json()
+        if uploaded.get("id") != WORKBOOK_FILE_ID or uploaded.get("md5Checksum") != hashlib.md5(buffer.getvalue()).hexdigest():
             raise RuntimeError("Workbook upload readback failed")
         log("workbook_saved", reason=reason)
         # Re-read after publication, as the protocol requires.
