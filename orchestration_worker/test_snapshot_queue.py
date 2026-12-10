@@ -96,10 +96,12 @@ class SnapshotQueueTests(unittest.TestCase):
     def test_update_request_retries_after_conflict(self):
         drive = FakeDrive(workbook_bytes("IN_PROGRESS", queue.QUEUE_OWNER))
         drive.bump_on_metadata_call = {2}  # call 1 = first read, call 2 = pre-upload check
-        queue.complete_request(drive, "REQ-1", {"timestamp": "2026-12-09T16:24:31Z",
-                                                "manifest": {"file_id": "abc"}})
+        queue.complete_request(drive, "REQ-1", {"cutoff_utc": "2026-12-09T16:24:31Z",
+                                                "local_db_path": "C:/snap/x.db", "sha256": "abc",
+                                                "manifest": {"local_path": "C:/snap/manifest.json"}})
         self.assertEqual(drive.row()["status"], "IN_REVIEW")
-        self.assertEqual(drive.row()["manifest_url"], "https://drive.google.com/file/d/abc/view")
+        self.assertEqual(drive.row()["actual_cutoff_utc"], "2026-12-09T16:24:31Z")
+        self.assertEqual(drive.row()["manifest_url"], "C:/snap/manifest.json")
 
     def test_authorization_renewed_after_max_age(self):
         drive = FakeDrive(workbook_bytes())

@@ -226,15 +226,16 @@ def heartbeat_request(client, request_id, stop_event, interval_seconds=HEARTBEAT
 def complete_request(client, request_id, state, now=None):
     now = utc_now(now)
     manifest = state.get("manifest") or {}
-    manifest_url = manifest.get("web_view_link") or (
-        "https://drive.google.com/file/d/" + manifest["file_id"] + "/view"
-        if manifest.get("file_id") else "")
+    # Snapshots stay on this PC, so the "URL" columns hold the local manifest path.
+    manifest_url = manifest.get("local_path") or manifest.get("web_view_link") or ""
     update_request(client, request_id, {
         "status": "IN_REVIEW",
-        "actual_cutoff_utc": state.get("timestamp"),
+        "actual_cutoff_utc": state.get("cutoff_utc") or state.get("timestamp"),
         "manifest_url": manifest_url,
         "report_url": manifest_url,
-        "result_summary": "Verified snapshot archive and manifest uploaded.",
+        "result_summary": ("Verified snapshot kept on this PC (not uploaded): "
+                           + str(state.get("local_db_path") or "") + "; SHA-256 "
+                           + str(state.get("sha256") or "")),
         "finished_at_utc": utc_text(now),
         "updated_at_utc": utc_text(now),
     }, "complete")

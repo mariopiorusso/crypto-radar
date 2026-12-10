@@ -25,63 +25,16 @@ class SnapshotTests(unittest.TestCase):
         self.assertIsNotNone(found)
         self.assertEqual(found[3], "FIRST")
 
-    def test_cleanup_permission_failure_can_resume_without_export(self):
-        from crypto_radar.drive_report import checksums
-        with tempfile.TemporaryDirectory() as temp:
-            directory=Path(temp)
-            name='crypto-radar-analysis-test.zip'
-            names=[name,Path(name).with_suffix('.db').name,'crypto-radar-analysis-test.volume0001-of-0001.zip','manifest.json']
-            for filename in names:
-                (directory/filename).write_bytes(b'fixture')
-            part=dict(filename=names[2],file_id='volume',size=7,sha256=checksums(directory/names[2])[0],md5=checksums(directory/names[2])[1])
-            manifest=dict(filename='manifest.json',file_id='manifest',size=7,sha256=checksums(directory/'manifest.json')[0])
-            client=Mock(folder='folder')
-            remotes={}
-            for entry in [part,manifest]:
-                remotes[entry['file_id']]=dict(id=entry['file_id'],name=entry['filename'],size=7,
-                    md5Checksum=checksums(directory/entry['filename'])[1],parents=['folder'],
-                    mimeType='application/json' if entry is manifest else 'application/zip')
-            client.existing.side_effect=remotes.get
-            state=dict(filename=name,timestamp='fixture',parts=[part],manifest=manifest)
-            original_unlink=Path.unlink
-            def unlink(target,*args,**kwargs):
-                if target.name==name:
-                    raise PermissionError('fixture locked file')
-                return original_unlink(target,*args,**kwargs)
-            with patch.object(Path,'unlink',unlink):
-                action.finish_cleanup(client,directory,state)
-            self.assertEqual(state['cleanup']['status'],'pending')
-            self.assertTrue((directory/name).exists())
-            self.assertFalse((directory/names[1]).exists())
-            action.finish_cleanup(client,directory,state)
-            self.assertEqual(state['cleanup']['status'],'complete')
-            self.assertEqual(state['cleanup']['deleted_bytes'],21)
-            self.assertTrue((directory/'manifest.json').exists())
-            state['parts'][0]['filename']='../source.db'
-            with self.assertRaisesRegex(ValueError,'Unsafe cleanup volume'):
-                action.finish_cleanup(client,directory,state)
-
     def test_legacy_export_state_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)
             directory=root/'orchestration_worker'/'snapshots'/('a'*64)
             directory.mkdir(parents=True)
             (directory/'result.json').write_text(json.dumps(dict(filename='old.zip')))
-            with patch('crypto_radar.drive_report.DriveClient') as factory:
-                factory.return_value.__enter__.return_value.folder='16ERwJgH4ns3IDA0TBzLacHHEKEhFg_qG'
-                with self.assertRaisesRegex(ValueError,'legacy'):
-                    action.create_snapshot(root,'a'*64)
+            with self.assertRaisesRegex(ValueError,'legacy'):
+                action.create_snapshot(root,'a'*64)
 
-    def test_wrong_destination_fails_before_export(self):
-        with tempfile.TemporaryDirectory() as temp:
-            with patch('crypto_radar.drive_report.DriveClient') as factory, \
-                 patch('crypto_radar.analysis_snapshot.export_snapshot') as export:
-                factory.return_value.__enter__.return_value.folder='wrong'
-                with self.assertRaisesRegex(ValueError,'destination'):
-                    action.create_snapshot(Path(temp),'b'*64)
-                export.assert_not_called()
-
-    def test_export_failure_records_no_uploads_and_last_stage(self):
+    def test_export_failure_records_last_stage(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)
             def failed_export(*args,**kwargs):
@@ -89,17 +42,15 @@ class SnapshotTests(unittest.TestCase):
                 raise TimeoutError('fixture deadline')
             with patch('crypto_radar.drive_report.DriveClient') as factory, \
                  patch('crypto_radar.analysis_snapshot.export_snapshot',side_effect=failed_export):
-                client=factory.return_value.__enter__.return_value
-                client.folder='16ERwJgH4ns3IDA0TBzLacHHEKEhFg_qG'
                 with self.assertRaises(TimeoutError):
                     action.create_snapshot(root,'c'*64)
                 directory=root/'orchestration_worker'/'snapshots'/('c'*64)
                 progress=json.loads((directory/'progress.json').read_text())
                 self.assertEqual(progress['failed_stage'],'backup')
-                self.assertFalse(progress['uploads_started'])
+
                 self.assertEqual(progress['last_progress']['restart_indications'],2)
                 self.assertTrue((directory/'progress.jsonl').exists())
-                client.upload.assert_not_called()
+                factory.assert_not_called()  # local-only: Drive is never touched
 
     def test_timeout_kills_child_and_reports_failure(self):
         import subprocess
@@ -122,8 +73,8 @@ class SnapshotTests(unittest.TestCase):
         for text in ('Subject: Re: [CRADAR TASK] SNAPSHOT-001','What is a snapshot?', 'Subject: [CRADAR TASK] delete everything'):
             self.assertFalse(action.requested(text))
 
-    def test_consistent_archive_and_idempotent_upload(self):
-        from crypto_radar.drive_report import checksums
+    def test_local_snapshot_is_verified_kept_and_reused(self):
+        import sqlite3
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)
             (root/'data').mkdir()
@@ -134,44 +85,25 @@ class SnapshotTests(unittest.TestCase):
             with closing(connect(root/'data/crypto_radar.db')) as db:
                 db.commit()
             before=(root/'data/crypto_radar.db').read_bytes()
-            with patch('crypto_radar.drive_report.DriveClient') as client_type, patch('socket.socket.connect',side_effect=AssertionError('offline')):
-                client=client_type.return_value.__enter__.return_value
-                client.folder='16ERwJgH4ns3IDA0TBzLacHHEKEhFg_qG'; client.account='test@example.invalid'
-                client.generate_id.side_effect=['volume1','volume2','manifest']
-                remotes={}
-                client.existing.side_effect=lambda key:remotes.get(key)
-                def upload(file_id,path,sha):
-                    if path.suffix=='.zip':
-                        source=next(path.parent.glob('crypto-radar-analysis-*.db'))
-                        with zipfile.ZipFile(source.with_suffix('.zip')) as z:
-                            self.assertEqual(z.namelist(),[source.name])
-                    remote=dict(id=file_id,name=path.name,md5Checksum=checksums(path)[1],size=path.stat().st_size,
-                                parents=[client.folder],mimeType='application/zip' if path.suffix=='.zip' else 'application/json')
-                    remotes[file_id]=remote
-                    return remote
-                client.upload.side_effect=upload
+            with patch('crypto_radar.drive_report.DriveClient') as drive, \
+                 patch('socket.socket.connect',side_effect=AssertionError('offline')):
                 first=action.create_snapshot(root,'a'*64)
                 second=action.create_snapshot(root,'a'*64)
-                self.assertEqual(first,second)
-                self.assertEqual(client.upload.call_count,3)
-                self.assertEqual(len(first['parts']),2)
-                self.assertTrue(all(p['filename'].endswith('.zip') for p in first['parts']))
-                self.assertTrue(first['success'])
-                self.assertFalse(Path(first['local_zip_path']).exists())
-                self.assertFalse(Path(first['export_metadata']['path']).exists())
-                directory=Path(first['local_zip_path']).parent
-                self.assertFalse(list(directory.glob('*.zip')))
-                self.assertEqual(first['cleanup']['status'],'complete')
-                self.assertEqual(len(first['cleanup']['deleted_files']),4)
-                self.assertTrue((directory/'manifest.json').exists())
-                self.assertTrue((directory/'volumes.json').exists())
-                self.assertEqual(first['exporter'],'crypto_radar.analysis_snapshot')
-                self.assertEqual(first['export_metadata']['integrity_check'],'ok')
-                self.assertTrue(all(p['size'] < 190_000_000 for p in first['parts']))
-                self.assertEqual(first['manifest']['filename'],'manifest.json')
-                self.assertEqual(before,(root/'data/crypto_radar.db').read_bytes())
-                remotes[first['parts'][0]['file_id']]=dict(id='wrong')
-                Path(first['local_zip_path']).write_bytes(b'keep if remote verification fails')
-                with self.assertRaisesRegex(ValueError,'verification'):
-                    action.create_snapshot(root,'a'*64)
-                self.assertTrue(Path(first['local_zip_path']).exists())
+            drive.assert_not_called()
+            self.assertEqual(first,second)
+            self.assertTrue(first['success'])
+            self.assertEqual(first['status'],'local')
+            kept=Path(first['local_db_path'])
+            self.assertTrue(kept.exists())
+            self.assertEqual(kept.suffix,'.db')
+            self.assertFalse(list(kept.parent.glob('*.zip')))
+            with closing(sqlite3.connect(kept)) as check:
+                self.assertEqual(check.execute('PRAGMA quick_check').fetchall(),[('ok',)])
+            self.assertRegex(first['cutoff_utc'],r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$')
+            manifest=json.loads(Path(first['manifest']['local_path']).read_text())
+            self.assertEqual(manifest['sha256'],first['sha256'])
+            self.assertEqual(first['export_metadata']['integrity_check'],'ok')
+            self.assertEqual(before,(root/'data/crypto_radar.db').read_bytes())
+            kept.write_bytes(b'changed after export')
+            with self.assertRaisesRegex(ValueError,'verification'):
+                action.create_snapshot(root,'a'*64)
