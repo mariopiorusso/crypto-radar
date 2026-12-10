@@ -544,10 +544,16 @@ Each run (every 15 minutes, never overlapping):
 
 Every save checks the Drive file version first; a stale write is dropped, never retried.
 
+Run it from a dedicated clone (e.g. `C:\crypto-radar-worker`), not the scanner checkout, because
+task worktrees are created from the clone that holds the script. The Drive sign-in and Python env
+are reused from the scanner checkout:
+
 ```powershell
+git clone https://github.com/mariopiorusso/crypto-radar C:\crypto-radar-worker
+cd C:\crypto-radar-worker\orchestration_worker
 # read-only check: prints the decision, writes nothing
-..\.venv\Scripts\python.exe claude_worker.py --dry-run
-# install the 15-minute task (optional: -ClaudeExecutable C:\path\to\claude.exe)
+C:\crypto-radar\.venv\Scripts\python.exe claude_worker.py --dry-run --dotenv C:\crypto-radar\.env
+# install the 15-minute task (defaults: that venv, that .env, ~\.local\bin\claude.exe)
 .\install_claude_worker.ps1
 ```
 

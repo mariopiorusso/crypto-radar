@@ -615,9 +615,12 @@ def merge(book, queue, task_id):
     return {"action": "merged", "task_id": task_id, "merge_commit_sha": pr.get("merge_commit_sha")}
 
 
-def run_once(dry_run=False):
+def run_once(dry_run=False, dotenv_path=None):
     from dotenv import load_dotenv
-    load_dotenv(REPO_ROOT / ".env")
+    dotenv_path = Path(dotenv_path or REPO_ROOT / ".env")
+    if not dotenv_path.is_file():
+        raise Stop("Drive sign-in .env not found: " + str(dotenv_path))
+    load_dotenv(dotenv_path)
     sys.path.insert(0, str(REPO_ROOT))
     from crypto_radar.drive_report import DriveClient
 
@@ -675,10 +678,14 @@ def single_run(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dry-run", action="store_true", help="read and decide only; never write")
+    parser.add_argument("--dotenv", help="path to the .env holding the scanner's Drive OAuth sign-in")
+    parser.add_argument("--claude", help="path to the Claude Code executable (claude.exe)")
     args = parser.parse_args()
+    if args.claude:
+        os.environ["CLAUDE_EXECUTABLE"] = args.claude
     try:
         with single_run(WORKER_ROOT / "state" / "claude-worker.lock"):
-            result = run_once(dry_run=args.dry_run)
+            result = run_once(dry_run=args.dry_run, dotenv_path=args.dotenv)
     except OSError:
         result = {"action": "skipped", "detail": "another worker run is active"}
     except (Stop, StaleWrite) as exc:
