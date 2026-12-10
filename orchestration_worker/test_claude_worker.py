@@ -1,6 +1,8 @@
 import io
 import json
+import tempfile
 import unittest
+from pathlib import Path
 from datetime import datetime, timezone
 from unittest.mock import Mock
 
@@ -16,6 +18,14 @@ TASK_COLUMNS = ["task_id", "queue_order", "priority", "status", "assigned_to", "
 CLAR_COLUMNS = ["clarification_id", "task_id", "asked_by", "asked_at_utc", "blocking", "status", "question",
                 "context", "options", "recommendation", "checkpoint_ref", "answer", "answered_by",
                 "answered_at_utc", "decision_evidence", "resolved_at_utc"]
+_LOGS = tempfile.TemporaryDirectory()
+cw.LOG_DIR = Path(_LOGS.name)  # never write test events into the production log
+
+
+def tearDownModule():
+    _LOGS.cleanup()
+
+
 NOW = datetime(2026, 12, 10, 16, 0, tzinfo=timezone.utc)
 
 
