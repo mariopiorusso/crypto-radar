@@ -409,6 +409,19 @@ checksum/upload records. Failed or unverified delivery retains local files for
 recovery. These cleanup rules apply to worker exports; weekly reports retain their
 local archives.
 
+For workbook-driven snapshot requests, run
+`.\.venv\Scripts\python.exe -B orchestration_worker/snapshot_queue.py`.
+The command uses the existing OAuth credentials, polls the `Requests` sheet for the
+first eligible `READY` request, claims it as `CLAIMED`/`IN_PROGRESS`, and writes
+`IN_REVIEW` or `FAILED` after the existing snapshot action finishes. It does not
+create or claim a request; it only processes requests already marked `READY` in the
+workbook. It renews its Drive token before every workbook write (exports run for
+hours), renews the request lease every 5 minutes while exporting, keeps the
+workbook's Drive name, and refuses to upload if the workbook changed on Drive since
+it was read (re-reading and retrying instead). If the snapshot uploads but the
+workbook write still fails, the request is not marked `FAILED`. Activity is logged
+to `orchestration_worker/logs/snapshot-queue.log`.
+
 ## Future signals
 
 1. Add exchange-native data (Binance/Coinbase/Kraken where appropriate).

@@ -10,6 +10,21 @@ import snapshot_action as action
 
 
 class SnapshotTests(unittest.TestCase):
+    def test_snapshot_queue_finds_only_first_eligible_ready_request(self):
+        import snapshot_queue
+        from openpyxl import Workbook
+        workbook = Workbook()
+        sheet = workbook.active
+        sheet.title = "Requests"
+        sheet.append(["request_id","priority","queue_order","status","assigned_to","attempt_count","max_attempts"])
+        sheet.append(["BACKLOG","P0",1,"BACKLOG","",0,2])
+        sheet.append(["LATER","P2",20,"READY","",0,2])
+        sheet.append(["FIRST","P1",30,"READY","",0,2])
+        sheet.append(["CLAIMED","P0",1,"READY","worker",0,2])
+        found = snapshot_queue.find_request(workbook)
+        self.assertIsNotNone(found)
+        self.assertEqual(found[3], "FIRST")
+
     def test_cleanup_permission_failure_can_resume_without_export(self):
         from crypto_radar.drive_report import checksums
         with tempfile.TemporaryDirectory() as temp:

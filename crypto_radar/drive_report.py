@@ -153,6 +153,33 @@ class DriveClient:
         result.raise_for_status()
         return result.json()
 
+    def update_file(self, file_id, path, sha256, name=None):
+        """Replace an existing Drive file's content, keeping its file ID and, unless name is given, its name."""
+        mime = {'.xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                '.xlsm':'application/vnd.ms-excel.sheet.macroEnabled.12',
+                '.zip':'application/zip','.json':'application/json'}.get(
+                path.suffix.lower(),'application/octet-stream')
+        metadata = {"description": "Crypto Radar snapshot worker workbook update. SHA-256: " + sha256}
+        if name:
+            metadata["name"] = name
+        response = self.session.patch(
+            "https://www.googleapis.com/upload/drive/v3/files/" + file_id,
+            params={"uploadType": "resumable", "fields": FIELDS,
+                    "supportsAllDrives": "true"},
+            json=metadata,
+            timeout=30)
+        response.raise_for_status()
+        location = response.headers.get("Location")
+        parsed = urlparse(location or "")
+        if parsed.scheme != "https" or parsed.hostname != "www.googleapis.com":
+            raise ValueError("Unexpected Google update endpoint")
+        with path.open("rb") as stream:
+            result = self.session.put(location, data=stream,
+                headers={"Content-Type": mime, "Content-Length": str(path.stat().st_size)},
+                timeout=(30, 600))
+        result.raise_for_status()
+        return result.json()
+
 
 def run_drive_report(root=ROOT, dry_run=False, now=None, notify=False, analysis=False, history_days=84,
                      zip_volumes=False):
