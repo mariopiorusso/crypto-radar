@@ -402,12 +402,28 @@ These are supported configurations, not confirmation of any live task's settings
 
 The [worker snapshot action](orchestration_worker/README.md#authorized-snapshot-action)
 routes explicit `crypto_radar.analysis_snapshot` requests to the approved read-only
-exporter. It uploads numbered ZIP volumes strictly below 190,000,000 bytes and a
-separate manifest to the configured Crypto Radar Drive folder. After verification,
-it deletes that job's local export database, archive and volumes, retaining small
-checksum/upload records. Failed or unverified delivery retains local files for
-recovery. These cleanup rules apply to worker exports; weekly reports retain their
-local archives.
+exporter. Worker exports are kept on this PC only: the exporter writes an unzipped
+analysis database to `orchestration_worker/snapshots/<operation key>/`, an
+independent `quick_check` is run on the kept file, and its SHA-256, cutoff and export
+metadata are written to a local `manifest.json`. Nothing is zipped or uploaded to
+Drive, and nothing is deleted automatically; remove old snapshot folders by hand
+when disk space is needed. A reused result is re-hashed first and refused if the
+file is missing or changed.
+
+For workbook-driven snapshot requests, run
+`.\.venv\Scripts\python.exe -B orchestration_worker/snapshot_queue.py`.
+The command uses the existing OAuth credentials, polls the `Requests` sheet for the
+first eligible `READY` request, claims it as `CLAIMED`/`IN_PROGRESS`, and writes
+`IN_REVIEW` or `FAILED` after the existing snapshot action finishes. It does not
+create or claim a request; it only processes requests already marked `READY` in the
+workbook. Only the queue workbook lives on Drive; the snapshot itself stays on this
+PC, and the request's `manifest_url`/`report_url` hold the local manifest path. It
+renews its Drive token before every workbook write (exports run for hours), renews
+the request lease every 5 minutes while exporting, keeps the workbook's Drive name,
+and refuses to upload the workbook if it changed on Drive since it was read
+(re-reading and retrying instead). If the snapshot succeeds but the workbook write
+still fails, the request is not marked `FAILED`. Activity is logged to
+`orchestration_worker/logs/snapshot-queue.log`.
 
 ## Future signals
 

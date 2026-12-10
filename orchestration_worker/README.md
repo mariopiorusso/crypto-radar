@@ -30,9 +30,9 @@ Send `[CRADAR TASK] SNAPSHOT-002` as the subject, or include the exact line
 An instruction beginning Create, Generate or Export and naming
 `crypto_radar.analysis_snapshot` also routes here. Trusted sender validation still applies.
 This selects a fixed Python action instead of Codex. Other requests use the configured Codex execution mode.
-The action uses the live repository's `.venv` and existing `analysis_snapshot.export_snapshot` / `DriveClient`
-implementations. Only its subprocess loads the existing Drive configuration from
-`.env`; credentials and email text are never passed as command arguments.
+This selects a fixed Python action instead of Codex. Other requests use the configured Codex execution mode.
+The action uses the live repository's `.venv` and the existing `analysis_snapshot.export_snapshot`
+implementation. Email cannot select commands, paths or destinations.
 
 It creates an analysis-only research database with the exporter's 84-day retention
 and ownership closure policy, metadata, limitations and SQLite integrity checks.
@@ -42,33 +42,20 @@ are never changed. Backup progress reports copied/remaining pages, elapsed time,
 SQLite status and increases in remaining pages (restart indications, not proof of
 their cause). A global lock prevents
 concurrent worker exports. Legacy full-database state is rejected.
-The compressed export is packaged into numbered ZIP volumes, each strictly below
-190,000,000 bytes including metadata, with a separate manifest containing volume
-SHA-256 hashes and export coverage. The unsplit archive is never uploaded.
-The destination is the configured Drive account and the fixed approved Crypto Radar
-folder `16ERwJgH4ns3IDA0TBzLacHHEKEhFg_qG`; a different folder fails closed.
-Local verification covers ZIP CRC, chunks and the reconstructed export SHA-256.
-Remote verification uses Drive metadata readback (MD5, size, name, parent and volume
-MIME type), not a downloaded remote SHA-256. Email cannot select commands, paths or
-destinations. Results include volume sizes/hashes, manifest link and export metadata.
-Drive authorization is refreshed after the long local export and before uploading.
-The separate JSON manifest accepts Drive's `application/json` MIME type as well as
-the legacy binary MIME type; its exact bytes are verified by size and checksum.
-After all uploads and reconstruction checks pass, the action rechecks Drive
-metadata for every volume and the manifest, then removes only that job's local
-analysis database, unsplit ZIP and numbered volume ZIPs. Small manifests, hashes,
-upload IDs and progress records remain. Completed retries recheck remote delivery
-and resume cleanup without exporting or uploading again. Missing/mismatched remote
-files block deletion. File deletion errors are recorded as `cleanup.status=pending`
-with filenames; upload success remains recorded and cleanup can be retried.
+Snapshots are kept on this PC only. The unzipped analysis database stays in the
+job's folder; an independent `quick_check` runs on the kept file; its SHA-256,
+UTC cutoff and export metadata go into a local `manifest.json`. Nothing is zipped,
+uploaded to Drive or deleted automatically. A completed job is re-hashed before
+its result is reused and refused if the database is missing or changed. Jobs that
+finished under the earlier Drive-upload workflow keep their recorded result;
+unfinished ones from that workflow are refused rather than resumed.
 
-Archives and upload state live in ignored `orchestration_worker/snapshots/`, keyed
-by Gmail message ID. This does not reuse weekly report state or overwrite older
-snapshots. A preallocated Drive ID supports recovery without creating another file.
-The source database is opened read-only; scanner processes are not stopped.
-`progress.json` records backup counters, analysis stages, packaging/upload and
-completion. Export failures retain the failed stage and explicitly record that
-uploads have not started. The fixed
+Snapshot state lives in ignored `orchestration_worker/snapshots/`, keyed by Gmail
+message ID (email requests) or request ID (snapshot queue). This does not reuse
+weekly report state or overwrite older snapshots. Remove old snapshot folders by
+hand when disk space is needed. The source database is opened read-only; scanner
+processes are not stopped. `progress.json` records backup counters, analysis
+stages, verification and completion. Export failures retain the failed stage. The fixed
 action has a two-hour timeout and contains its child process tree in a Windows job.
 The poller scheduler allows 150 minutes so it can record and deliver a timeout result.
 Forced termination may leave local temporary files; inspect state before cleanup.
