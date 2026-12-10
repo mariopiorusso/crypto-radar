@@ -190,6 +190,16 @@ class FetchTests(unittest.TestCase):
         self.assertEqual(q.version, hashlib.md5(content).hexdigest())
 
 
+class ClaudeArgsTests(unittest.TestCase):
+    def test_tool_lists_are_single_comma_values(self):
+        args = cw.claude_args("claude")
+        allowed = args[args.index("--allowedTools") + 1]
+        self.assertIn("Bash(git status *)", allowed.split(","))
+        self.assertEqual(args[args.index("--disallowedTools") + 1], "Bash(git push *),WebFetch")
+        self.assertEqual(len(args), 10)
+        self.assertEqual(cw.claude_args("c", " Read , Edit ")[7], "Read,Edit")
+
+
 class ResultTests(unittest.TestCase):
     def envelope(self, body, error=False):
         return json.dumps({"type": "result", "is_error": error, "result": body})

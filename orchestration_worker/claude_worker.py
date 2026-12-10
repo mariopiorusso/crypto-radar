@@ -364,14 +364,22 @@ def parse_result(output):
     return result
 
 
+DEFAULT_ALLOWED_TOOLS = ("Read,Edit,Write,Glob,Grep,Bash(python *),Bash(py *),Bash(pytest *),"
+                         "Bash(git status *),Bash(git diff *),Bash(git log *),Bash(git add *),"
+                         "Bash(git commit *),Bash(git show *),Bash(ls *),Bash(dir *)")
+DISALLOWED_TOOLS = "Bash(git push *),WebFetch"
+
+
+def claude_args(executable, allowed=None):
+    """argv for headless Claude Code. Each tool list is ONE comma-separated value:
+    a variadic list would swallow following arguments, and tool rules contain spaces."""
+    allowed = ",".join(t.strip() for t in (allowed or DEFAULT_ALLOWED_TOOLS).split(",") if t.strip())
+    return [executable, "-p", "--output-format", "json", "--permission-mode", "acceptEdits",
+            "--allowedTools", allowed, "--disallowedTools", DISALLOWED_TOOLS]
+
+
 def run_claude(prompt, cwd):
-    executable = os.getenv("CLAUDE_EXECUTABLE", "claude")
-    allowed = os.getenv("CLAUDE_WORKER_ALLOWED_TOOLS",
-                        "Read Edit Write Glob Grep Bash(python:*) Bash(py:*) Bash(pytest:*) "
-                        "Bash(git status:*) Bash(git diff:*) Bash(git log:*) Bash(git add:*) "
-                        "Bash(git commit:*) Bash(git show:*) Bash(ls:*) Bash(dir:*)").split()
-    args = [executable, "-p", "--output-format", "json", "--permission-mode", "acceptEdits",
-            "--disallowedTools", "Bash(git push:*)", "WebFetch", "--allowedTools", *allowed]
+    args = claude_args(os.getenv("CLAUDE_EXECUTABLE", "claude"), os.getenv("CLAUDE_WORKER_ALLOWED_TOOLS"))
     env = {k: v for k, v in os.environ.items() if not k.startswith(("GOOGLE_DRIVE_", "GITHUB_TOKEN", "GH_TOKEN"))}
     result = subprocess.run(args, input=prompt, cwd=cwd, capture_output=True, text=True, encoding="utf-8",
                             errors="replace", timeout=CLAUDE_TIMEOUT_SECONDS, env=env,
