@@ -542,7 +542,8 @@ Each run (every 15 minutes, never overlapping):
 4. Push `claude/<task>-a<attempt>`, open a PR, publish IN_REVIEW with pr_url, commit_sha,
    result_summary and finished_at_utc in one save. Or record an OPEN clarification, or BLOCKED/FAILED.
 
-Every save checks the Drive file version first; a stale write is dropped, never retried.
+Every save first checks the workbook's content md5 (Drive's `version` also moves on Drive's own
+post-upload updates, so it isn't used); a stale write is dropped, never retried.
 
 Run it from a dedicated clone (e.g. `C:\crypto-radar-worker`), not the scanner checkout, because
 task worktrees are created from the clone that holds the script. The Drive sign-in and Python env

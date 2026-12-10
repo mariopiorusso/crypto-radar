@@ -381,6 +381,8 @@ def claude_args(executable, allowed=None):
 def run_claude(prompt, cwd):
     args = claude_args(os.getenv("CLAUDE_EXECUTABLE", "claude"), os.getenv("CLAUDE_WORKER_ALLOWED_TOOLS"))
     env = {k: v for k, v in os.environ.items() if not k.startswith(("GOOGLE_DRIVE_", "GITHUB_TOKEN", "GH_TOKEN"))}
+    # Let `python` resolve to the worker's own venv (the repo's dependencies) so tests can run.
+    env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env.get("PATH", "")
     result = subprocess.run(args, input=prompt, cwd=cwd, capture_output=True, text=True, encoding="utf-8",
                             errors="replace", timeout=CLAUDE_TIMEOUT_SECONDS, env=env,
                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
