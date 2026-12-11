@@ -1,0 +1,62 @@
+{
+ "ridge": {
+  "long_top3_net_pct": -0.71,
+  "long_top3_edge_vs_random_pct": 0.28,
+  "long_top3_edge_ci95": [
+   -0.27,
+   0.83
+  ],
+  "long_short_24h_gross_pct": -0.64,
+  "long_short_net_after_1pct": -1.64,
+  "long_short_gross_ci95": [
+   -2.3,
+   0.96
+  ]
+ },
+ "boosted_trees": {
+  "long_top3_net_pct": -0.61,
+  "long_top3_edge_vs_random_pct": 0.38,
+  "long_top3_edge_ci95": [
+   -0.24,
+   1.04
+  ],
+  "long_short_24h_gross_pct": 0.81,
+  "long_short_net_after_1pct": -0.19,
+  "long_short_gross_ci95": [
+   -0.95,
+   2.5
+  ]
+ },
+ "reversal_72h_losers_train": {
+  "trades": 3621,
+  "net_pct": -1.16,
+  "edge_vs_random_pct": -0.13,
+  "edge_ci95": [
+   -0.54,
+   0.23
+  ],
+  "up5": 31.4,
+  "dn5": 38.9
+ },
+ "reversal_72h_losers_test": {
+  "trades": 1635,
+  "net_pct": -1.18,
+  "edge_vs_random_pct": -0.19,
+  "edge_ci95": [
+   -0.77,
+   0.33
+  ],
+  "up5": 42.7,
+  "dn5": 51.7
+ },
+ "market_timing": {
+  "days": 75,
+  "spearman_vs_next24": {
+   "news24": 0.08,
+   "tone": -0.065,
+   "mom24": -0.036,
+   "btc24": -0.07
+  },
+  "note": "~77 daily observations; |rho| below ~0.23 is not distinguishable from zero at 5%"
+ }
+}
