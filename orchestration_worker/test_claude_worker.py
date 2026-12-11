@@ -290,6 +290,24 @@ class ClaudeArgsTests(unittest.TestCase):
         self.assertEqual(cw.claude_args("c", " Read , Edit ")[7], "Read,Edit")
 
 
+class DataDirTests(unittest.TestCase):
+    def test_existing_data_dirs_are_readable_and_set_the_snapshot_workdir(self):
+        with tempfile.TemporaryDirectory() as root:
+            (Path(root) / "work").mkdir()
+            (Path(root) / "work" / "episodes.json").write_text("[]")
+            with patch.dict(cw.os.environ, {"CLAUDE_WORKER_DATA_DIRS": root + ";C:/missing-dir-xyz"}):
+                self.assertEqual(cw.data_dirs(), [root])
+                args = cw.claude_args("claude")
+                self.assertEqual(args[-2:], ["--add-dir", root])
+                self.assertEqual(cw.data_env(), {"CRADAR_SNAP002_WORKDIR": str(Path(root) / "work")})
+                self.assertIn("never modify", cw.data_rules()[0])
+
+    def test_no_data_dirs_means_no_flags(self):
+        with patch.dict(cw.os.environ, {"CLAUDE_WORKER_DATA_DIRS": "C:/missing-dir-xyz"}):
+            self.assertNotIn("--add-dir", cw.claude_args("claude"))
+            self.assertEqual((cw.data_env(), cw.data_rules()), ({}, []))
+
+
 class ResultTests(unittest.TestCase):
     def envelope(self, body, error=False):
         return json.dumps({"type": "result", "is_error": error, "result": body})

@@ -370,6 +370,32 @@ USAGE_LIMIT = re.compile(r"hit your .*limit|usage limit|rate limit", re.I)
 RESULT_PATTERN = re.compile(r"```json\s*(\{.*?\})\s*```", re.S)
 
 
+def data_dirs():
+    """Owner-PC research data that Claude Code may read (never write or commit), e.g. the
+    snapshot extract that offline research tasks must run on. Semicolon-separated; only
+    existing folders are passed. Owner-approved 2026-12-11."""
+    raw = os.getenv("CLAUDE_WORKER_DATA_DIRS", "C:/cradar-snap002")
+    return [d.strip() for d in raw.split(";") if d.strip() and Path(d.strip()).is_dir()]
+
+
+def data_env(dirs=None):
+    """Environment that lets gated real-data tests find the snapshot-002 extract."""
+    for root in (data_dirs() if dirs is None else dirs):
+        work = Path(root) / "work"
+        if (work / "episodes.json").is_file():
+            return {"CRADAR_SNAP002_WORKDIR": str(work)}
+    return {}
+
+
+def data_rules(dirs=None):
+    dirs = data_dirs() if dirs is None else dirs
+    if not dirs:
+        return []
+    return ["- Local research data you may READ (never modify, move, delete or commit anything there): "
+            + "; ".join(dirs) + ". " + ("CRADAR_SNAP002_WORKDIR is set to the CRADAR-SNAPSHOT-002 extract; run the "
+            "real-data steps and gated tests on it and report the real results." if data_env(dirs) else "")]
+
+
 def build_prompt(task, spec, acceptance, branch, clarifications=()):
     lines = [
         "You are the Crypto Radar worker. Work only in the current directory, a git worktree on branch "
@@ -396,6 +422,7 @@ def build_prompt(task, spec, acceptance, branch, clarifications=()):
         "- Commit your work to this branch with clear messages. Do NOT push, open PRs, merge, or touch other branches.",
         "- Never change production config, restart the scanner, deploy, trade, spend money, or edit the workbook.",
         "- Put downloaded or generated data under data/ (gitignored); never commit large data files.",
+    ] + data_rules() + [
         "- Run the relevant tests (python -m pytest ...) before finishing and report the result honestly.",
         "- Do not invent evidence. If a material ambiguity blocks progress, stop and ask instead of guessing.",
         "",
@@ -442,8 +469,11 @@ def claude_args(executable, allowed=None, disallowed=DISALLOWED_TOOLS, mode="acc
     """argv for headless Claude Code. Each tool list is ONE comma-separated value:
     a variadic list would swallow following arguments, and tool rules contain spaces."""
     allowed = ",".join(t.strip() for t in (allowed or DEFAULT_ALLOWED_TOOLS).split(",") if t.strip())
-    return [executable, "-p", "--output-format", "json", "--permission-mode", mode,
+    args = [executable, "-p", "--output-format", "json", "--permission-mode", mode,
             "--allowedTools", allowed, "--disallowedTools", disallowed]
+    for folder in data_dirs():  # --add-dir is variadic, so it goes last, one folder per flag
+        args += ["--add-dir", folder]
+    return args
 
 
 def run_claude(prompt, cwd, args=None, parse=None):
@@ -451,6 +481,7 @@ def run_claude(prompt, cwd, args=None, parse=None):
     env = {k: v for k, v in os.environ.items() if not k.startswith(("GOOGLE_DRIVE_", "GITHUB_TOKEN", "GH_TOKEN"))}
     # Let `python` resolve to the worker's own venv (the repo's dependencies) so tests can run.
     env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env.get("PATH", "")
+    env.update(data_env())
     result = subprocess.run(args, input=prompt, cwd=cwd, capture_output=True, text=True, encoding="utf-8",
                             errors="replace", timeout=CLAUDE_TIMEOUT_SECONDS, env=env,
                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
