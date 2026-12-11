@@ -279,6 +279,7 @@ class MainTests(unittest.TestCase):
 
 
 class ClaudeArgsTests(unittest.TestCase):
+    @patch.dict(cw.os.environ, {"CLAUDE_WORKER_DATA_DIRS": ""})  # the owner PC has the data folder
     def test_tool_lists_are_single_comma_values(self):
         args = cw.claude_args("claude")
         allowed = args[args.index("--allowedTools") + 1]
