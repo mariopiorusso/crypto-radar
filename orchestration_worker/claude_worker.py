@@ -10,8 +10,8 @@ One run (every 15 minutes from Windows Task Scheduler, never overlapping):
    - otherwise claim the best eligible READY task.
 2. Claude Code (headless) does the coding in an isolated git worktree. It
    never pushes; this controller pushes the branch and opens the PR.
-3. Every handoff is published in one workbook save, guarded by the Drive file
-   version observed at download. A stale write is dropped, never retried.
+3. Every handoff is published in one workbook save, guarded by the workbook's
+   content md5 observed at download. A stale write is dropped, never retried.
 
 The controller is the only thing that writes to the workbook.
 """
@@ -227,9 +227,17 @@ def decide(queue, now=None, worker=WORKER_NAME):
         if blocking(clar) and text(clar["status"]).upper() == "OPEN" and text(clar["task_id"]) in open_tasks:
             return "wait", text(clar["task_id"]), "blocking OPEN clarification " + text(clar["clarification_id"])
 
+    answered = {}
+    for clar in queue.clarifications:
+        if blocking(clar) and text(clar["status"]).upper() == "ANSWERED" and text(clar["task_id"]) in open_tasks:
+            answered.setdefault(text(clar["task_id"]), text(clar["clarification_id"]))
+
     for task in queue.tasks:
         if statuses[text(task["task_id"])] in ACTIVE:
             owner = text(task["assigned_to"])
+            if owner == worker and text(task["task_id"]) in answered:
+                # A clarification keeps the task IN_PROGRESS (protocol): resume it, it is not orphaned.
+                return "resume", text(task["task_id"]), answered[text(task["task_id"])]
             if owner == worker:
                 return "orphaned", text(task["task_id"]), "own task left " + statuses[text(task["task_id"])] + " by an earlier run"
             return "wait", text(task["task_id"]), "task active for " + (owner or "unknown worker")
@@ -239,10 +247,9 @@ def decide(queue, now=None, worker=WORKER_NAME):
     if merge:
         return "merge", merge[0][1], "MERGE_READY"
 
-    for clar in queue.clarifications:
-        task_id = text(clar["task_id"])
-        if blocking(clar) and text(clar["status"]).upper() == "ANSWERED" and task_id in open_tasks:
-            return "resume", task_id, text(clar["clarification_id"])
+    if answered:
+        task_id, clar_id = next(iter(answered.items()))
+        return "resume", task_id, clar_id
 
     review = [tid for tid, s in statuses.items() if s == "IN_REVIEW"]
     if review:

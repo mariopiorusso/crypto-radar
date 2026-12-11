@@ -107,6 +107,12 @@ class DecideTests(unittest.TestCase):
                   [clar("Q1", "A", "ANSWERED")])
         self.assertEqual(cw.decide(q, NOW), ("resume", "A", "Q1"))
 
+    def test_answered_clarification_on_own_active_task_resumes_not_orphaned(self):
+        # The protocol keeps the task IN_PROGRESS while a clarification is open.
+        q = queue([task("A", "IN_PROGRESS", assigned="Claude", attempts=1), task("B", "READY")],
+                  [clar("Q1", "A", "ANSWERED")])
+        self.assertEqual(cw.decide(q, NOW), ("resume", "A", "Q1"))
+
     def test_in_review_blocks_new_claims(self):
         q = queue([task("A", "IN_REVIEW", assigned="Claude"), task("B", "READY")])
         self.assertEqual(cw.decide(q, NOW)[0], "wait")
