@@ -201,7 +201,8 @@ class ClaudeArgsTests(unittest.TestCase):
         args = cw.claude_args("claude")
         allowed = args[args.index("--allowedTools") + 1]
         self.assertIn("Bash(git status *)", allowed.split(","))
-        self.assertEqual(args[args.index("--disallowedTools") + 1], "Bash(git push *),WebFetch")
+        self.assertIn("WebFetch", allowed.split(","))
+        self.assertEqual(args[args.index("--disallowedTools") + 1], "Bash(git push *)")
         self.assertEqual(len(args), 10)
         self.assertEqual(cw.claude_args("c", " Read , Edit ")[7], "Read,Edit")
 
@@ -218,6 +219,10 @@ class ResultTests(unittest.TestCase):
         self.assertEqual(cw.parse_result(self.envelope("done!"))["outcome"], "FAILED")
         self.assertEqual(cw.parse_result(self.envelope("```json\n{\"outcome\": \"MAYBE\"}\n```"))["outcome"], "FAILED")
         self.assertEqual(cw.parse_result(self.envelope("x", error=True))["outcome"], "FAILED")
+
+    def test_usage_limit_is_blocked_not_failed(self):
+        body = "You've hit your 5-hour limit \u00b7 resets 6:10pm (Europe/Dublin)"
+        self.assertEqual(cw.parse_result(self.envelope(body, error=True))["outcome"], "BLOCKED")
 
     def test_prompt_contains_spec_acceptance_and_rules(self):
         q = queue([task("DEV-011", "READY")])

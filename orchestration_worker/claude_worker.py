@@ -310,6 +310,7 @@ def prepare_worktree(task_id, branch, base):
 
 # ------------------------------------------------------------------------ claude
 
+USAGE_LIMIT = re.compile(r"hit your .*limit|usage limit|rate limit", re.I)
 RESULT_PATTERN = re.compile(r"```json\s*(\{.*?\})\s*```", re.S)
 
 
@@ -338,6 +339,7 @@ def build_prompt(task, spec, acceptance, branch, clarifications=()):
         "## Rules",
         "- Commit your work to this branch with clear messages. Do NOT push, open PRs, merge, or touch other branches.",
         "- Never change production config, restart the scanner, deploy, trade, spend money, or edit the workbook.",
+        "- Put downloaded or generated data under data/ (gitignored); never commit large data files.",
         "- Run the relevant tests (python -m pytest ...) before finishing and report the result honestly.",
         "- Do not invent evidence. If a material ambiguity blocks progress, stop and ask instead of guessing.",
         "",
@@ -356,6 +358,8 @@ def parse_result(output):
         envelope = json.loads(output)
         body = envelope.get("result", "") if isinstance(envelope, dict) else ""
         if isinstance(envelope, dict) and envelope.get("is_error"):
+            if USAGE_LIMIT.search(text(body)):
+                return {"outcome": "BLOCKED", "error": "Transient, not a task failure: " + text(body)[:500]}
             return {"outcome": "FAILED", "error": "Claude Code error: " + text(body)[:500]}
     except json.JSONDecodeError:
         body = output
@@ -371,10 +375,11 @@ def parse_result(output):
     return result
 
 
-DEFAULT_ALLOWED_TOOLS = ("Read,Edit,Write,Glob,Grep,Bash(python *),Bash(py *),Bash(pytest *),"
+DEFAULT_ALLOWED_TOOLS = ("Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,Bash(python *),Bash(py *),Bash(pytest *),"
                          "Bash(git status *),Bash(git diff *),Bash(git log *),Bash(git add *),"
                          "Bash(git commit *),Bash(git show *),Bash(ls *),Bash(dir *)")
-DISALLOWED_TOOLS = "Bash(git push *),WebFetch"
+# Research tasks need official web sources; `python` could reach the web anyway.
+DISALLOWED_TOOLS = "Bash(git push *)"
 
 
 def claude_args(executable, allowed=None):
@@ -532,6 +537,9 @@ def work(book, task_id, attempt, clarification_ids=()):
         book.save(queue, "clarification " + clar_id)
         return {"action": "clarification", "task_id": task_id, "clarification_id": clar_id}
 
+    if result["outcome"] == "BLOCKED":  # e.g. Claude usage limit: let the orchestrator re-queue it
+        publish_failure(book, task_id, "BLOCKED", text(result.get("error")))
+        return {"action": "blocked", "task_id": task_id}
     if result["outcome"] != "COMPLETED":
         publish_failure(book, task_id, "FAILED", text(result.get("error")) or "Claude Code reported FAILED")
         return {"action": "failed", "task_id": task_id}
