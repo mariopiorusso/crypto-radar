@@ -13,6 +13,29 @@ Claude Code runs headless (`claude -p`), edits code in an isolated git worktree 
 - Run it from a dedicated clone (e.g. `C:\crypto-radar-worker`). It reuses the scanner's Drive sign-in (`--dotenv`).
 - `--dry-run` downloads the workbook, logs the decision and writes nothing.
 
+## Orchestrator step (runs first, same lock)
+`orchestration_worker/claude_orchestrator.py` does the orchestrator's part of the protocol
+automatically (owner-authorised 2026-12-11 for this research project). At most one handoff per run:
+1. **Review IN_REVIEW**: a read-only Claude Code reviewer checks the PR at its recorded `commit_sha`
+   against the task's acceptance criteria and guardrails and runs its tests.
+   - APPROVE (every criterion shown as met) -> `MERGE_READY` with `approved_by`, `approved_at_utc`,
+     `approved_head_sha` appended to `result_summary`; Acceptance rows get PASS/FAIL and notes.
+     The worker step then merges it in the same run with its usual head and check guards.
+   - CHANGES_REQUESTED -> an ANSWERED blocking review clarification (asked_by `Claude-orchestrator`)
+     carrying the feedback; the worker resumes the same branch and PR. At most 2 rounds.
+   - Otherwise (ESCALATE, too many rounds, PR moved, or the PR changes files outside
+     `docs/`, `research/`, `scripts/`, `tests/`) it stays IN_REVIEW with `last_error` "Needs owner review"
+     and is not reviewed again at that head. The owner sets MERGE_READY or answers.
+2. **Re-queue** a BLOCKED task whose `last_error` starts with "Transient" (e.g. a usage limit) after
+   60 minutes, if attempts are left.
+3. **Promote** when nothing is READY/CLAIMED/IN_PROGRESS/IN_REVIEW/MERGE_READY: the best BACKLOG task
+   (priority, then `queue_order`) whose dependencies are DONE and whose TaskSpec (objective, instructions,
+   guardrails, deliverable) and Acceptance rows are filled becomes READY.
+
+OPEN clarifications from the worker are still answered by the owner. Disable the step with the
+environment variable `CLAUDE_ORCHESTRATOR=off`; `CLAUDE_ORCHESTRATOR_MAX_IN_FLIGHT` (default 1) and
+`CLAUDE_ORCHESTRATOR_REVIEW_ROUNDS` (default 2) tune it.
+
 ## Order of work (one action per run)
 1. A blocking OPEN clarification on an open task, or a task CLAIMED/IN_PROGRESS by another
    worker, means wait (no write). A task still active for this worker is marked BLOCKED (orphaned run).
@@ -27,6 +50,11 @@ Claude Code runs headless (`claude -p`), edits code in an isolated git worktree 
    Other outcomes record an OPEN clarification, or FAILED or BLOCKED with `last_error`.
 
 Every save first compares the workbook's current content md5 with the one read. A stale write is dropped and never retried.
+Drive calls renew the Google access token before it is 40 minutes old or after a 401 (a task can run 2 hours),
+and retry dropped connections; an upload interrupted mid-way is checked by md5 before it is sent again.
+The final IN_REVIEW handoff is retried up to 4 times, each time from a fresh read with ownership re-checked.
+If a run still dies after opening the PR, the next run finds the open PR for the task's branch and
+publishes IN_REVIEW instead of marking the task BLOCKED.
 
 ## Branches and worktrees
 Branch: `claude/<task-id lowercased>-a<attempt>`, e.g. `claude/cradar-x-a1`.
