@@ -50,7 +50,7 @@ environment variable `CLAUDE_ORCHESTRATOR=off`; `CLAUDE_ORCHESTRATOR_MAX_IN_FLIG
    Other outcomes record an OPEN clarification, or FAILED or BLOCKED with `last_error`.
 
 Every save first compares the workbook's current content md5 with the one read. A stale write is dropped and never retried.
-Drive calls renew the Google access token before it is 45 minutes old or after a 401 (a task can run 2 hours),
+Drive calls renew the Google access token before it is 40 minutes old or after a 401 (a task can run 2 hours),
 and retry dropped connections; an upload interrupted mid-way is checked by md5 before it is sent again.
 The final IN_REVIEW handoff is retried up to 4 times, each time from a fresh read with ownership re-checked.
 If a run still dies after opening the PR, the next run finds the open PR for the task's branch and

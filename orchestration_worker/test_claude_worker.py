@@ -1,4 +1,5 @@
 import io
+import sys
 import json
 import tempfile
 import unittest
@@ -265,6 +266,16 @@ class FetchTests(unittest.TestCase):
         with patch.object(cw.time, "sleep"):
             q = cw.Workbook(Mock(session=session)).fetch()
         self.assertEqual(q.version, hashlib.md5(content).hexdigest())
+
+
+class MainTests(unittest.TestCase):
+    def test_network_error_is_an_error_not_a_skipped_run(self):
+        import requests
+        with tempfile.TemporaryDirectory() as root, patch.object(cw, "WORKER_ROOT", Path(root)), \
+                patch.object(cw, "run_once", side_effect=requests.HTTPError("401")), \
+                patch.object(sys, "argv", ["claude_worker.py"]), patch.object(cw, "log") as log:
+            self.assertEqual(cw.main(), 1)
+        self.assertEqual(log.call_args_list[-1].args[0], "error")
 
 
 class ClaudeArgsTests(unittest.TestCase):

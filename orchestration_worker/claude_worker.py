@@ -173,7 +173,7 @@ class Workbook:
     which serialises access, renews the token before it expires or after a 401, and retries
     dropped connections. Writes stay idempotent through the content md5 (see `save`)."""
 
-    TOKEN_MAX_AGE = 45 * 60
+    TOKEN_MAX_AGE = 40 * 60  # Google access tokens expire after about an hour
     RETRIES = 3
 
     def __init__(self, client):
@@ -801,9 +801,13 @@ def run_once(dry_run=False, dotenv_path=None):
             raise
 
 
+class AlreadyRunning(Exception):
+    """Another worker run holds the lock."""
+
+
 @contextmanager
 def single_run(path):
-    """Non-blocking exclusive lock; raises OSError if another run holds it."""
+    """Non-blocking exclusive lock; raises AlreadyRunning if another run holds it."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a+b") as handle:
         handle.seek(0)
@@ -811,12 +815,15 @@ def single_run(path):
             handle.write(b"0")
             handle.flush()
         handle.seek(0)
-        if os.name == "nt":
-            import msvcrt
-            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
-        else:
-            import fcntl
-            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try:
+            if os.name == "nt":
+                import msvcrt
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:  # only the lock maps to "skipped"; network errors are OSErrors too
+            raise AlreadyRunning() from exc
         try:
             yield
         finally:
@@ -838,7 +845,7 @@ def main():
     try:
         with single_run(WORKER_ROOT / "state" / "claude-worker.lock"):
             result = run_once(dry_run=args.dry_run, dotenv_path=args.dotenv)
-    except OSError:
+    except AlreadyRunning:
         result = {"action": "skipped", "detail": "another worker run is active"}
     except (Stop, StaleWrite) as exc:
         result = {"action": "stopped", "detail": type(exc).__name__ + ": " + str(exc)}
