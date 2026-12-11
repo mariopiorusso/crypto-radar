@@ -305,19 +305,52 @@ def review(book, queue, task_id, reviewer=None, details=None):
     try:
         output = (reviewer or run_reviewer)(prompt, head)
     except Exception as exc:
-        log("review_failed", task_id=task_id, error=type(exc).__name__, detail=str(exc)[:300])
-        return {"action": "review_failed", "task_id": task_id}  # no write; retried next run
-    if not isinstance(output, str):  # run_claude's own failure dict (e.g. the CLI exited)
-        log("review_failed", task_id=task_id, detail=text(output.get("error"))[:300])
-        return {"action": "review_failed", "task_id": task_id}
+        output = {"error": type(exc).__name__ + ": " + str(exc)}
+    if not isinstance(output, str):  # run_claude's own failure dict (e.g. the CLI exited), or a crash
+        return review_failed(book, task_id, head, text(output.get("error")))
     verdict = parse_verdict(output, [text(a["criterion_id"]) for a in acceptance])
     if verdict["verdict"] == "ERROR":
-        log("review_failed", task_id=task_id, detail=verdict.get("summary"))
-        return {"action": "review_failed", "task_id": task_id}
+        return review_failed(book, task_id, head, text(verdict.get("summary")))
+    clear_failures(head)
     if verdict["verdict"] == "CHANGES_REQUESTED" and review_rounds(queue, task_id) >= MAX_REVIEW_ROUNDS:
         verdict = dict(verdict, verdict="ESCALATE", summary="Still not accepted after "
                        + str(MAX_REVIEW_ROUNDS) + " review rounds. " + text(verdict.get("summary")))
     return publish_verdict(book, task_id, head, verdict)
+
+
+MAX_REVIEW_FAILURES = 2
+
+
+def failures_path():
+    return cw.WORKER_ROOT / "state" / "review-failures.json"
+
+
+def load_failures():
+    try:
+        return json.loads(failures_path().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def clear_failures(head):
+    failures = load_failures()
+    if failures.pop(head, None) is not None:
+        failures_path().write_text(json.dumps(failures), encoding="utf-8")
+
+
+def review_failed(book, task_id, head, detail):
+    """A reviewer run that gives no verdict is retried on the next run, but only
+    MAX_REVIEW_FAILURES times per PR head; then the PR is left to the owner, so a broken
+    review never re-runs Claude every 15 minutes."""
+    failures = load_failures()
+    failures[head] = failures.get(head, 0) + 1
+    failures_path().parent.mkdir(parents=True, exist_ok=True)
+    failures_path().write_text(json.dumps(failures), encoding="utf-8")
+    log("review_failed", task_id=task_id, head=head, failures=failures[head], detail=detail[:300])
+    if failures[head] < MAX_REVIEW_FAILURES:
+        return {"action": "review_failed", "task_id": task_id}
+    return publish_verdict(book, task_id, head, {"verdict": "ESCALATE", "summary":
+                           "Automated review failed " + str(failures[head]) + " times: " + detail[:200]})
 
 
 def orchestrate(book, queue, dry_run=False):

@@ -26,6 +26,10 @@ automatically (owner-authorised 2026-12-11 for this research project). At most o
    - Otherwise (ESCALATE, too many rounds, PR moved, or the PR changes files outside
      `docs/`, `research/`, `scripts/`, `tests/`) it stays IN_REVIEW with `last_error` "Needs owner review"
      and is not reviewed again at that head. The owner sets MERGE_READY or answers.
+     While it waits, later runs start no Claude Code at all (the worker also waits on IN_REVIEW).
+   - A reviewer run that returns no verdict (CLI error, usage limit) is retried once on the next run;
+     after 2 failures at the same head the PR is left to the owner the same way
+     (count kept in `orchestration_worker/state/review-failures.json`).
 2. **Re-queue** a BLOCKED task whose `last_error` starts with "Transient" (e.g. a usage limit) after
    60 minutes, if attempts are left.
 3. **Promote** when nothing is READY/CLAIMED/IN_PROGRESS/IN_REVIEW/MERGE_READY: the best BACKLOG task
