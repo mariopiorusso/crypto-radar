@@ -39,7 +39,8 @@ IN_FLIGHT = {"READY", "CLAIMED", "IN_PROGRESS", "IN_REVIEW", "MERGE_READY"}
 # Research deliverables can be approved automatically; anything else needs the owner.
 AUTO_APPROVE_PATHS = ("docs/", "research/", "scripts/", "tests/")
 REVIEW_ALLOWED_TOOLS = ("Read,Glob,Grep,Bash(git diff *),Bash(git log *),Bash(git show *),"
-                        "Bash(python -m pytest *),Bash(python -m unittest *),Bash(ls *),Bash(dir *)")
+                        "Bash(python -m pytest *),Bash(python -m unittest *),Bash(python -m research.*),"
+                        "Bash(ls *),Bash(dir *)")
 REVIEW_DISALLOWED_TOOLS = "Edit,Write,NotebookEdit,WebFetch,WebSearch,Bash(git push *),Bash(git commit *)"
 AUTHORISATION = "Owner authorised automated review, MERGE_READY and promotion for research tasks (2026-12-11)."
 
@@ -207,6 +208,9 @@ def build_review_prompt(task, spec, acceptance, base, head, files):
         "The current directory is a read-only checkout of the PR head " + head + ". Base: origin/" + base + ".",
         "Inspect the change with `git diff origin/" + base + "...HEAD` and by reading files. Do not edit anything.",
         "Run the tests the PR adds or changes (python -m pytest <paths> or python -m unittest) and report the result.",
+        "If the PR has a real-data runner or gated real-data tests and the data below is available, run them",
+        "(write outputs only under the worktree's data/ folder) and judge the real results, not just synthetic ones.",
+    ] + cw.data_rules() + [
         "",
         "Task " + text(task["task_id"]) + ": " + text(task["title"]),
         "## Objective\n" + text(spec.get("objective")),

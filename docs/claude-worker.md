@@ -60,6 +60,12 @@ The final IN_REVIEW handoff is retried up to 4 times, each time from a fresh rea
 If a run still dies after opening the PR, the next run finds the open PR for the task's branch and
 publishes IN_REVIEW instead of marking the task BLOCKED.
 
+## Local research data (owner-approved 2026-12-11)
+Folders in `CLAUDE_WORKER_DATA_DIRS` (semicolon-separated; default `C:/cradar-snap002`, used only if it exists)
+are passed to Claude Code with `--add-dir`, for the worker and the reviewer, so offline research tasks run on the
+real snapshot instead of stopping for an owner-PC run. The prompts say to read them only, never modify or
+commit them. If `<dir>/work/episodes.json` exists, `CRADAR_SNAP002_WORKDIR` is set so gated real-data tests run.
+
 ## Branches and worktrees
 Branch: `claude/<task-id lowercased>-a<attempt>`, e.g. `claude/cradar-x-a1`.
 Worktree: `orchestration_worker/workspaces/<TASK-ID>/`, created from `origin/<base_branch>`, or from the existing remote branch if there is one.
