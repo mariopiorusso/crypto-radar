@@ -50,6 +50,11 @@ WORKSPACES = WORKER_ROOT / "workspaces"
 LOG_DIR = WORKER_ROOT / "logs"
 
 
+def requests_connection_errors():
+    import requests
+    return (requests.ConnectionError,)
+
+
 class StaleWrite(Exception):
     """The workbook changed since it was read; the edit is discarded."""
 
@@ -167,12 +172,36 @@ class Queue:
 class Workbook:
     """Drive download/upload with a version guard, using the scanner's OAuth sign-in."""
 
+    TOKEN_MAX_AGE = 40 * 60  # Google access tokens expire after about an hour
+
     def __init__(self, client):
         self.client = client
         self.session = client.session
+        self.refreshed = time.monotonic()  # DriveClient.__enter__ has just signed in
+
+    def fresh(self):
+        """Renew the access token before it expires; a run with Claude Code can last ~2 hours."""
+        if time.monotonic() - self.refreshed > self.TOKEN_MAX_AGE:
+            self.client.refresh_authorization()
+            self.refreshed = time.monotonic()
+
+    def read(self, params, timeout):
+        """GET the workbook resource. Reads (never writes) retry once on a dropped idle connection."""
+        for attempt in (1, 2):
+            try:
+                response = self.session.get(DRIVE_API + "/files/" + WORKBOOK_FILE_ID, params=params, timeout=timeout)
+                break
+            except requests_connection_errors() as exc:
+                if attempt == 2:
+                    raise
+                log("drive_read_retry", error=type(exc).__name__)
+                time.sleep(3)
+        response.raise_for_status()
+        return response
 
     def metadata(self):
-        response = self.session.get(DRIVE_API + "/files/" + WORKBOOK_FILE_ID, params={
+        self.fresh()
+        response = self.read({
             "fields": "id,name,md5Checksum,modifiedTime,trashed,capabilities(canEdit)",
             "supportsAllDrives": "true"}, timeout=30)
         response.raise_for_status()
@@ -186,9 +215,7 @@ class Workbook:
         `version`, which also moves on Drive's own post-upload metadata updates."""
         for attempt in range(attempts):
             meta = self.metadata()
-            response = self.session.get(DRIVE_API + "/files/" + WORKBOOK_FILE_ID,
-                                        params={"alt": "media", "supportsAllDrives": "true"}, timeout=60)
-            response.raise_for_status()
+            response = self.read({"alt": "media", "supportsAllDrives": "true"}, timeout=60)
             if hashlib.md5(response.content).hexdigest() == meta.get("md5Checksum"):
                 return Queue.load(response.content, meta["md5Checksum"])
             time.sleep(5 * (attempt + 1))  # reads may be retried; writes never are
@@ -681,9 +708,13 @@ def run_once(dry_run=False, dotenv_path=None):
             raise
 
 
+class AlreadyRunning(Exception):
+    """Another worker run holds the lock."""
+
+
 @contextmanager
 def single_run(path):
-    """Non-blocking exclusive lock; raises OSError if another run holds it."""
+    """Non-blocking exclusive lock; raises AlreadyRunning if another run holds it."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a+b") as handle:
         handle.seek(0)
@@ -691,12 +722,15 @@ def single_run(path):
             handle.write(b"0")
             handle.flush()
         handle.seek(0)
-        if os.name == "nt":
-            import msvcrt
-            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
-        else:
-            import fcntl
-            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try:
+            if os.name == "nt":
+                import msvcrt
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:  # only the lock maps to "skipped"; network errors are OSErrors too
+            raise AlreadyRunning() from exc
         try:
             yield
         finally:
@@ -718,7 +752,7 @@ def main():
     try:
         with single_run(WORKER_ROOT / "state" / "claude-worker.lock"):
             result = run_once(dry_run=args.dry_run, dotenv_path=args.dotenv)
-    except OSError:
+    except AlreadyRunning:
         result = {"action": "skipped", "detail": "another worker run is active"}
     except (Stop, StaleWrite) as exc:
         result = {"action": "stopped", "detail": type(exc).__name__ + ": " + str(exc)}

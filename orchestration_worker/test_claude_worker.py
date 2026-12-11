@@ -1,4 +1,5 @@
 import io
+import sys
 import json
 import tempfile
 import unittest
@@ -194,6 +195,37 @@ class FetchTests(unittest.TestCase):
         with patch.object(cw.time, "sleep"):
             q = cw.Workbook(Mock(session=session)).fetch()
         self.assertEqual(q.version, hashlib.md5(content).hexdigest())
+
+    def test_token_is_renewed_after_40_minutes(self):
+        session = Mock()
+        session.get.return_value.json.return_value = {"md5Checksum": "x", "capabilities": {"canEdit": True}}
+        client = Mock(session=session)
+        book = cw.Workbook(client)
+        book.metadata()
+        client.refresh_authorization.assert_not_called()
+        book.refreshed -= 41 * 60
+        book.metadata()
+        client.refresh_authorization.assert_called_once()
+
+    def test_dropped_connection_on_read_is_retried_once(self):
+        import requests
+        meta = Mock(); meta.json.return_value = {"md5Checksum": "x", "capabilities": {"canEdit": True}}
+        session = Mock(); session.get.side_effect = [requests.ConnectionError("reset"), meta]
+        with patch.object(cw.time, "sleep"):
+            self.assertEqual(cw.Workbook(Mock(session=session)).metadata()["md5Checksum"], "x")
+        session.get.side_effect = [requests.ConnectionError("a"), requests.ConnectionError("b")]
+        with patch.object(cw.time, "sleep"), self.assertRaises(requests.ConnectionError):
+            cw.Workbook(Mock(session=session)).metadata()
+
+
+class MainTests(unittest.TestCase):
+    def test_network_error_is_an_error_not_a_skipped_run(self):
+        import requests
+        with tempfile.TemporaryDirectory() as root, patch.object(cw, "WORKER_ROOT", Path(root)), \
+                patch.object(cw, "run_once", side_effect=requests.HTTPError("401")), \
+                patch.object(sys, "argv", ["claude_worker.py"]), patch.object(cw, "log") as log:
+            self.assertEqual(cw.main(), 1)
+        self.assertEqual(log.call_args_list[-1].args[0], "error")
 
 
 class ClaudeArgsTests(unittest.TestCase):
