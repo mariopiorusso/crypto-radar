@@ -292,7 +292,8 @@ def branch_name(task_id, attempt):
 
 
 def prepare_worktree(task_id, branch, base):
-    path = WORKSPACES / re.sub(r"[^A-Za-z0-9_-]+", "-", task_id)
+    # One worktree per attempt: a retry gets a fresh branch and folder; a resume reuses its own.
+    path = WORKSPACES / re.sub(r"[^A-Za-z0-9_-]+", "-", branch.removeprefix("claude/"))
     git("fetch", "origin", base)
     if path.exists():
         if git("rev-parse", "--abbrev-ref", "HEAD", cwd=path) != branch:
