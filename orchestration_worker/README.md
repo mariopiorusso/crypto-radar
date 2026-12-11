@@ -510,3 +510,39 @@ discovery of this CLI's saved sessions must be verified in the installed host.
 
 Older ephemeral tasks retain their existing prompts and reports, but have no
 recoverable Codex session ID. They are not rerun to manufacture conversation history.
+
+## Claude worker (Agent Worker Queue workbook)
+
+`claude_worker.py` is the scheduled worker for the Drive workbook
+"Crypto Radar - Agent Worker Queue" and follows its WorkerProtocol sheet (schema 2.5).
+The Python controller does every workbook read and write; Claude Code (headless,
+`claude -p`) only edits code in an isolated worktree under `workspaces/` and never pushes.
+
+Each run (every 15 minutes, never overlapping):
+
+1. Download the workbook with the scanner's Drive OAuth sign-in from the repo `.env`.
+2. Decide: blocking OPEN clarification, another active worker or IN_REVIEW -> no write;
+   MERGE_READY -> merge only the exact `approved_head_sha`, then DONE (or back to IN_REVIEW
+   with `last_error`); blocking ANSWERED clarification -> resume that task; otherwise claim the
+   best READY task (P0..P3, then queue_order; dependencies DONE; attempts left).
+3. Claim (CLAIMED, re-read), start (IN_PROGRESS), heartbeat every 10 minutes while Claude Code works.
+4. Push `claude/<task>-a<attempt>`, open a PR, publish IN_REVIEW with pr_url, commit_sha,
+   result_summary and finished_at_utc in one save. Or record an OPEN clarification, or BLOCKED/FAILED.
+
+Every save first checks the workbook's content md5 (Drive's `version` also moves on Drive's own
+post-upload updates, so it isn't used); a stale write is dropped, never retried.
+
+Run it from a dedicated clone (e.g. `C:\crypto-radar-worker`), not the scanner checkout, because
+task worktrees are created from the clone that holds the script. The Drive sign-in and Python env
+are reused from the scanner checkout:
+
+```powershell
+git clone https://github.com/mariopiorusso/crypto-radar C:\crypto-radar-worker
+cd C:\crypto-radar-worker\orchestration_worker
+# read-only check: prints the decision, writes nothing
+C:\crypto-radar\.venv\Scripts\python.exe claude_worker.py --dry-run --dotenv C:\crypto-radar\.env
+# install the 15-minute task (defaults: that venv, that .env, ~\.local\bin\claude.exe)
+.\install_claude_worker.ps1
+```
+
+Logs: `logs/claude-worker.jsonl` plus one Claude Code transcript per run in `logs/`.
