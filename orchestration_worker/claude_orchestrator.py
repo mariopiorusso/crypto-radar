@@ -1,0 +1,335 @@
+"""Automated orchestrator step for the Agent Worker Queue (owner-authorised 2026-12-11).
+
+Runs inside the Claude worker's scheduled run, before the worker step, under the same
+lock, so the orchestrator and the worker never write at the same time. One handoff
+at most per run, and only in states the WorkerProtocol gives to the orchestrator:
+
+1. IN_REVIEW (no unresolved blocking clarification): review the PR against the task's
+   acceptance criteria with a read-only Claude Code reviewer, then
+   - APPROVE  -> MERGE_READY with approved_by/approved_at_utc/approved_head_sha
+                 (the worker then merges it with its usual head and check guards);
+   - CHANGES  -> an ANSWERED blocking review clarification carrying the feedback
+                 (the worker resumes the same branch), at most MAX_REVIEW_ROUNDS times;
+   - otherwise, or when the PR touches anything outside research paths, it stays
+     IN_REVIEW with last_error "Needs owner review", and is not reviewed again at that head.
+2. BLOCKED with a transient error (e.g. a Claude usage limit) and attempts left, after a
+   cool-down -> READY again.
+3. Nothing in flight -> promote the best BACKLOG task whose dependencies are DONE and whose
+   spec and acceptance rows are filled, to READY.
+
+Answering a worker's own OPEN clarification stays with the owner. Set CLAUDE_ORCHESTRATOR=off
+to disable this step. Nothing here touches production, real capital or the scanner.
+"""
+
+import json
+import os
+import re
+import shutil
+from datetime import timedelta
+
+import claude_worker as cw
+from claude_worker import (ACTIVE, DONE, Stop, as_int, blocking, log, parse_utc, read_rows, text,
+                           utc_now, utc_text, write_row)
+
+ORCHESTRATOR_NAME = "Claude-orchestrator"
+MAX_IN_FLIGHT = int(os.getenv("CLAUDE_ORCHESTRATOR_MAX_IN_FLIGHT", "1"))
+MAX_REVIEW_ROUNDS = int(os.getenv("CLAUDE_ORCHESTRATOR_REVIEW_ROUNDS", "2"))
+REQUEUE_COOLDOWN = timedelta(minutes=60)
+IN_FLIGHT = {"READY", "CLAIMED", "IN_PROGRESS", "IN_REVIEW", "MERGE_READY"}
+# Research deliverables can be approved automatically; anything else needs the owner.
+AUTO_APPROVE_PATHS = ("docs/", "research/", "scripts/", "tests/")
+REVIEW_ALLOWED_TOOLS = ("Read,Glob,Grep,Bash(git diff *),Bash(git log *),Bash(git show *),"
+                        "Bash(python -m pytest *),Bash(python -m unittest *),Bash(ls *),Bash(dir *)")
+REVIEW_DISALLOWED_TOOLS = "Edit,Write,NotebookEdit,WebFetch,WebSearch,Bash(git push *),Bash(git commit *)"
+AUTHORISATION = "Owner authorised automated review, MERGE_READY and promotion for research tasks (2026-12-11)."
+
+
+def enabled():
+    return os.getenv("CLAUDE_ORCHESTRATOR", "on").lower() not in ("0", "off", "false", "no")
+
+
+def deps_of(task):
+    return [d.strip() for d in re.split(r"[;,]", text(task["depends_on_task_ids"])) if d.strip()]
+
+
+def priority_rank(task):
+    priority = text(task["priority"]).upper()
+    return int(priority[1]) if re.fullmatch(r"P[0-3]", priority) else 9
+
+
+def spec_ready(queue, task):
+    spec_id = text(task["task_spec_id"]) or text(task["task_id"])
+    specs = [r for r in read_rows(queue.workbook["TaskSpecs"], "task_spec_id") if text(r["task_spec_id"]) == spec_id]
+    if len(specs) != 1:
+        return False
+    spec = specs[0]
+    if not all(text(spec.get(k)) for k in ("objective", "worker_instructions", "guardrails", "required_deliverable")):
+        return False
+    return any(text(a["criterion"]) for a in queue.acceptance(text(task["task_id"])))
+
+
+def escalated_at(task):
+    return re.findall(r"review_escalated_head=([0-9a-f]{40})", text(task["result_summary"]))
+
+
+def decide(queue, now=None):
+    """Return (action, task_id, detail) for the orchestrator. Pure: no I/O."""
+    now = now or utc_now()
+    statuses = {text(t["task_id"]): text(t["status"]).upper() for t in queue.tasks}
+    open_tasks = {tid for tid, s in statuses.items() if s not in (DONE, "CANCELLED")}
+    for clar in queue.clarifications:
+        if blocking(clar) and text(clar["task_id"]) in open_tasks and \
+                text(clar["status"]).upper() in ("OPEN", "ANSWERED"):
+            return "none", text(clar["task_id"]), "unresolved blocking clarification " + text(clar["clarification_id"])
+    if any(s in ACTIVE or s == "MERGE_READY" for s in statuses.values()):
+        return "none", None, "worker owns the queue"
+
+    review = sorted((as_int(t["queue_order"], 10**9), text(t["task_id"])) for t in queue.tasks
+                    if statuses[text(t["task_id"])] == "IN_REVIEW" and text(t["pr_url"])
+                    and text(t["commit_sha"]) not in escalated_at(t))
+    if review:
+        return "review", review[0][1], "IN_REVIEW"
+    if any(s == "IN_REVIEW" for s in statuses.values()):
+        return "none", None, "IN_REVIEW waits for the owner"
+
+    for task in sorted(queue.tasks, key=lambda t: as_int(t["queue_order"], 10**9)):
+        updated = parse_utc(task["updated_at_utc"])
+        if statuses[text(task["task_id"])] == "BLOCKED" and text(task["last_error"]).startswith("Transient") \
+                and as_int(task["attempt_count"]) < as_int(task["max_attempts"]) \
+                and updated and now - updated >= REQUEUE_COOLDOWN:
+            return "requeue", text(task["task_id"]), "transient BLOCKED"
+
+    if sum(s in IN_FLIGHT for s in statuses.values()) >= MAX_IN_FLIGHT:
+        return "none", None, "enough work in flight"
+    eligible = []
+    for task in queue.tasks:
+        task_id = text(task["task_id"])
+        if statuses[task_id] != "BACKLOG" or text(task["assigned_to"]):
+            continue
+        if as_int(task["attempt_count"]) >= as_int(task["max_attempts"]):
+            continue
+        if text(task["repo_url"]).removesuffix(".git").rstrip("/") != cw.REPO_URL:
+            continue
+        if any(statuses.get(dep) != DONE for dep in deps_of(task)) or not spec_ready(queue, task):
+            continue
+        eligible.append((priority_rank(task), as_int(task["queue_order"], 10**9), task_id))
+    if eligible:
+        return "promote", min(eligible)[2], "BACKLOG with dependencies DONE"
+    return "none", None, "nothing to promote"
+
+
+# ------------------------------------------------------------------------- writes
+
+def owned(book, task_id, status):
+    queue = book.fetch()
+    task = queue.task(task_id)
+    if text(task["status"]).upper() != status:
+        raise Stop(task_id + " changed state to " + text(task["status"]) + " before the orchestrator wrote")
+    return queue, task
+
+
+def promote(book, task_id):
+    queue, task = owned(book, task_id, "BACKLOG")
+    now = utc_now()
+    write_row(queue.workbook["Tasks"], task["_row"], {"status": "READY", "updated_at_utc": utc_text(now)})
+    book.save(queue, "promote " + task_id)
+    log("promoted", task_id=task_id)
+    return {"action": "promoted", "task_id": task_id}
+
+
+def requeue(book, task_id):
+    queue, task = owned(book, task_id, "BLOCKED")
+    now = utc_now()
+    write_row(queue.workbook["Tasks"], task["_row"], {
+        "status": "READY", "assigned_to": None, "claimed_at_utc": None, "lease_until_utc": None,
+        "last_error": "Re-queued by " + ORCHESTRATOR_NAME + " after: " + text(task["last_error"])[:400],
+        "updated_at_utc": utc_text(now)})
+    book.save(queue, "requeue " + task_id)
+    log("requeued", task_id=task_id)
+    return {"action": "requeued", "task_id": task_id}
+
+
+def review_rounds(queue, task_id):
+    return sum(1 for c in queue.clarifications
+               if text(c["task_id"]) == task_id and text(c["asked_by"]) == ORCHESTRATOR_NAME)
+
+
+def publish_verdict(book, task_id, head, verdict):
+    """One save carrying the whole handoff, after checking the task did not move."""
+    queue, task = owned(book, task_id, "IN_REVIEW")
+    if text(task["commit_sha"]) != head:
+        raise Stop(task_id + " head changed during review")
+    now = utc_now()
+    outcome = verdict["verdict"]
+    summary = text(task["result_summary"])
+    notes = text(verdict.get("summary"))[:300].replace("|", "/")
+    for row in queue.acceptance(task_id):
+        found = [c for c in verdict.get("criteria", []) if text(c.get("id")) == text(row["criterion_id"])]
+        if found:
+            write_row(queue.workbook["Acceptance"], row["_row"], {
+                "review_status": "PASS" if found[0].get("pass") is True else "FAIL",
+                "evidence_link": text(task["pr_url"]),
+                "reviewer_notes": (ORCHESTRATOR_NAME + " at " + head[:12] + ": " + text(found[0].get("evidence")))[:1000]})
+    values = {"updated_at_utc": utc_text(now)}
+    if outcome == "APPROVE":
+        values.update(status="MERGE_READY", last_error=None, result_summary=summary
+                      + " | approved_by=" + ORCHESTRATOR_NAME + " approved_at_utc=" + utc_text(now)
+                      + " approved_head_sha=" + head + " review=" + notes)
+    elif outcome == "CHANGES_REQUESTED":
+        sheet = queue.workbook["Clarifications"]
+        clar_id = "REVIEW-" + re.sub(r"[^A-Z0-9]+", "", task_id.upper()) + "-" + now.strftime("%Y%m%d%H%M%S")
+        write_row(sheet, cw.first_empty_row(sheet, "clarification_id"), {
+            "clarification_id": clar_id, "task_id": task_id, "asked_by": ORCHESTRATOR_NAME,
+            "asked_at_utc": utc_text(now), "blocking": "YES", "status": "ANSWERED",
+            "question": "Review of " + text(task["pr_url"]) + " at " + head + ": changes requested.",
+            "context": notes, "answer": text(verdict.get("feedback"))[:4000],
+            "answered_by": ORCHESTRATOR_NAME, "answered_at_utc": utc_text(now),
+            "decision_evidence": AUTHORISATION, "checkpoint_ref": "PR head " + head})
+        values.update(result_summary=summary + " | review_changes_requested_head=" + head)
+    else:
+        values.update(last_error=("Needs owner review: " + text(verdict.get("summary")))[:2000],
+                      result_summary=summary + " | review_escalated_head=" + head)
+    write_row(queue.workbook["Tasks"], task["_row"], values)
+    book.save(queue, "review " + outcome.lower() + " " + task_id)
+    log("reviewed", task_id=task_id, verdict=outcome, head=head)
+    return {"action": "reviewed", "task_id": task_id, "verdict": outcome, "head": head}
+
+
+# ------------------------------------------------------------------------- review
+
+def protected_files(files):
+    return [f for f in files if not f.startswith(AUTO_APPROVE_PATHS)]
+
+
+def build_review_prompt(task, spec, acceptance, base, head, files):
+    lines = [
+        "You are the Crypto Radar orchestrator, reviewing a worker's pull request before merge.",
+        "The current directory is a read-only checkout of the PR head " + head + ". Base: origin/" + base + ".",
+        "Inspect the change with `git diff origin/" + base + "...HEAD` and by reading files. Do not edit anything.",
+        "Run the tests the PR adds or changes (python -m pytest <paths> or python -m unittest) and report the result.",
+        "",
+        "Task " + text(task["task_id"]) + ": " + text(task["title"]),
+        "## Objective\n" + text(spec.get("objective")),
+        "## Instructions given to the worker\n" + text(spec.get("worker_instructions")),
+        "## Guardrails (any breach means CHANGES_REQUESTED or ESCALATE)\n" + text(spec.get("guardrails")),
+        "## Required deliverable\n" + text(spec.get("required_deliverable")),
+        "## Worker's summary\n" + text(task["result_summary"]),
+        "## Changed files\n" + "\n".join(files),
+        "## Acceptance criteria",
+    ]
+    lines += ["- " + text(a["criterion_id"]) + ": " + text(a["criterion"]) for a in acceptance]
+    lines += [
+        "",
+        "## How to decide",
+        "- APPROVE only if every acceptance criterion is met with evidence in the PR, the tests pass, no guardrail",
+        "  is breached, nothing touches production, trading or the scanner, and no claim is unsupported.",
+        "- CHANGES_REQUESTED if the worker can fix the gaps on the same branch; give concrete, actionable feedback.",
+        "- ESCALATE if the owner must decide (scope change, guardrail question, real-money or production impact).",
+        "- Judge the work on evidence; do not reward length. Missing evidence is a failed criterion.",
+        "",
+        "Finish with exactly one fenced ```json block, nothing after it:",
+        '{"verdict": "APPROVE" | "CHANGES_REQUESTED" | "ESCALATE",',
+        ' "criteria": [{"id": "AC-01", "pass": true | false, "evidence": "<=300 chars"}],',
+        ' "tests": "what you ran and the result",',
+        ' "summary": "<=300 chars overall assessment",',
+        ' "feedback": "for CHANGES_REQUESTED: numbered, actionable fixes for the worker"}',
+    ]
+    return "\n".join(lines)
+
+
+def parse_verdict(output, criterion_ids):
+    try:
+        envelope = json.loads(output)
+        body = envelope.get("result", "") if isinstance(envelope, dict) else output
+        if isinstance(envelope, dict) and envelope.get("is_error"):
+            return {"verdict": "ERROR", "summary": "Reviewer error: " + text(body)[:300]}
+    except json.JSONDecodeError:
+        body = output
+    matches = cw.RESULT_PATTERN.findall(body or "")
+    try:
+        verdict = json.loads(matches[-1]) if matches else None
+    except json.JSONDecodeError:
+        verdict = None
+    if not isinstance(verdict, dict) or verdict.get("verdict") not in ("APPROVE", "CHANGES_REQUESTED", "ESCALATE"):
+        return {"verdict": "ERROR", "summary": "Reviewer returned no valid verdict"}
+    passed = {text(c.get("id")) for c in verdict.get("criteria", []) if c.get("pass") is True}
+    if verdict["verdict"] == "APPROVE" and not set(criterion_ids) <= passed:
+        verdict["verdict"] = "CHANGES_REQUESTED"
+        verdict["feedback"] = (text(verdict.get("feedback")) + "\nNot every acceptance criterion was shown as met: "
+                               + ", ".join(sorted(set(criterion_ids) - passed))).strip()
+    return verdict
+
+
+def pr_details(pr_url):
+    match = re.fullmatch(re.escape(cw.REPO_URL) + r"/pull/(\d+)", pr_url)
+    if not match:
+        raise Stop("Not a PR of " + cw.REPO_URL + ": " + pr_url)
+    number = match.group(1)
+    with cw.github_session() as session:
+        pr = cw.github(session, "GET", "/pulls/" + number)
+        pr.raise_for_status()
+        files = cw.github(session, "GET", "/pulls/" + number + "/files", params={"per_page": 100})
+        files.raise_for_status()
+    return pr.json(), [f["filename"] for f in files.json()]
+
+
+def run_reviewer(prompt, head):
+    path = cw.WORKSPACES / ("review-" + head[:12])
+    cw.git("fetch", "origin")  # the head is on a pushed worker branch
+    if path.exists():
+        cw.run(["git", "worktree", "remove", "--force", str(path)], cwd=cw.REPO_ROOT, check=False)
+        shutil.rmtree(path, ignore_errors=True)
+    cw.WORKSPACES.mkdir(parents=True, exist_ok=True)
+    cw.git("worktree", "add", "--detach", str(path), head)
+    try:
+        args = cw.claude_args(os.getenv("CLAUDE_EXECUTABLE", "claude"), REVIEW_ALLOWED_TOOLS,
+                              REVIEW_DISALLOWED_TOOLS, mode="default")
+        return cw.run_claude(prompt, path, args=args, parse=lambda out: out)
+    finally:
+        cw.run(["git", "worktree", "remove", "--force", str(path)], cwd=cw.REPO_ROOT, check=False)
+
+
+def review(book, queue, task_id, reviewer=None, details=None):
+    task = queue.task(task_id)
+    head, base = text(task["commit_sha"]), text(task["base_branch"]) or "main"
+    pr, files = (details or pr_details)(text(task["pr_url"]))
+    if pr.get("state") != "open" or pr["base"]["ref"] != base or pr["head"]["sha"] != head:
+        return publish_verdict(book, task_id, head, {"verdict": "ESCALATE", "summary":
+                               "PR is not open on " + base + " at the recorded commit_sha " + head})
+    risky = protected_files(files)
+    if risky:
+        return publish_verdict(book, task_id, head, {"verdict": "ESCALATE", "summary":
+                               "PR changes files outside research paths: " + ", ".join(risky)[:250]})
+    acceptance = queue.acceptance(task_id)
+    prompt = build_review_prompt(task, queue.spec(text(task["task_spec_id"]) or task_id), acceptance, base, head, files)
+    try:
+        output = (reviewer or run_reviewer)(prompt, head)
+    except Exception as exc:
+        log("review_failed", task_id=task_id, error=type(exc).__name__, detail=str(exc)[:300])
+        return {"action": "review_failed", "task_id": task_id}  # no write; retried next run
+    if not isinstance(output, str):  # run_claude's own failure dict (e.g. the CLI exited)
+        log("review_failed", task_id=task_id, detail=text(output.get("error"))[:300])
+        return {"action": "review_failed", "task_id": task_id}
+    verdict = parse_verdict(output, [text(a["criterion_id"]) for a in acceptance])
+    if verdict["verdict"] == "ERROR":
+        log("review_failed", task_id=task_id, detail=verdict.get("summary"))
+        return {"action": "review_failed", "task_id": task_id}
+    if verdict["verdict"] == "CHANGES_REQUESTED" and review_rounds(queue, task_id) >= MAX_REVIEW_ROUNDS:
+        verdict = dict(verdict, verdict="ESCALATE", summary="Still not accepted after "
+                       + str(MAX_REVIEW_ROUNDS) + " review rounds. " + text(verdict.get("summary")))
+    return publish_verdict(book, task_id, head, verdict)
+
+
+def orchestrate(book, queue, dry_run=False):
+    """At most one orchestrator handoff. Returns the result dict, or None if nothing was done."""
+    if not enabled():
+        return None
+    action, task_id, detail = decide(queue)
+    log("orchestrator_decision", action=action, task_id=task_id, detail=detail, dry_run=dry_run)
+    if dry_run or action == "none":
+        return None
+    if action == "promote":
+        return promote(book, task_id)
+    if action == "requeue":
+        return requeue(book, task_id)
+    return review(book, queue, task_id)

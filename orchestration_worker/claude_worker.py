@@ -4,7 +4,8 @@ One run (every 15 minutes from Windows Task Scheduler, never overlapping):
 
 1. Download the workbook and decide what the worker owns, following the
    WorkerProtocol sheet (schema 2.5):
-   - blocking OPEN clarification, IN_REVIEW, BACKLOG -> orchestrator owns: no write;
+   - blocking OPEN clarification, IN_REVIEW, BACKLOG -> orchestrator owns: the worker does
+     not write (claude_orchestrator.py runs first in the same run and handles those);
    - MERGE_READY -> verify the exact approved head and merge, then DONE;
    - unresolved blocking ANSWERED clarification -> resume that task;
    - otherwise claim the best eligible READY task.
@@ -165,14 +166,48 @@ class Queue:
 
 
 class Workbook:
-    """Drive download/upload with a version guard, using the scanner's OAuth sign-in."""
+    """Drive download/upload with a version guard, using the scanner's OAuth sign-in.
+
+    A worker run can last two hours, longer than one Google access token (one hour), and
+    the heartbeat thread shares the HTTP session. So every request goes through `request`,
+    which serialises access, renews the token before it expires or after a 401, and retries
+    dropped connections. Writes stay idempotent through the content md5 (see `save`)."""
+
+    TOKEN_MAX_AGE = 45 * 60
+    RETRIES = 3
 
     def __init__(self, client):
         self.client = client
         self.session = client.session
+        self.lock = threading.RLock()
+        self.authorized_at = time.monotonic()
+
+    def reauthorize(self):
+        self.client.refresh_authorization()
+        self.session = self.client.session
+        self.authorized_at = time.monotonic()
+
+    def request(self, method, url, retry=True, **kwargs):
+        import requests
+        attempts = self.RETRIES if retry else 1
+        with self.lock:
+            for attempt in range(attempts):
+                try:
+                    if time.monotonic() - self.authorized_at > self.TOKEN_MAX_AGE:
+                        self.reauthorize()
+                    response = self.session.request(method, url, **kwargs)
+                    if response.status_code == 401:
+                        self.reauthorize()
+                        response = self.session.request(method, url, **kwargs)
+                    if response.status_code < 500 or attempt == attempts - 1:
+                        return response
+                except (requests.ConnectionError, requests.Timeout):
+                    if attempt == attempts - 1:
+                        raise
+                time.sleep(5 * (attempt + 1))
 
     def metadata(self):
-        response = self.session.get(DRIVE_API + "/files/" + WORKBOOK_FILE_ID, params={
+        response = self.request("GET", DRIVE_API + "/files/" + WORKBOOK_FILE_ID, params={
             "fields": "id,name,md5Checksum,modifiedTime,trashed,capabilities(canEdit)",
             "supportsAllDrives": "true"}, timeout=30)
         response.raise_for_status()
@@ -186,8 +221,8 @@ class Workbook:
         `version`, which also moves on Drive's own post-upload metadata updates."""
         for attempt in range(attempts):
             meta = self.metadata()
-            response = self.session.get(DRIVE_API + "/files/" + WORKBOOK_FILE_ID,
-                                        params={"alt": "media", "supportsAllDrives": "true"}, timeout=60)
+            response = self.request("GET", DRIVE_API + "/files/" + WORKBOOK_FILE_ID,
+                                    params={"alt": "media", "supportsAllDrives": "true"}, timeout=60)
             response.raise_for_status()
             if hashlib.md5(response.content).hexdigest() == meta.get("md5Checksum"):
                 return Queue.load(response.content, meta["md5Checksum"])
@@ -195,17 +230,37 @@ class Workbook:
         raise StaleWrite("Workbook kept changing during download")
 
     def save(self, queue, reason):
-        if self.metadata().get("md5Checksum") != queue.version:
-            raise StaleWrite("Workbook changed since it was read (" + reason + ")")
+        """Upload once the md5 still matches the read. If the connection drops mid-upload,
+        the md5 tells whether our bytes landed (done) or not (upload again); any other md5
+        means someone else wrote: StaleWrite, never overwritten."""
         buffer = io.BytesIO()
         queue.workbook.save(buffer)
-        response = self.session.patch(UPLOAD_API + "/files/" + WORKBOOK_FILE_ID, params={
-            "uploadType": "media", "supportsAllDrives": "true", "fields": "id,md5Checksum"},
-            data=buffer.getvalue(), headers={"Content-Type": XLSX_MIME}, timeout=120)
-        response.raise_for_status()
-        uploaded = response.json()
-        if uploaded.get("id") != WORKBOOK_FILE_ID or uploaded.get("md5Checksum") != hashlib.md5(buffer.getvalue()).hexdigest():
-            raise RuntimeError("Workbook upload readback failed")
+        ours = hashlib.md5(buffer.getvalue()).hexdigest()
+        with self.lock:
+            for attempt in range(self.RETRIES):
+                current = self.metadata().get("md5Checksum")
+                if current == ours and attempt:
+                    break
+                if current != queue.version:
+                    raise StaleWrite("Workbook changed since it was read (" + reason + ")")
+                try:
+                    response = self.request("PATCH", UPLOAD_API + "/files/" + WORKBOOK_FILE_ID, retry=False, params={
+                        "uploadType": "media", "supportsAllDrives": "true", "fields": "id,md5Checksum"},
+                        data=buffer.getvalue(), headers={"Content-Type": XLSX_MIME}, timeout=120)
+                except Exception as exc:
+                    if attempt == self.RETRIES - 1:
+                        raise
+                    log("workbook_upload_retry", reason=reason, error=type(exc).__name__)
+                    time.sleep(10 * (attempt + 1))
+                    continue
+                if response.status_code >= 500 and attempt < self.RETRIES - 1:
+                    time.sleep(10 * (attempt + 1))
+                    continue
+                response.raise_for_status()
+                uploaded = response.json()
+                if uploaded.get("id") != WORKBOOK_FILE_ID or uploaded.get("md5Checksum") != ours:
+                    raise RuntimeError("Workbook upload readback failed")
+                break
         log("workbook_saved", reason=reason)
         # Re-read after publication, as the protocol requires.
         return self.fetch()
@@ -383,16 +438,16 @@ DEFAULT_ALLOWED_TOOLS = ("Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,Bash(pyth
 DISALLOWED_TOOLS = "Bash(git push *)"
 
 
-def claude_args(executable, allowed=None):
+def claude_args(executable, allowed=None, disallowed=DISALLOWED_TOOLS, mode="acceptEdits"):
     """argv for headless Claude Code. Each tool list is ONE comma-separated value:
     a variadic list would swallow following arguments, and tool rules contain spaces."""
     allowed = ",".join(t.strip() for t in (allowed or DEFAULT_ALLOWED_TOOLS).split(",") if t.strip())
-    return [executable, "-p", "--output-format", "json", "--permission-mode", "acceptEdits",
-            "--allowedTools", allowed, "--disallowedTools", DISALLOWED_TOOLS]
+    return [executable, "-p", "--output-format", "json", "--permission-mode", mode,
+            "--allowedTools", allowed, "--disallowedTools", disallowed]
 
 
-def run_claude(prompt, cwd):
-    args = claude_args(os.getenv("CLAUDE_EXECUTABLE", "claude"), os.getenv("CLAUDE_WORKER_ALLOWED_TOOLS"))
+def run_claude(prompt, cwd, args=None, parse=None):
+    args = args or claude_args(os.getenv("CLAUDE_EXECUTABLE", "claude"), os.getenv("CLAUDE_WORKER_ALLOWED_TOOLS"))
     env = {k: v for k, v in os.environ.items() if not k.startswith(("GOOGLE_DRIVE_", "GITHUB_TOKEN", "GH_TOKEN"))}
     # Let `python` resolve to the worker's own venv (the repo's dependencies) so tests can run.
     env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env.get("PATH", "")
@@ -403,7 +458,7 @@ def run_claude(prompt, cwd):
         result.stdout + "\n--- stderr ---\n" + result.stderr, encoding="utf-8")
     if result.returncode and not result.stdout.strip():
         return {"outcome": "FAILED", "error": "Claude Code exited " + str(result.returncode) + ": " + result.stderr[-400:]}
-    return parse_result(result.stdout)
+    return (parse or parse_result)(result.stdout)
 
 
 # ------------------------------------------------------------------------ github
@@ -566,19 +621,72 @@ def work(book, task_id, attempt, clarification_ids=()):
         publish_failure(book, task_id, "BLOCKED", "Push/PR failed: " + str(exc)[:500])
         return {"action": "blocked", "task_id": task_id}
 
-    queue, task = owned_task(book, task_id, ACTIVE)
-    now = utc_now()
     summary = text(result.get("summary"))[:1500] + " | branch=" + branch
-    for clar in queue.clarifications:
-        if text(clar["clarification_id"]) in clarification_ids:
-            write_row(queue.workbook["Clarifications"], clar["_row"], {"status": "RESOLVED",
-                                                                      "resolved_at_utc": utc_text(now)})
-    write_row(queue.workbook["Tasks"], task["_row"], {
-        "status": "IN_REVIEW", "pr_url": pr_url, "commit_sha": head, "result_summary": summary,
-        "finished_at_utc": utc_text(now), "heartbeat_at_utc": utc_text(now), "last_error": None,
-        "updated_at_utc": utc_text(now)})
-    book.save(queue, "in_review " + task_id)
+    publish_in_review(book, task_id, pr_url, head, summary, clarification_ids)
     return {"action": "in_review", "task_id": task_id, "pr_url": pr_url, "commit_sha": head}
+
+
+PUBLISH_ATTEMPTS = 4
+
+
+def publish_in_review(book, task_id, pr_url, head, summary, clarification_ids=(), sleep=time.sleep):
+    """The final handoff after the PR exists. Each attempt re-reads the workbook and
+    re-checks ownership (a fresh evaluation, not a stale retry), so a dropped connection,
+    an expired token or an unrelated edit no longer strands the task IN_PROGRESS.
+    If every attempt fails, the next run's orphan recovery finds the PR and finishes it."""
+    for attempt in range(PUBLISH_ATTEMPTS):
+        try:
+            queue, task = owned_task(book, task_id, ACTIVE)
+            now = utc_now()
+            for clar in queue.clarifications:
+                if text(clar["clarification_id"]) in clarification_ids:
+                    write_row(queue.workbook["Clarifications"], clar["_row"], {"status": "RESOLVED",
+                                                                              "resolved_at_utc": utc_text(now)})
+            write_row(queue.workbook["Tasks"], task["_row"], {
+                "status": "IN_REVIEW", "pr_url": pr_url, "commit_sha": head, "result_summary": summary,
+                "finished_at_utc": utc_text(now), "heartbeat_at_utc": utc_text(now), "last_error": None,
+                "updated_at_utc": utc_text(now)})
+            book.save(queue, "in_review " + task_id)
+            return
+        except Stop:
+            raise
+        except Exception as exc:
+            log("in_review_publish_failed", task_id=task_id, attempt=attempt + 1,
+                error=type(exc).__name__, detail=str(exc)[:300])
+            if attempt == PUBLISH_ATTEMPTS - 1:
+                raise
+            sleep(30 * (attempt + 1))
+
+
+def find_task_pr(task_id, attempt, base):
+    """The open PR this worker opened for the task's current attempt, if any."""
+    branch = branch_name(task_id, attempt)
+    with github_session() as session:
+        response = github(session, "GET", "/pulls", params={"state": "open", "head": "mariopiorusso:" + branch,
+                                                            "base": base})
+        response.raise_for_status()
+        pulls = response.json()
+    return (branch, pulls[0]) if pulls else (branch, None)
+
+
+def recover_orphan(book, queue, task_id, detail, find_pr=None):
+    """An earlier run left our task CLAIMED/IN_PROGRESS. If it already opened the PR,
+    finish its handoff (IN_REVIEW); otherwise mark it BLOCKED as before."""
+    task = queue.task(task_id)
+    base = text(task["base_branch"]) or "main"
+    try:
+        branch, pr = (find_pr or find_task_pr)(task_id, as_int(task["attempt_count"]), base)
+    except Exception as exc:
+        log("orphan_pr_lookup_failed", task_id=task_id, error=type(exc).__name__, detail=str(exc)[:300])
+        branch, pr = None, None
+    if pr:
+        summary = ("Recovered handoff: the worker opened this PR but its final workbook save failed. "
+                   + text(pr.get("title"))[:300] + " | branch=" + branch)
+        publish_in_review(book, task_id, pr["html_url"], pr["head"]["sha"], summary)
+        log("orphan_recovered", task_id=task_id, pr_url=pr["html_url"])
+        return {"action": "in_review", "task_id": task_id, "pr_url": pr["html_url"], "recovered": True}
+    publish_failure(book, task_id, "BLOCKED", "Worker run ended without publishing a result (" + detail + ")")
+    return {"action": "blocked", "task_id": task_id}
 
 
 def resume(book, queue, task_id, clarification_id):
@@ -659,13 +767,25 @@ def run_once(dry_run=False, dotenv_path=None):
     with DriveClient() as client:
         book = Workbook(client)
         queue = book.fetch()
+        # Orchestrator step first (same lock, so never concurrent with the worker): at most one
+        # review, re-queue or promotion. Then the worker acts on the fresh state, so an approval
+        # is merged and a promotion is claimed in the same run.
+        from claude_orchestrator import orchestrate
+        try:
+            orchestrated = orchestrate(book, queue, dry_run=dry_run)
+        except Exception as exc:  # the orchestrator never blocks the worker step
+            orchestrated = {"action": "orchestrator_error", "detail": type(exc).__name__ + ": " + str(exc)[:300]}
+            log("orchestrator_error", detail=orchestrated["detail"])
+        if orchestrated:
+            log("orchestrator_result", **orchestrated)
+            queue = book.fetch()
         action, task_id, detail = decide(queue)
         log("decision", action=action, task_id=task_id, detail=detail, dry_run=dry_run)
         if dry_run or action in ("idle", "wait"):
-            return {"action": action, "task_id": task_id, "detail": detail, "dry_run": dry_run}
+            return {"action": action, "task_id": task_id, "detail": detail, "dry_run": dry_run,
+                    "orchestrator": orchestrated}
         if action == "orphaned":
-            publish_failure(book, task_id, "BLOCKED", "Worker run ended without publishing a result (" + detail + ")")
-            return {"action": "blocked", "task_id": task_id}
+            return recover_orphan(book, queue, task_id, detail)
         if action == "merge":
             return merge(book, queue, task_id)
         if action == "resume":

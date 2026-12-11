@@ -177,11 +177,80 @@ class WriteTests(unittest.TestCase):
 
     def test_drive_save_refuses_changed_version(self):
         session = Mock()
-        session.get.return_value.json.return_value = {"md5Checksum": "other", "capabilities": {"canEdit": True}}
+        session.request.return_value.status_code = 200
+        session.request.return_value.json.return_value = {"md5Checksum": "other", "capabilities": {"canEdit": True}}
         book = cw.Workbook(Mock(session=session))
         with self.assertRaises(cw.StaleWrite):
             book.save(queue([task("A")]), "test")
-        session.patch.assert_not_called()
+        self.assertNotIn("PATCH", [c.args[0] for c in session.request.call_args_list])
+
+    def test_publish_in_review_retries_with_a_fresh_read(self):
+        book = FakeBook(workbook_bytes([task("A", "IN_PROGRESS", assigned="Claude", attempts=1)]))
+        real_save, calls = book.save, []
+
+        def flaky(q, reason):
+            calls.append(reason)
+            if len(calls) == 1:
+                raise ConnectionError("reset by peer")
+            return real_save(q, reason)
+        book.save = flaky
+        cw.publish_in_review(book, "A", cw.REPO_URL + "/pull/9", "a" * 40, "done", sleep=lambda s: None)
+        row = book.fetch().task("A")
+        self.assertEqual((row["status"], row["pr_url"], len(calls)), ("IN_REVIEW", cw.REPO_URL + "/pull/9", 2))
+
+    def test_orphan_with_open_pr_is_recovered_to_in_review(self):
+        book = FakeBook(workbook_bytes([task("A", "IN_PROGRESS", assigned="Claude", attempts=2)]))
+        pr = {"html_url": cw.REPO_URL + "/pull/26", "head": {"sha": "b" * 40}, "title": "A: work"}
+        seen = []
+        result = cw.recover_orphan(book, book.fetch(), "A", "x",
+                                   find_pr=lambda t, a, b: seen.append((t, a, b)) or ("claude/a-a2", pr))
+        row = book.fetch().task("A")
+        self.assertEqual((row["status"], row["commit_sha"], seen), ("IN_REVIEW", "b" * 40, [("A", 2, "main")]))
+        self.assertTrue(result["recovered"])
+
+    def test_orphan_without_pr_is_blocked(self):
+        book = FakeBook(workbook_bytes([task("A", "IN_PROGRESS", assigned="Claude", attempts=1)]))
+        cw.recover_orphan(book, book.fetch(), "A", "x", find_pr=lambda t, a, b: ("claude/a-a1", None))
+        self.assertEqual(book.fetch().task("A")["status"], "BLOCKED")
+
+
+def response(status=200, payload=None, content=b""):
+    r = Mock(status_code=status, content=content)
+    r.json.return_value = payload or {}
+    return r
+
+
+class DriveSessionTests(unittest.TestCase):
+    def test_request_reauthorizes_on_401_and_retries_dropped_connections(self):
+        import requests
+        session = Mock()
+        session.request.side_effect = [requests.ConnectionError("reset"), response(401), response(200, {"ok": 1})]
+        client = Mock(session=session)
+        with patch.object(cw.time, "sleep"):
+            result = cw.Workbook(client).request("GET", "https://x")
+        self.assertEqual(result.json(), {"ok": 1})
+        client.refresh_authorization.assert_called_once()
+
+    def test_request_renews_an_old_token_before_use(self):
+        session = Mock()
+        session.request.return_value = response(200)
+        client = Mock(session=session)
+        book = cw.Workbook(client)
+        book.authorized_at -= book.TOKEN_MAX_AGE + 1
+        book.request("GET", "https://x")
+        client.refresh_authorization.assert_called_once()
+
+    def test_save_treats_a_landed_upload_as_done(self):
+        import hashlib
+        q = queue([task("A")])
+        buffer = io.BytesIO(); q.workbook.save(buffer)
+        ours = hashlib.md5(buffer.getvalue()).hexdigest()
+        meta = lambda md5: response(200, {"md5Checksum": md5, "capabilities": {"canEdit": True}})
+        session = Mock()
+        session.request.side_effect = [meta("7"), ConnectionError("dropped"), meta(ours)]
+        book = cw.Workbook(Mock(session=session))
+        with patch.object(cw.time, "sleep"), patch.object(book, "fetch", return_value="fresh"):
+            self.assertEqual(book.save(q, "t"), "fresh")
 
 
 class FetchTests(unittest.TestCase):
@@ -190,7 +259,9 @@ class FetchTests(unittest.TestCase):
         content = workbook_bytes([task("A")])
         meta = Mock(); meta.json.return_value = {"md5Checksum": hashlib.md5(content).hexdigest(), "capabilities": {"canEdit": True}}
         torn = Mock(content=b"partial"); good = Mock(content=content)
-        session = Mock(); session.get.side_effect = [meta, torn, meta, good]
+        for r in (meta, torn, good):
+            r.status_code = 200
+        session = Mock(); session.request.side_effect = [meta, torn, meta, good]
         with patch.object(cw.time, "sleep"):
             q = cw.Workbook(Mock(session=session)).fetch()
         self.assertEqual(q.version, hashlib.md5(content).hexdigest())
@@ -203,6 +274,7 @@ class ClaudeArgsTests(unittest.TestCase):
         self.assertIn("Bash(git status *)", allowed.split(","))
         self.assertIn("WebFetch", allowed.split(","))
         self.assertEqual(args[args.index("--disallowedTools") + 1], "Bash(git push *)")
+        self.assertEqual(args[args.index("--permission-mode") + 1], "acceptEdits")
         self.assertEqual(len(args), 10)
         self.assertEqual(cw.claude_args("c", " Read , Edit ")[7], "Read,Edit")
 
