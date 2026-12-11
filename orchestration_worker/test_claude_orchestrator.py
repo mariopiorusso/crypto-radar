@@ -1,5 +1,7 @@
 import json
+import tempfile
 import unittest
+from pathlib import Path
 from datetime import timedelta
 
 import claude_orchestrator as co
@@ -7,6 +9,12 @@ import claude_worker as cw
 from test_claude_worker import NOW, FakeBook, clar, queue, task, workbook_bytes
 
 HEAD = "c" * 40
+_STATE = tempfile.TemporaryDirectory()
+cw.WORKER_ROOT = Path(_STATE.name)  # review-failure counts go to a temp folder in tests
+
+
+def tearDownModule():
+    _STATE.cleanup()
 PR = cw.REPO_URL + "/pull/26"
 
 
@@ -131,10 +139,22 @@ class WriteTests(unittest.TestCase):
         co.review(book, book.fetch(), "A", reviewer=reviewer(APPROVE), details=details(head="d" * 40))
         self.assertEqual(book.fetch().task("A")["status"], "IN_REVIEW")
 
-    def test_reviewer_failure_writes_nothing(self):
-        book = FakeBook(workbook_bytes([in_review()]))
+    def test_reviewer_failure_is_retried_once_then_left_to_owner(self):
+        book = FakeBook(workbook_bytes([in_review(), task("B", "BACKLOG")]))
         result = co.review(book, book.fetch(), "A", reviewer=lambda p, h: "no verdict", details=details())
         self.assertEqual((result["action"], book.saves), ("review_failed", []))
+        self.assertEqual(co.decide(book.fetch(), NOW)[0], "review")
+        co.review(book, book.fetch(), "A", reviewer=lambda p, h: {"error": "usage limit"}, details=details())
+        row = book.fetch().task("A")
+        self.assertEqual(row["status"], "IN_REVIEW")
+        self.assertIn("review failed 2 times", row["last_error"])
+        # Not reviewed again at this head, and nothing else is promoted while it waits for the owner.
+        self.assertEqual(co.decide(book.fetch(), NOW)[:2], ("none", None))
+
+    def test_owner_wait_does_not_start_claude(self):
+        q = queue([in_review(result_summary="x | review_escalated_head=" + HEAD)])
+        self.assertEqual(co.decide(q, NOW)[0], "none")
+        self.assertEqual(cw.decide(q, NOW)[0], "wait")
 
 
 class VerdictTests(unittest.TestCase):
