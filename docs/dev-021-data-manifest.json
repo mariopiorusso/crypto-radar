@@ -1,0 +1,77 @@
+{
+ "task": "DEV-021",
+ "source": "data.binance.vision (public files), SHA-256 verified against .CHECKSUM",
+ "total_downloaded_bytes": 1475964660,
+ "cap_bytes": 50000000000,
+ "datasets": {
+  "um_fundingRate": {
+   "ledger": "data/dev021/dl/um_fundingRate/ledger.jsonl",
+   "ledger_sha256": "b9d3524f59c3811b054207a564da4ff2e634f07a8b88919caa69963970fb4118",
+   "files": 2628,
+   "status": {
+    "VERIFIED": 2139,
+    "MISSING": 489
+   },
+   "bytes": 2252372,
+   "symbols": 73,
+   "first_period": "2023-12",
+   "last_period": "2026-11",
+   "verified_digest_sha256": "eeb973f5c9b875171c4a88d2b7c71ad56415e7ae14b14705c01788f8997afcf0"
+  },
+  "um_klines_5m": {
+   "ledger": "data/dev021/dl/um_klines_5m/ledger.jsonl",
+   "ledger_sha256": "a5c18b981412644479f850d2a6092d4227ddf98f959e886ce221d1c7a99b599a",
+   "files": 2701,
+   "status": {
+    "VERIFIED": 2186,
+    "MISSING": 515
+   },
+   "bytes": 752583638,
+   "symbols": 73,
+   "first_period": "2023-11",
+   "last_period": "2026-11",
+   "verified_digest_sha256": "ee49e7b8ff1d169f0071ccc78aa7f8f930a180a513c26b98b11da991ac1cfd16"
+  },
+  "um_metrics": {
+   "ledger": "data/dev021/dl/um_metrics/ledger.jsonl",
+   "ledger_sha256": "c4e639b8ac07502033d5c018a1de8937d690131821ad8ed65a42a9d46e87eb47",
+   "files": 77818,
+   "status": {
+    "VERIFIED": 63345,
+    "MISSING": 14473
+   },
+   "bytes": 721128650,
+   "symbols": 73,
+   "first_period": "2023-12-31",
+   "last_period": "2026-11-30",
+   "verified_digest_sha256": "238be9a38f8253cd036550b99f89e0436d960057c24d0515bb6bd99a6298ce6c"
+  }
+ },
+ "aggtrades_not_downloaded": {
+  "dataset": "um_aggTrades",
+  "windows": [
+   [
+    "2024-12-24",
+    "2025-06-30"
+   ],
+   [
+    "2025-07-01",
+    "2026-11-30"
+   ]
+  ],
+  "symbols": 73,
+  "files_planned": 51611,
+  "files_present": 46214,
+  "files_missing": 5397,
+  "size_unknown": 0,
+  "total_bytes": 151956065942,
+  "cap_bytes": 50000000000,
+  "exceeds_cap": true,
+  "method": "HTTP HEAD Content-Length of every daily file the plan needs for H3/H5; nothing downloaded"
+ },
+ "metrics_checksum_list": {
+  "path": "data/dev021/metrics-file-checksums.csv",
+  "sha256": "2d2b5017a507e3846c5edebb01f1b34bd34aca76cd149af6b9122a0ca60c752e",
+  "note": "gitignored; regenerate with this script"
+ }
+}
