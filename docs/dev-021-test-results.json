@@ -1,0 +1,508 @@
+{
+ "task": "DEV-021",
+ "phase": "test (run once)",
+ "plan_id": "PR-DEV020-v1",
+ "plan_sha256": "0b952856032646bc0ca6313bbcf2e7bc53e6c28655bf9f9fe15e7a26d8cbf6bb",
+ "bench_call": {
+  "cutoff": "2026-12-01T00:00:00Z",
+  "split": {
+   "train_end": "2025-07-01T00:00:00Z",
+   "embargo_hours": 168.0
+  },
+  "period": "test",
+  "reps": 2000,
+  "seed": 7,
+  "benchmark_asset": "bitcoin",
+  "h4_window": [
+   "2025-07-08T00:00:00Z",
+   "2026-09-15T00:00:00Z"
+  ]
+ },
+ "preregistration": {
+  "path": "C:\\crypto-radar-worker\\orchestration_worker\\workspaces\\dev-021-a1\\docs\\prereg\\dev-020-plan.json",
+  "sha256": "0b952856032646bc0ca6313bbcf2e7bc53e6c28655bf9f9fe15e7a26d8cbf6bb",
+  "plan_id": "PR-DEV020-v1"
+ },
+ "files_loaded": {
+  "klines": 2186,
+  "funding": 2139,
+  "metrics": 63345
+ },
+ "feature_diagnostics": {
+  "hours": 12264,
+  "coin_hours_eligible": 839613,
+  "f8_defined": 835472,
+  "h2_defined": 835188,
+  "r72_defined": 839596
+ },
+ "regime": {
+  "btc_monthly_returns": {
+   "2025-08": -0.0647283903773036,
+   "2025-09": 0.0534191430609825,
+   "2025-10": -0.03887662647558354,
+   "2025-11": -0.17558574371584545,
+   "2025-12": -0.030030801389716255,
+   "2026-01": -0.10160464431411664,
+   "2026-02": -0.14953854050730042,
+   "2026-03": 0.019486951182527967,
+   "2026-04": 0.11816709773378364,
+   "2026-05": -0.034757697358247186,
+   "2026-06": -0.20430612654983082,
+   "2026-07": 0.07259569937241284,
+   "2026-08": 0.24959791536416698,
+   "2026-09": 0.06400159898968272,
+   "2026-10": -0.07243987273995556,
+   "2026-11": -0.231363499160245
+  },
+  "all_ok": true,
+  "h4_ok": true
+ },
+ "events": {
+  "H1_funding_neg_extreme": {
+   "events": 1670,
+   "distinct_days": 476,
+   "coins": 59
+  },
+  "H2_oi_price_up": {
+   "events": 1492,
+   "distinct_days": 440,
+   "coins": 73
+  },
+  "H4_top3_72h_gainer": {
+   "events": 2395,
+   "distinct_days": 434,
+   "coins": 71
+  }
+ },
+ "results": {
+  "H1_funding_neg_extreme": {
+   "verdict": "FAIL",
+   "criteria": {
+    "C1": {
+     "value_pct": -0.45,
+     "raw": -0.00452391541628926,
+     "holds": false,
+     "applies": true
+    },
+    "C2": {
+     "edge_pct": 0.12,
+     "ci95_pct": [
+      -0.06,
+      0.31
+     ],
+     "raw_edge": 0.001222617757333902,
+     "raw_ci": [
+      -0.0006377191999852584,
+      0.0031091368851202906
+     ],
+     "holds": false,
+     "applies": true
+    },
+    "C3": {
+     "trades": 1667,
+     "distinct_days": 475,
+     "holds": true,
+     "applies": true
+    },
+    "C4": {
+     "p": 0.09195402298850575,
+     "holm_rank": 2,
+     "holm_threshold": 0.00625,
+     "holds": false,
+     "applies": true
+    },
+    "C5": {
+     "half_edges": [
+      -1.8892867419252215e-05,
+      0.0035555427309633177
+     ],
+     "holds": false,
+     "applies": true
+    },
+    "C6": {
+     "strategy_sharpe": -1.04,
+     "btc_hold_sharpe": -0.8,
+     "strategy_max_dd_pct": -83.23,
+     "btc_hold_max_dd_pct": -52.98,
+     "strategy_net_return_pct": -69.41,
+     "btc_hold_net_return_pct": -44.84,
+     "cash": {
+      "net_return_pct": 0.0,
+      "ann_volatility_pct": 0.0,
+      "sharpe": null,
+      "max_drawdown_pct": 0.0,
+      "days": 510
+     },
+     "holds": false,
+     "applies": true
+    }
+   },
+   "holm": {
+    "p": 0.09195402298850575,
+    "rank": 2,
+    "threshold": 0.00625,
+    "significant": false
+   },
+   "half_trades": [
+    1088,
+    579
+   ],
+   "bench": {
+    "trades": 1667,
+    "distinct_days": 475,
+    "assets": 59,
+    "dropped": {
+     "no_price_series": 0,
+     "no_entry_price": 0,
+     "incomplete_horizon": 3,
+     "no_exit_price": 0,
+     "no_control": 0
+    },
+    "net_per_trade_pct": {
+     "low_0.2pct": -0.15,
+     "base_0.5pct": -0.45,
+     "stressed_1.0pct": -0.95
+    },
+    "net_per_trade_base_ci95": [
+     -0.75,
+     -0.15
+    ],
+    "edge_vs_random_pct": 0.12,
+    "edge_vs_random_ci95": [
+     -0.06,
+     0.31
+    ],
+    "hit_plus5_pct": 34.0,
+    "control_hit_plus5_pct": 22.8,
+    "exits": {
+     "tp": 504,
+     "sl": 467,
+     "time": 696
+    },
+    "win_rate_base_pct": 45.6,
+    "portfolio": {
+     "first_day": "2025-07-08",
+     "last_day": "2026-11-29",
+     "strategy": {
+      "net_return_pct": -69.41,
+      "ann_volatility_pct": 62.51,
+      "sharpe": -1.04,
+      "max_drawdown_pct": -83.23,
+      "days": 510
+     },
+     "buy_and_hold": {
+      "net_return_pct": -44.84,
+      "ann_volatility_pct": 42.01,
+      "sharpe": -0.8,
+      "max_drawdown_pct": -52.98,
+      "days": 510
+     },
+     "cash": {
+      "net_return_pct": 0.0,
+      "ann_volatility_pct": 0.0,
+      "sharpe": null,
+      "max_drawdown_pct": 0.0,
+      "days": 510
+     },
+     "strategy_minus_hold_daily_mean_ci95": [
+      -0.39,
+      0.21
+     ]
+    }
+   }
+  },
+  "H2_oi_price_up": {
+   "verdict": "FAIL",
+   "criteria": {
+    "C1": {
+     "value_pct": -0.5,
+     "raw": -0.004951295431720223,
+     "holds": false,
+     "applies": true
+    },
+    "C2": {
+     "edge_pct": 0.17,
+     "ci95_pct": [
+      -0.05,
+      0.4
+     ],
+     "raw_edge": 0.0016721109918126653,
+     "raw_ci": [
+      -0.0005469461024734685,
+      0.003993463867015018
+     ],
+     "holds": false,
+     "applies": true
+    },
+    "C3": {
+     "trades": 1492,
+     "distinct_days": 440,
+     "holds": true,
+     "applies": true
+    },
+    "C4": {
+     "p": 0.07246376811594203,
+     "holm_rank": 1,
+     "holm_threshold": 0.005,
+     "holds": false,
+     "applies": true
+    },
+    "C5": {
+     "half_edges": [
+      0.003311919422765956,
+      -6.735430511016233e-05
+     ],
+     "holds": false,
+     "applies": true
+    },
+    "C6": {
+     "strategy_sharpe": -3.15,
+     "btc_hold_sharpe": -0.8,
+     "strategy_max_dd_pct": -96.63,
+     "btc_hold_max_dd_pct": -52.98,
+     "strategy_net_return_pct": -96.1,
+     "btc_hold_net_return_pct": -44.84,
+     "cash": {
+      "net_return_pct": 0.0,
+      "ann_volatility_pct": 0.0,
+      "sharpe": null,
+      "max_drawdown_pct": 0.0,
+      "days": 510
+     },
+     "holds": false,
+     "applies": true
+    }
+   },
+   "holm": {
+    "p": 0.07246376811594203,
+    "rank": 1,
+    "threshold": 0.005,
+    "significant": false
+   },
+   "half_trades": [
+    768,
+    724
+   ],
+   "bench": {
+    "trades": 1492,
+    "distinct_days": 440,
+    "assets": 73,
+    "dropped": {
+     "no_price_series": 0,
+     "no_entry_price": 0,
+     "incomplete_horizon": 0,
+     "no_exit_price": 0,
+     "no_control": 0
+    },
+    "net_per_trade_pct": {
+     "low_0.2pct": -0.2,
+     "base_0.5pct": -0.5,
+     "stressed_1.0pct": -1.0
+    },
+    "net_per_trade_base_ci95": [
+     -0.78,
+     -0.18
+    ],
+    "edge_vs_random_pct": 0.17,
+    "edge_vs_random_ci95": [
+     -0.05,
+     0.4
+    ],
+    "hit_plus5_pct": 41.7,
+    "control_hit_plus5_pct": 22.8,
+    "exits": {
+     "tp": 552,
+     "sl": 497,
+     "time": 443
+    },
+    "win_rate_base_pct": 44.8,
+    "portfolio": {
+     "first_day": "2025-07-08",
+     "last_day": "2026-11-29",
+     "strategy": {
+      "net_return_pct": -96.1,
+      "ann_volatility_pct": 66.44,
+      "sharpe": -3.15,
+      "max_drawdown_pct": -96.63,
+      "days": 510
+     },
+     "buy_and_hold": {
+      "net_return_pct": -44.84,
+      "ann_volatility_pct": 42.01,
+      "sharpe": -0.8,
+      "max_drawdown_pct": -52.98,
+      "days": 510
+     },
+     "cash": {
+      "net_return_pct": 0.0,
+      "ann_volatility_pct": 0.0,
+      "sharpe": null,
+      "max_drawdown_pct": 0.0,
+      "days": 510
+     },
+     "strategy_minus_hold_daily_mean_ci95": [
+      -0.79,
+      -0.18
+     ]
+    }
+   }
+  },
+  "H3_large_taker_buy": {
+   "verdict": "NOT_TESTED",
+   "reason": "aggTrades for the H3 windows exceed the 50 GB DEV-021 download cap (not approved / not obtainable within the cap)",
+   "holm": {
+    "p": 1.0,
+    "rank": 4,
+    "threshold": 0.0125,
+    "significant": false
+   }
+  },
+  "H4_top3_72h_gainer": {
+   "verdict": "FAIL",
+   "criteria": {
+    "C1": {
+     "value_pct": -0.39,
+     "raw": -0.00393405807105807,
+     "holds": false,
+     "applies": false
+    },
+    "C2": {
+     "edge_pct": 0.13,
+     "ci95_pct": [
+      -0.07,
+      0.33
+     ],
+     "raw_edge": 0.0012753285567960496,
+     "raw_ci": [
+      -0.000717018151751303,
+      0.0032576733067252485
+     ],
+     "holds": false,
+     "applies": true
+    },
+    "C3": {
+     "trades": 2395,
+     "distinct_days": 434,
+     "holds": true,
+     "applies": true
+    },
+    "C4": {
+     "p": 0.8920539730134932,
+     "holm_rank": 3,
+     "holm_threshold": 0.008333333333333333,
+     "holds": false,
+     "applies": true
+    },
+    "C5": {
+     "half_edges": [
+      0.0022422239322817815,
+      0.0003879969216546952
+     ],
+     "holds": false,
+     "applies": true
+    },
+    "C6": {
+     "strategy_sharpe": -2.05,
+     "btc_hold_sharpe": -0.45,
+     "strategy_max_dd_pct": -80.16,
+     "btc_hold_max_dd_pct": -52.98,
+     "strategy_net_return_pct": -72.62,
+     "btc_hold_net_return_pct": -28.13,
+     "cash": {
+      "net_return_pct": 0.0,
+      "ann_volatility_pct": 0.0,
+      "sharpe": null,
+      "max_drawdown_pct": 0.0,
+      "days": 434
+     },
+     "holds": false,
+     "applies": false
+    }
+   },
+   "holm": {
+    "p": 0.8920539730134932,
+    "rank": 3,
+    "threshold": 0.008333333333333333,
+    "significant": false
+   },
+   "half_trades": [
+    1146,
+    1249
+   ],
+   "bench": {
+    "trades": 2395,
+    "distinct_days": 434,
+    "assets": 71,
+    "dropped": {
+     "no_price_series": 0,
+     "no_entry_price": 0,
+     "incomplete_horizon": 0,
+     "no_exit_price": 0,
+     "no_control": 0
+    },
+    "net_per_trade_pct": {
+     "low_0.2pct": -0.09,
+     "base_0.5pct": -0.39,
+     "stressed_1.0pct": -0.89
+    },
+    "net_per_trade_base_ci95": [
+     -0.61,
+     -0.17
+    ],
+    "edge_vs_random_pct": 0.13,
+    "edge_vs_random_ci95": [
+     -0.07,
+     0.33
+    ],
+    "hit_plus5_pct": 42.1,
+    "control_hit_plus5_pct": 20.9,
+    "exits": {
+     "tp": 890,
+     "sl": 794,
+     "time": 711
+    },
+    "win_rate_base_pct": 46.1,
+    "portfolio": {
+     "first_day": "2025-07-08",
+     "last_day": "2026-09-14",
+     "strategy": {
+      "net_return_pct": -72.62,
+      "ann_volatility_pct": 47.5,
+      "sharpe": -2.05,
+      "max_drawdown_pct": -80.16,
+      "days": 434
+     },
+     "buy_and_hold": {
+      "net_return_pct": -28.13,
+      "ann_volatility_pct": 42.25,
+      "sharpe": -0.45,
+      "max_drawdown_pct": -52.98,
+      "days": 434
+     },
+     "cash": {
+      "net_return_pct": 0.0,
+      "ann_volatility_pct": 0.0,
+      "sharpe": null,
+      "max_drawdown_pct": 0.0,
+      "days": 434
+     },
+     "strategy_minus_hold_daily_mean_ci95": [
+      -0.48,
+      0.04
+     ]
+    }
+   }
+  },
+  "H5_flow_and_position": {
+   "verdict": "NOT_TESTED",
+   "reason": "needs the H3 condition (aggTrades), see H3",
+   "holm": {
+    "p": 1.0,
+    "rank": 5,
+    "threshold": 0.025,
+    "significant": false
+   }
+  }
+ },
+ "runtime_s": 1292.4
+}
