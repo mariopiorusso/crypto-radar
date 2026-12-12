@@ -1,0 +1,53 @@
+{
+ "task": "DEV-020",
+ "note": "Every requested file period is on or before 2025-06-30 (development period). Full ledger and access log stay in data/dev020 (gitignored); their SHA-256 are below.",
+ "ledger": {
+  "path": "data/dev020/dl/ledger.jsonl",
+  "sha256": "f35cd5122118ac683fb67662c9812edae2634abb4242ccdf877062b04d58425e",
+  "datasets": {
+   "um_aggTrades": {
+    "requests": 24,
+    "status": {
+     "VERIFIED": 24
+    },
+    "bytes": 45533808,
+    "symbols": 3,
+    "first_period": "2025-06-23",
+    "last_period": "2025-06-30"
+   },
+   "um_fundingRate": {
+    "requests": 864,
+    "status": {
+     "VERIFIED": 648,
+     "MISSING": 216
+    },
+    "bytes": 629093,
+    "symbols": 72,
+    "first_period": "2024-07",
+    "last_period": "2025-06"
+   },
+   "um_metrics": {
+    "requests": 288,
+    "status": {
+     "VERIFIED": 232,
+     "MISSING": 56
+    },
+    "bytes": 2639767,
+    "symbols": 72,
+    "first_period": "2025-06-27",
+    "last_period": "2025-06-30"
+   }
+  },
+  "latest_period_requested": "2025-06-30"
+ },
+ "dev_checks_access_log": {
+  "path": "data/dev020/dev_checks_log.json",
+  "sha256": "2985e71acd2475867d5731314b908a5c833672d9fdbd9f9f1a14cddd08c80f1c",
+  "dev_end": "2025-07-01T00:00:00Z",
+  "files_read": 904,
+  "rows_read": 3355639,
+  "earliest_row": "2024-07-01T00:00:00Z",
+  "latest_row": "2025-06-30T23:59:59.970000Z",
+  "all_rows_before_dev_end": true
+ }
+}

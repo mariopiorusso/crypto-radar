@@ -1,0 +1,116 @@
+{
+ "id": "PR-DEV020-v1",
+ "version": 1,
+ "title": "Pre-registered test plan: derivatives and trade-flow signals (DEV-020)",
+ "status": "FROZEN pending owner approval; any change after approval requires version 2 with the reason recorded in change_log",
+ "written_utc": "2026-12-11",
+ "authority": "This JSON is the governing plan. docs/dev-020-preregistered-test-plan.md describes it in prose; if they disagree, this file wins.",
+ "split": {"train_end": "2025-07-01T00:00:00Z", "embargo_hours": 168},
+ "signals": ["H1_funding_neg_extreme", "H2_oi_price_up", "H3_large_taker_buy", "H4_top3_72h_gainer", "H5_flow_and_position"],
+
+ "periods": {
+  "development": {"signals_from": "2024-01-01T00:00:00Z", "signals_before": "2025-07-01T00:00:00Z", "note": "bench period 'train': every trade must finish by train_end. Features may use lookback data from before 2024-01-01."},
+  "embargo": {"from": "2025-07-01T00:00:00Z", "before": "2025-07-08T00:00:00Z", "note": "no signals evaluated; covers the 24 h trade horizon plus the 72 h / 7-day feature lookbacks"},
+  "test": {"signals_from": "2025-07-08T00:00:00Z", "signals_before": "2026-12-01T00:00:00Z", "bench_cutoff": "2026-12-01T00:00:00Z",
+           "note": "Ends 2026-12-01 instead of the snapshot cutoff 2026-12-09T16:24:31Z because Binance publishes fundingRate monthly only (December 2026 file not yet published). Trades whose 24 h horizon ends after the cutoff are dropped by the bench (incomplete_horizon)."},
+  "test_halves": {"first": ["2025-07-08T00:00:00Z", "2026-03-20T00:00:00Z"], "second": ["2026-03-20T00:00:00Z", "2026-12-01T00:00:00Z"], "rule": "by signal time; 255 and 256 calendar days"},
+  "H4_test_window": {"signals_from": "2025-07-08T00:00:00Z", "signals_before": "2026-09-15T00:00:00Z",
+                     "halves": {"first": ["2025-07-08T00:00:00Z", "2026-02-10T00:00:00Z"], "second": ["2026-02-10T00:00:00Z", "2026-09-15T00:00:00Z"]},
+                     "reason": "H4 was found on CRADAR-SNAPSHOT-002 data (2026-09-15 to 2026-12-09); that window is excluded from H4's confirmatory test."},
+  "regime_precondition": "Computed by the test run, not before: among the calendar months August 2025 to November 2026, BTCUSDT perpetual close-to-close monthly return (last 5m close of the month vs last 5m close of the previous month) must be >= +5% in at least one month and <= -5% in at least one month (H4: months August 2025 to August 2026). If not, every verdict is INCONCLUSIVE_REGIME instead of PASS/FAIL."
+ },
+
+ "universe": {
+  "source": "docs/dev-019-universe-coverage.csv as committed at main 5407587",
+  "rule": "rows with binance_um_status == MAPPED and stablecoin != 1 (73 coins; usd-coin excluded). Asset key = coin_id, venue symbol = binance_um_symbol (e.g. pepe -> 1000PEPEUSDT, raydium -> RAYSOLUSDT). The non-ASCII symbol must be percent-encoded in URLs.",
+  "eligibility_at_t": "coin is eligible at decision hour t if its first Binance USD-M 5m kline opened at or before t - 30 days and P(s,t) is defined. Before then it is neither a signal candidate nor a control asset.",
+  "known_bias": "Coins are those present in the late-2026 scanner universe (survivorship). Both the signal and the same-hour random control come from this universe, so the edge comparison shares the bias; absolute net returns do not cancel it."
+ },
+
+ "data": {
+  "venue": "Binance USD-M perpetuals, data.binance.vision public files only, SHA-256 verified against .CHECKSUM; any file not VERIFIED is treated as missing.",
+  "files": {
+   "klines_5m": "data/futures/um/monthly/klines/{s}/5m/{s}-5m-{YYYY-MM}.zip (daily files for a month whose monthly file is absent). Columns: open_time, open, high, low, close, volume, close_time, quote_volume, count, taker_buy_volume, taker_buy_quote_volume, ignore.",
+   "fundingRate": "data/futures/um/monthly/fundingRate/{s}/{s}-fundingRate-{YYYY-MM}.zip (calc_time ms, funding_interval_hours, last_funding_rate)",
+   "metrics": "data/futures/um/daily/metrics/{s}/{s}-metrics-{YYYY-MM-DD}.zip (create_time text UTC, sum_open_interest, sum_open_interest_value, ...). Rows are unsorted: sort and de-duplicate by create_time (keep the first occurrence).",
+   "aggTrades": "data/futures/um/daily/aggTrades/{s}/{s}-aggTrades-{YYYY-MM-DD}.zip (agg_trade_id, price, quantity, first_trade_id, last_trade_id, transact_time ms, is_buyer_maker)"
+  },
+  "missing_rule": "A missing file, row or cell makes the dependent feature undefined (never zero); an undefined feature makes the condition false.",
+  "h3_data_budget": "Full-universe aggTrades for the H3 windows is roughly 50,000 symbol-days (about 100-250 GB; mid caps ~1.9 MB/day measured on the development sample, BTCUSDT ~35 MB/day). This exceeds the 2 GB approved for DEV-019 and needs an explicit owner decision before DEV-021 downloads it (download-aggregate-delete is acceptable to keep disk small). Without that approval H3 and H5 are NOT_TESTED. H3 needs aggTrades from 2024-12-24 (7-day threshold lookback before the H3 development window) and for the whole test window.",
+  "h3_development_window": "H3 and H5 development checks use 2025-01-01 to 2025-06-30 only, to limit download volume. The test window is unchanged."
+ },
+
+ "decision_grid": "Every whole UTC hour t. A condition is evaluated with data known strictly before t, as defined per feature.",
+
+ "features": {
+  "P": "P(s,t) = close of the 5m kline with open_time = t - 5 min (it closes at t - 1 ms). Undefined if that kline is missing.",
+  "F8": "F8(s,t) = last_funding_rate * 8 / funding_interval_hours of the fundingRate row with the largest calc_time < t. Undefined if none, or if t - calc_time > (funding_interval_hours + 1) hours.",
+  "OI_and_Pm": "From the metrics row with create_time = t - 5 min, treated as known at t: OI(s,t) = sum_open_interest (base units); Pm(s,t) = sum_open_interest_value / sum_open_interest. Undefined if the row is missing or either value <= 0.",
+  "dOI24": "OI(s,t) / OI(s,t-24h) - 1",
+  "dPm24": "Pm(s,t) / Pm(s,t-24h) - 1",
+  "large_trade_threshold": "T(s,d) for UTC day d = max(10,000 USDT, Q99), Q99 = 99th percentile (numpy 'linear' method) of aggTrade notional (price * quantity, USDT) over all aggTrades of symbol s with transact_time in UTC days d-7 .. d-1. Undefined unless all 7 daily files are present. Each aggTrade row counts as one trade (no regrouping of rows into parent orders).",
+  "LTP24": "Over aggTrades of s with transact_time in [t - 24h, t): a trade is large if notional >= T(s, UTC day of the trade). Taker buy if is_buyer_maker is false, taker sell if true. B, S = summed large-trade notional by taker side, N = number of large trades. LTP24 = (B - S) / (B + S); 0 if N = 0. Undefined if any needed T is undefined or any daily file overlapping the window is missing.",
+  "R72": "R72(s,t) = P(s,t) / P(s,t-72h) - 1",
+  "rank72": "rank of R72(s,t) in descending order among coins eligible at t with defined R72; ties broken by coin_id ascending."
+ },
+
+ "hypotheses": {
+  "H1_funding_neg_extreme": {"mechanism": "Deeply negative funding means crowded, paying shorts; forced short covering and funding pressure lead to an upward reversal.", "condition": "F8(s,t) <= -0.0005 (-0.05% per 8 h)", "direction": "long", "expected_edge_sign": "+"},
+  "H2_oi_price_up": {"mechanism": "Open interest and price rising together means new longs are entering with conviction; the trend continues over the next day.", "condition": "dOI24(s,t) >= 0.10 AND dPm24(s,t) >= 0.03", "direction": "long", "expected_edge_sign": "+"},
+  "H3_large_taker_buy": {"mechanism": "Net aggressive buying by large takers reflects informed or persistent demand that is not yet in the price.", "condition": "N >= 20 AND LTP24(s,t) >= 0.20", "direction": "long", "expected_edge_sign": "+"},
+  "H4_top3_72h_gainer": {"mechanism": "Short-horizon overextension reverses (CRADAR-SNAPSHOT-002: 72 h winners underperform the next day). Tested as an avoid/exit filter only: a PASS never licenses buying or shorting these coins.", "condition": "rank72(s,t) <= 3", "direction": "long (evaluation trades only)", "expected_edge_sign": "-"},
+  "H5_flow_and_position": {"mechanism": "Large-taker buying is more informative when positioning supports it: either crowded shorts (H1) or new longs building with price (H2).", "condition": "H3 condition AND (H1 condition OR H2 condition), all at the same t", "direction": "long", "expected_edge_sign": "+"}
+ },
+
+ "event_rule": "For each hypothesis separately, process decision hours in time order; an event (s,t) is emitted when the condition is true and coin s had no event of that hypothesis in (t - 24h, t). Event timestamp = t (bench SignalEvent ts), direction +1, size 1.0.",
+
+ "trading_rules": {
+  "bench": "research/validation_bench (DEV-013) at main 5407587, STUDY_RULES unchanged: entry = first price strictly after t within 15 min (normally the kline closing at t + 5 min); exit +5% take-profit / -5% stop-loss on sampled prices, else close at 24 h; round-trip cost deducted once: 0.5% base (0.2% and 1.0% reported as sensitivities only).",
+  "price_series_for_bench": "for each coin, points (open_time + 300 s, close) of every 5m kline, starting 30 days after the coin's first kline. BTC buy-and-hold benchmark asset = coin_id 'bitcoin' (BTCUSDT).",
+  "funding_carry": "Not included; returns are perpetual last-price returns (spot-equivalent long).",
+  "control": "bench same-hour random coin: every eligible coin entered at every whole hour with the same rules; edge = trade net minus mean control trade of the same hour.",
+  "bench_call": "run_bench(events, prices, cutoff=2026-12-01T00:00:00Z, split=FrozenSplit(2025-07-01T00:00:00Z, 168 h), period='test', prereg_path=docs/prereg/dev-020-plan.json, prereg_sha256=<recorded SHA-256>, benchmark_asset='bitcoin', reps=2000, seed=7). H4 events are filtered to its test window before the call. Halves are separate calls with events filtered by signal time; the control is always built from the full price source.",
+  "outputs_used": ["trades", "distinct_days", "net_per_trade_pct['0.5%' base]", "edge_vs_random_pct", "edge_vs_random_ci95", "portfolio (strategy vs BTC buy-and-hold at 0.5% cost): sharpe, max_drawdown"]
+ },
+
+ "pass_criteria": {
+  "per_hypothesis_H1_H2_H3_H5": [
+   "C1: test-period mean net per trade at 0.5% cost (TP/SL rule) > 0",
+   "C2: mean edge vs same-hour random coin > 0 AND its 95% day-bootstrap CI lower bound > 0",
+   "C3: trades >= 300 AND distinct UTC entry days >= 60 (after bench drops)",
+   "C4: Holm step-down significant (see multiple_testing)",
+   "C5: mean edge vs random > 0 in each test half",
+   "C6: portfolio Sharpe (strategy, 0.5% cost) > BTC buy-and-hold Sharpe over the bench's hold window AND strategy max drawdown magnitude <= BTC buy-and-hold max drawdown magnitude"
+  ],
+  "H4": [
+   "C1-H4: not applicable (H4 is never bought); reported only",
+   "C2-H4: mean edge vs same-hour random < 0 AND its 95% day-bootstrap CI upper bound < 0",
+   "C3: trades >= 300 AND distinct days >= 60 in the H4 test window",
+   "C4: Holm step-down significant with the one-sided p for edge < 0",
+   "C5-H4: mean edge vs random < 0 in each H4 half",
+   "C6-H4: not applicable; reported only"
+  ],
+  "verdict": "PASS only if every applicable criterion holds. FAIL otherwise. NOT_TESTED if the required data were not approved or not obtainable (H3 and H5 share the aggTrades dependency). INCONCLUSIVE_REGIME if the regime precondition fails. No other verdicts; no re-runs with changed parameters under this plan version."
+ },
+
+ "multiple_testing": {
+  "family": "H1, H2, H3, H4, H5 (m = 5, fixed, including any NOT_TESTED hypothesis with p = 1)",
+  "p_value": "one-sided day-bootstrap p for the hypothesised edge sign, from the same 2000 replicates (seed 7) as the bench CI: p = (1 + #{replicate mean edge <= 0}) / (2000 + 1) for '+' hypotheses, with >= 0 for H4.",
+  "procedure": "Holm step-down at family-wise alpha = 0.025 (one-sided, matching a 95% two-sided CI): sort p ascending, reject p_(k) while p_(k) <= 0.025 / (5 - k + 1); stop at the first non-rejection."
+ },
+
+ "access_controls": {
+  "before_approval": "No test-period or embargo-period file is downloaded or opened, and no statistic is computed on any data dated 2025-07-01 or later. DEV-020 development checks read only files dated 2025-06-30 or earlier (see the dev-check access log).",
+  "known_prior_exposure": [
+   "CRADAR-SNAPSHOT-002 (2026-09-15 to 2026-12-09, inside the test window): scanner prices, the 72 h reversal result and the generally falling market were seen. No derivatives or trade-flow data existed in that snapshot. H4's test window excludes it.",
+   "DEV-019 sampled Binance metrics/funding (2026-09 to 2026-11) and aggTrades (2026-11) for BTC, STX, VVV, 1000PEPE for field and format checks only; no relation to returns was computed.",
+   "PR #20 saw holdout aggregates of scanner signals (not derivatives features).",
+   "General public knowledge of BTC price history to mid-2026 (e.g. a peak in October 2025 and a decline afterwards) was used only to expect that the regime precondition can be met; it is checked mechanically by the test run."
+  ]
+ },
+
+ "dev_check_parameters_frozen_before_checks": true,
+ "change_log": [
+  {"version": 1, "date": "2026-12-11", "change": "initial plan"}
+ ]
+}
