@@ -33,11 +33,15 @@ cost, all behind cash and BTC buy-and-hold); H3, H5 **DEFERRED** (not a pass).
 
 - **AC-01 (tested paper ledger and prospective evaluation plan; no real orders or live activation):** not
   applicable; the gate is not met. No orders, no activation. The plan below is the requirement set for when the
-  gate opens, not an activated plan.
+  gate opens, not an activated plan. The required ledger is **not delivered**, so closing DEV-016 as not
+  applicable needs the owner's acceptance; until then AC-01 is unmet, not passed.
 - **AC-02 (provenance, assumptions, limitations, reproducible results):** inputs and hashes are listed above
   and reproducible with `sha256sum` and the audit command. There are no paper-trading results to report.
 - **AC-03 (deterministic tests pass; focused PR; guardrails respected):** this PR adds only this document.
-  The existing research tests were run (see PR description). Offline only, no production change, no spending.
+  Tests run on this branch on 12 December 2026:
+  `python -m unittest tests.test_derivatives_audit tests.test_derivatives_test tests.test_derivatives_prereg tests.test_validation_bench`:
+  Ran 72 tests in 232.8s, OK. These are existing research tests; this PR adds no new code or tests.
+  Offline only, no production change, no spending.
 
 ## What would reopen DEV-016
 
