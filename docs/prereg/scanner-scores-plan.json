@@ -1,0 +1,27 @@
+{
+ "id": "PR-SCANNER-SCORES-v1",
+ "version": 1,
+ "title": "Do the scanner's own continuous scores (V1.1 pre_score, AI surge_score) predict forward returns after costs?",
+ "written_utc": "2026-12-12",
+ "status": "FROZEN before any snapshot run of research/scanner_scores/score_study.py",
+ "data": "CRADAR-SNAPSHOT-002 (cutoff 2026-12-09T16:24:31Z), opened read-only. Tables: market_observations, candidate_evaluations, assessments.",
+ "why_new": "The snapshot-002 study tested binary first-firing alerts per episode. It never tested the continuous pre_score that the scanner computes for every coin on every scan, nor the AI surge_score as a ranking.",
+ "split": {"train_end": "2026-11-16T00:00:00Z", "embargo_hours": 24, "note": "same split as the 10 Dec direction study; that study used the test period for other features, never for pre_score or surge_score"},
+ "panel": "every coin with a stored pre_score (latest candidate_evaluations row with market_ts in (h-15 min, h]) at every whole UTC hour h. Entry = first price strictly after h (<= 15 min). Exit = first price at or after entry+H (<= 30 min). Excess = return minus the same-hour mean of all panel coins.",
+ "horizons_h": [1, 6, 24, 72],
+ "primary": {
+  "signal": "pre_score",
+  "strategy": "Daily at 00:00 UTC: buy equal-weight the top quintile of scored coins by pre_score, hold 24 h, sell. Cost 0.5% round trip charged on the full book every day (conservative: assumes full turnover). Sensitivities 0.2% and 1.0%.",
+  "benchmarks": ["equal-weight all scored coins, same rules and cost", "BTC buy-and-hold over the same days, one round trip", "cash (0%)"],
+  "decision_rule": "PASS only if, in the TEST period: (a) mean daily net excess of the top-quintile book over the equal-weight book at 0.5% cost has a 95% day-bootstrap CI lower bound > 0, AND (b) the top-quintile book's cumulative net return beats BTC buy-and-hold, AND (c) the 24 h IC has the same sign in train and test. Otherwise FAIL."
+ },
+ "secondary": [
+  "IC (daily mean of hourly cross-sectional Spearman between score and forward excess return) for H in 1, 6, 24, 72 h, train and test, t-stat over days",
+  "Quintile mean 24 h excess return, train and test",
+  "Bottom quintile as an avoid filter: equal-weight book excluding the bottom quintile vs all",
+  "Daily book of coins with pre_score >= 45 (the scanner's candidate threshold) vs equal-weight",
+  "AI surge_score (assessments, kind ai): entry first price after the assessment time; 24 h excess return vs same-hour panel mean; IC; mean net for surge_score >= 80 (alert threshold) vs < 80; train and test"
+ ],
+ "not_searched": "No thresholds, quantiles, horizons or exit rules other than those listed are evaluated. Secondary results cannot turn a FAIL into a PASS; they can only motivate a new pre-registered test on new data.",
+ "uncertainty": "95% bootstrap resampling whole UTC days, 2000 reps, seed 7"
+}
