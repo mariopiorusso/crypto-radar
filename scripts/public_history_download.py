@@ -34,6 +34,9 @@ DATASETS = {
     'um_metrics': ('binance', 'daily', 'data/futures/um/daily/metrics/{s}/{s}-metrics-{d}.zip'),
     'um_fundingRate': ('binance', 'monthly', 'data/futures/um/monthly/fundingRate/{s}/{s}-fundingRate-{d}.zip'),
     'um_aggTrades': ('binance', 'daily', 'data/futures/um/daily/aggTrades/{s}/{s}-aggTrades-{d}.zip'),
+    # DEV-021: 5m klines for the bench price series (monthly; daily files for a month without a monthly file).
+    'um_klines_5m': ('binance', 'monthly', 'data/futures/um/monthly/klines/{s}/5m/{s}-5m-{d}.zip'),
+    'um_klines_5m_daily': ('binance', 'daily', 'data/futures/um/daily/klines/{s}/5m/{s}-5m-{d}.zip'),
     'um_trades': ('binance', 'daily', 'data/futures/um/daily/trades/{s}/{s}-trades-{d}.zip'),
     'spot_aggTrades': ('binance', 'daily', 'data/spot/daily/aggTrades/{s}/{s}-aggTrades-{d}.zip'),
     'cm_liquidationSnapshot': ('binance', 'daily', 'data/futures/cm/daily/liquidationSnapshot/{s}/{s}-liquidationSnapshot-{d}.zip'),

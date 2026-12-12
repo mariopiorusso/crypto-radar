@@ -1,0 +1,680 @@
+{
+ "task": "DEV-021",
+ "phase": "development (bench train)",
+ "plan_id": "PR-DEV020-v1",
+ "plan_sha256": "0b952856032646bc0ca6313bbcf2e7bc53e6c28655bf9f9fe15e7a26d8cbf6bb",
+ "window": [
+  "2024-01-01T00:00:00Z",
+  "2025-07-01T00:00:00Z"
+ ],
+ "max_row_ts_loaded": "2025-07-01T00:00:00Z",
+ "files_loaded": {
+  "klines": 2186,
+  "funding": 2139,
+  "metrics": 63345
+ },
+ "feature_diagnostics": {
+  "hours": 13128,
+  "coin_hours_eligible": 651116,
+  "f8_defined": 650846,
+  "h2_defined": 645996,
+  "r72_defined": 651116
+ },
+ "coins_with_funding": 59,
+ "coins_with_metrics": 59,
+ "coins_with_klines": 59,
+ "coverage": {
+  "aave": {
+   "symbol": "AAVEUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "aero": {
+   "symbol": "AEROUSDT",
+   "first_kline": "2024-12-04T14:15:00Z",
+   "funding_settlements": 1250,
+   "metrics_hour_rows": 5002
+  },
+  "akedo": {
+   "symbol": "AKEUSDT",
+   "first_kline": null,
+   "funding_settlements": 0,
+   "metrics_hour_rows": 0
+  },
+  "algorand": {
+   "symbol": "ALGOUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "aptos": {
+   "symbol": "APTUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "arbitrum": {
+   "symbol": "ARBUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "aster-2": {
+   "symbol": "ASTERUSDT",
+   "first_kline": null,
+   "funding_settlements": 0,
+   "metrics_hour_rows": 0
+  },
+  "avalanche-2": {
+   "symbol": "AVAXUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "bianrensheng": {
+   "symbol": "\u5e01\u5b89\u4eba\u751fUSDT",
+   "first_kline": null,
+   "funding_settlements": 0,
+   "metrics_hour_rows": 0
+  },
+  "binancecoin": {
+   "symbol": "BNBUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "bitcoin": {
+   "symbol": "BTCUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "bitcoin-cash": {
+   "symbol": "BCHUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "bittensor": {
+   "symbol": "TAOUSDT",
+   "first_kline": "2024-04-11T14:30:00Z",
+   "funding_settlements": 2672,
+   "metrics_hour_rows": 10690
+  },
+  "bitway": {
+   "symbol": "BTWUSDT",
+   "first_kline": null,
+   "funding_settlements": 0,
+   "metrics_hour_rows": 0
+  },
+  "blockstack": {
+   "symbol": "STXUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "canton-network": {
+   "symbol": "CCUSDT",
+   "first_kline": null,
+   "funding_settlements": 0,
+   "metrics_hour_rows": 0
+  },
+  "cardano": {
+   "symbol": "ADAUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "celestia": {
+   "symbol": "TIAUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 3468,
+   "metrics_hour_rows": 13141
+  },
+  "chainlink": {
+   "symbol": "LINKUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "cosmos": {
+   "symbol": "ATOMUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "curve-dao-token": {
+   "symbol": "CRVUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "dash": {
+   "symbol": "DASHUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "dogecoin": {
+   "symbol": "DOGEUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "ethena": {
+   "symbol": "ENAUSDT",
+   "first_kline": "2024-04-02T12:30:00Z",
+   "funding_settlements": 2726,
+   "metrics_hour_rows": 10908
+  },
+  "ether-fi": {
+   "symbol": "ETHFIUSDT",
+   "first_kline": "2024-03-18T15:30:00Z",
+   "funding_settlements": 2816,
+   "metrics_hour_rows": 11265
+  },
+  "ethereum": {
+   "symbol": "ETHUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "ethereum-classic": {
+   "symbol": "ETCUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "filecoin": {
+   "symbol": "FILUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "hedera-hashgraph": {
+   "symbol": "HBARUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "hyperliquid": {
+   "symbol": "HYPEUSDT",
+   "first_kline": "2025-05-30T10:30:00Z",
+   "funding_settlements": 189,
+   "metrics_hour_rows": 758
+  },
+  "injective-protocol": {
+   "symbol": "INJUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "internet-computer": {
+   "symbol": "ICPUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "jupiter-exchange-solana": {
+   "symbol": "JUPUSDT",
+   "first_kline": "2024-01-31T18:30:00Z",
+   "funding_settlements": 3095,
+   "metrics_hour_rows": 12379
+  },
+  "just": {
+   "symbol": "JSTUSDT",
+   "first_kline": "2025-04-28T09:30:00Z",
+   "funding_settlements": 381,
+   "metrics_hour_rows": 1527
+  },
+  "kaspa": {
+   "symbol": "KASUSDT",
+   "first_kline": "2023-11-17T02:00:00Z",
+   "funding_settlements": 3468,
+   "metrics_hour_rows": 13141
+  },
+  "layerzero": {
+   "symbol": "ZROUSDT",
+   "first_kline": "2024-06-20T14:30:00Z",
+   "funding_settlements": 2252,
+   "metrics_hour_rows": 9010
+  },
+  "lighter": {
+   "symbol": "LITUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1700,
+   "metrics_hour_rows": 9464
+  },
+  "litecoin": {
+   "symbol": "LTCUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "memecore": {
+   "symbol": "MUSDT",
+   "first_kline": null,
+   "funding_settlements": 0,
+   "metrics_hour_rows": 0
+  },
+  "midnight-3": {
+   "symbol": "NIGHTUSDT",
+   "first_kline": null,
+   "funding_settlements": 0,
+   "metrics_hour_rows": 0
+  },
+  "monero": {
+   "symbol": "XMRUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "morpho": {
+   "symbol": "MORPHOUSDT",
+   "first_kline": "2024-11-27T14:30:00Z",
+   "funding_settlements": 1292,
+   "metrics_hour_rows": 5170
+  },
+  "near": {
+   "symbol": "NEARUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "official-trump": {
+   "symbol": "TRUMPUSDT",
+   "first_kline": "2025-01-18T13:00:00Z",
+   "funding_settlements": 980,
+   "metrics_hour_rows": 3923
+  },
+  "ondo-finance": {
+   "symbol": "ONDOUSDT",
+   "first_kline": "2024-01-20T13:00:00Z",
+   "funding_settlements": 3164,
+   "metrics_hour_rows": 12648
+  },
+  "pancakeswap-token": {
+   "symbol": "CAKEUSDT",
+   "first_kline": "2023-11-02T12:45:00Z",
+   "funding_settlements": 3468,
+   "metrics_hour_rows": 13141
+  },
+  "pax-gold": {
+   "symbol": "PAXGUSDT",
+   "first_kline": "2025-03-27T10:30:00Z",
+   "funding_settlements": 574,
+   "metrics_hour_rows": 2294
+  },
+  "pepe": {
+   "symbol": "1000PEPEUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "pieverse": {
+   "symbol": "PIEVERSEUSDT",
+   "first_kline": null,
+   "funding_settlements": 0,
+   "metrics_hour_rows": 0
+  },
+  "polkadot": {
+   "symbol": "DOTUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "polygon-ecosystem-token": {
+   "symbol": "POLUSDT",
+   "first_kline": "2024-09-13T12:15:00Z",
+   "funding_settlements": 1742,
+   "metrics_hour_rows": 6972
+  },
+  "pudgy-penguins": {
+   "symbol": "PENGUUSDT",
+   "first_kline": "2024-12-17T16:15:00Z",
+   "funding_settlements": 1172,
+   "metrics_hour_rows": 4688
+  },
+  "pyth-network": {
+   "symbol": "PYTHUSDT",
+   "first_kline": "2023-11-22T14:30:00Z",
+   "funding_settlements": 3468,
+   "metrics_hour_rows": 13141
+  },
+  "quack-ai": {
+   "symbol": "QUSDT",
+   "first_kline": null,
+   "funding_settlements": 0,
+   "metrics_hour_rows": 0
+  },
+  "quant-network": {
+   "symbol": "QNTUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "raydium": {
+   "symbol": "RAYSOLUSDT",
+   "first_kline": "2024-12-10T12:00:00Z",
+   "funding_settlements": 1210,
+   "metrics_hour_rows": 4860
+  },
+  "render-token": {
+   "symbol": "RENDERUSDT",
+   "first_kline": "2024-07-26T10:00:00Z",
+   "funding_settlements": 2037,
+   "metrics_hour_rows": 8150
+  },
+  "ripple": {
+   "symbol": "XRPUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "sky": {
+   "symbol": "SKYUSDT",
+   "first_kline": null,
+   "funding_settlements": 0,
+   "metrics_hour_rows": 0
+  },
+  "solana": {
+   "symbol": "SOLUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "stable-2": {
+   "symbol": "STABLEUSDT",
+   "first_kline": null,
+   "funding_settlements": 0,
+   "metrics_hour_rows": 0
+  },
+  "starknet": {
+   "symbol": "STRKUSDT",
+   "first_kline": "2024-02-20T17:00:00Z",
+   "funding_settlements": 2978,
+   "metrics_hour_rows": 11911
+  },
+  "stellar": {
+   "symbol": "XLMUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "sui": {
+   "symbol": "SUIUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "tether-gold": {
+   "symbol": "XAUTUSDT",
+   "first_kline": null,
+   "funding_settlements": 0,
+   "metrics_hour_rows": 0
+  },
+  "the-open-network": {
+   "symbol": "GRAMUSDT",
+   "first_kline": null,
+   "funding_settlements": 0,
+   "metrics_hour_rows": 0
+  },
+  "tron": {
+   "symbol": "TRXUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "uniswap": {
+   "symbol": "UNIUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "vechain": {
+   "symbol": "VETUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "venice-token": {
+   "symbol": "VVVUSDT",
+   "first_kline": "2025-01-29T08:15:00Z",
+   "funding_settlements": 916,
+   "metrics_hour_rows": 3664
+  },
+  "world-liberty-financial": {
+   "symbol": "WLFIUSDT",
+   "first_kline": null,
+   "funding_settlements": 0,
+   "metrics_hour_rows": 0
+  },
+  "worldcoin-wld": {
+   "symbol": "WLDUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  },
+  "zcash": {
+   "symbol": "ZECUSDT",
+   "first_kline": "2023-11-01T00:00:00Z",
+   "funding_settlements": 1734,
+   "metrics_hour_rows": 13141
+  }
+ },
+ "events": {
+  "H1_funding_neg_extreme": {
+   "events": 1073,
+   "distinct_days": 429,
+   "coins": 41
+  },
+  "H2_oi_price_up": {
+   "events": 1594,
+   "distinct_days": 460,
+   "coins": 59
+  },
+  "H4_top3_72h_gainer": {
+   "events": 2985,
+   "distinct_days": 547,
+   "coins": 58
+  }
+ },
+ "not_tested": {
+  "H3_large_taker_buy": "aggTrades for the H3 windows exceed the 50 GB DEV-021 download cap (not approved / not obtainable within the cap)",
+  "H5_flow_and_position": "needs the H3 condition (aggTrades), see H3"
+ },
+ "signals": {
+  "H1_funding_neg_extreme": {
+   "trades": 1071,
+   "distinct_days": 428,
+   "assets": 41,
+   "dropped": {
+    "no_price_series": 0,
+    "no_entry_price": 0,
+    "incomplete_horizon": 2,
+    "no_exit_price": 0,
+    "no_control": 0
+   },
+   "net_per_trade_pct": {
+    "low_0.2pct": -0.26,
+    "base_0.5pct": -0.56,
+    "stressed_1.0pct": -1.06
+   },
+   "net_per_trade_base_ci95": [
+    -0.91,
+    -0.22
+   ],
+   "edge_vs_random_pct": -0.14,
+   "edge_vs_random_ci95": [
+    -0.34,
+    0.08
+   ],
+   "hit_plus5_pct": 34.8,
+   "control_hit_plus5_pct": 26.8,
+   "exits": {
+    "tp": 342,
+    "sl": 356,
+    "time": 373
+   },
+   "win_rate_base_pct": 46.2,
+   "portfolio": {
+    "first_day": "2024-01-01",
+    "last_day": "2025-06-29",
+    "strategy": {
+     "net_return_pct": -93.12,
+     "ann_volatility_pct": 64.34,
+     "sharpe": -2.45,
+     "max_drawdown_pct": -94.81,
+     "days": 546
+    },
+    "buy_and_hold": {
+     "net_return_pct": 154.69,
+     "ann_volatility_pct": 51.13,
+     "sharpe": 1.48,
+     "max_drawdown_pct": -28.1,
+     "days": 546
+    },
+    "cash": {
+     "net_return_pct": 0.0,
+     "ann_volatility_pct": 0.0,
+     "sharpe": null,
+     "max_drawdown_pct": 0.0,
+     "days": 546
+    },
+    "strategy_minus_hold_daily_mean_ci95": [
+     -0.95,
+     -0.35
+    ]
+   }
+  },
+  "H2_oi_price_up": {
+   "trades": 1590,
+   "distinct_days": 459,
+   "assets": 58,
+   "dropped": {
+    "no_price_series": 0,
+    "no_entry_price": 0,
+    "incomplete_horizon": 4,
+    "no_exit_price": 0,
+    "no_control": 0
+   },
+   "net_per_trade_pct": {
+    "low_0.2pct": -0.14,
+    "base_0.5pct": -0.44,
+    "stressed_1.0pct": -0.94
+   },
+   "net_per_trade_base_ci95": [
+    -0.74,
+    -0.16
+   ],
+   "edge_vs_random_pct": -0.03,
+   "edge_vs_random_ci95": [
+    -0.24,
+    0.17
+   ],
+   "hit_plus5_pct": 37.2,
+   "control_hit_plus5_pct": 27.2,
+   "exits": {
+    "tp": 548,
+    "sl": 490,
+    "time": 552
+   },
+   "win_rate_base_pct": 45.0,
+   "portfolio": {
+    "first_day": "2024-01-01",
+    "last_day": "2025-06-29",
+    "strategy": {
+     "net_return_pct": -98.0,
+     "ann_volatility_pct": 59.15,
+     "sharpe": -4.11,
+     "max_drawdown_pct": -98.24,
+     "days": 546
+    },
+    "buy_and_hold": {
+     "net_return_pct": 154.69,
+     "ann_volatility_pct": 51.13,
+     "sharpe": 1.48,
+     "max_drawdown_pct": -28.1,
+     "days": 546
+    },
+    "cash": {
+     "net_return_pct": 0.0,
+     "ann_volatility_pct": 0.0,
+     "sharpe": null,
+     "max_drawdown_pct": 0.0,
+     "days": 546
+    },
+    "strategy_minus_hold_daily_mean_ci95": [
+     -1.17,
+     -0.58
+    ]
+   }
+  },
+  "H4_top3_72h_gainer": {
+   "trades": 2980,
+   "distinct_days": 546,
+   "assets": 58,
+   "dropped": {
+    "no_price_series": 0,
+    "no_entry_price": 0,
+    "incomplete_horizon": 5,
+    "no_exit_price": 0,
+    "no_control": 0
+   },
+   "net_per_trade_pct": {
+    "low_0.2pct": -0.29,
+    "base_0.5pct": -0.59,
+    "stressed_1.0pct": -1.09
+   },
+   "net_per_trade_base_ci95": [
+    -0.81,
+    -0.36
+   ],
+   "edge_vs_random_pct": 0.1,
+   "edge_vs_random_ci95": [
+    -0.05,
+    0.24
+   ],
+   "hit_plus5_pct": 34.1,
+   "control_hit_plus5_pct": 24.5,
+   "exits": {
+    "tp": 925,
+    "sl": 955,
+    "time": 1100
+   },
+   "win_rate_base_pct": 43.9,
+   "portfolio": {
+    "first_day": "2024-01-01",
+    "last_day": "2025-06-29",
+    "strategy": {
+     "net_return_pct": -93.28,
+     "ann_volatility_pct": 52.37,
+     "sharpe": -3.18,
+     "max_drawdown_pct": -94.77,
+     "days": 546
+    },
+    "buy_and_hold": {
+     "net_return_pct": 154.69,
+     "ann_volatility_pct": 51.13,
+     "sharpe": 1.48,
+     "max_drawdown_pct": -28.1,
+     "days": 546
+    },
+    "cash": {
+     "net_return_pct": 0.0,
+     "ann_volatility_pct": 0.0,
+     "sharpe": null,
+     "max_drawdown_pct": 0.0,
+     "days": 546
+    },
+    "strategy_minus_hold_daily_mean_ci95": [
+     -0.9,
+     -0.43
+    ]
+   }
+  }
+ },
+ "note": "Development results are diagnostics only; they changed no plan parameter.",
+ "runtime_s": 1084.7
+}
