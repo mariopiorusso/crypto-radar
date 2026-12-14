@@ -1,0 +1,45 @@
+{
+ "task": "DEV-022",
+ "plan_id": "PR-DEV022-v1",
+ "plan_sha256": "b42f46696cd268cb7f259196737e64f260b5d409715c2922f6d27f92f17d34f2",
+ "written_utc": "2026-12-14T12:40:01Z",
+ "source": "DEV-021 download ledgers, read in place read-only: C:\\crypto-radar-worker\\orchestration_worker\\workspaces\\dev-021-a1\\data\\dev021\\dl",
+ "verification": "every file SHA-256 hashed on read and equal to its DEV-021 ledger SHA-256 (ledger hashes were verified against Binance .CHECKSUM files by DEV-021)",
+ "datasets": {
+  "um_fundingRate": {
+   "files": 2139,
+   "bytes": 2252372,
+   "first": "2023-12",
+   "last": "2026-11"
+  },
+  "um_klines_5m": {
+   "files": 2186,
+   "bytes": 752583638,
+   "first": "2023-11",
+   "last": "2026-11"
+  },
+  "um_metrics": {
+   "files": 63345,
+   "bytes": 721128650,
+   "first": "2023-12-31",
+   "last": "2026-11-30"
+  }
+ },
+ "total_files": 67670,
+ "total_bytes": 1475964660,
+ "new_downloads": {
+  "files": 0,
+  "bytes": 0,
+  "note": "none: the holdout is PENDING; no aggTrades"
+ },
+ "checksum_lists": {
+  "docs/dev-022-file-checksums.csv": {
+   "rows": 4325,
+   "sha256": "1137671ae5db101406a5cdb599739ea2cdecf6b36375c2ede086012721e9eabc"
+  },
+  "data/dev022/metrics-file-checksums.csv (gitignored)": {
+   "rows": 63345,
+   "sha256": "39108c54e1187a0f2386c9e3ddfc379ff2cbf57cb31de7ce1fc8e509447cc438"
+  }
+ }
+}
