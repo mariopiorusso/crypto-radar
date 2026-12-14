@@ -48,7 +48,7 @@ def verify_plan():
 
 def log(msg, path):
     line = f'{now()} {msg}'
-    print(line, flush=True)
+    print(line.encode('ascii', 'backslashreplace').decode('ascii'), flush=True)
     with open(path, 'a', encoding='utf-8') as f:
         f.write(line + '\n')
 
