@@ -1,0 +1,97 @@
+{
+ "id": "PR-DEV022-v1",
+ "version": 1,
+ "title": "Pre-registered plan: weekly cross-sectional ranks of free Binance derivatives data (DEV-022)",
+ "status": "FROZEN at commit; the test period is run exactly once under this version. Any change needs version 2 with the reason in change_log and cannot reuse this test run.",
+ "written_utc": "2026-12-14",
+ "source": "docs/p03-alternative-signals-ranking.md section 3 (DEV-022), task DEV-022 (queued 2026-12-13).",
+ "authority": "This JSON governs. research/derivatives_ranks/ implements it; tests check that code constants equal this file.",
+
+ "signals": {
+  "S1_funding7": {"definition": "mean of F8 = last_funding_rate * 8 / funding_interval_hours over fundingRate rows with calc_time in [t - 7d, t)", "min_obs": 10, "good": "low", "rank_key": "ascending"},
+  "S2_taker7": {"definition": "mean of sum_taker_long_short_vol_ratio (taker buy/sell volume ratio) over metrics rows with create_time in [t - 7d, t - 5min], finite and > 0", "min_obs": 1008, "min_obs_note": "50% of the 2016 five-minute rows in 7 days", "good": "high", "rank_key": "descending"},
+  "S3_oi_minus_price7": {"definition": "(OI(t) / OI(t - 7d) - 1) - (P(t) / P(t - 7d) - 1); OI = sum_open_interest (base units)", "good": "high (OI building without price)", "rank_key": "descending"},
+  "S4_toptrader_ls7": {"definition": "LS(t) / LS(t - 7d) - 1; LS = sum_toptrader_long_short_ratio (top-trader long/short POSITION ratio)", "good": "high", "rank_key": "descending",
+                       "direction_note": "The task and the P03 doc do not state S4's direction. Fixed a priori, before any data on this question was computed: a rise in top-trader long positioning is treated as good (informed-positioning reading, the same accumulation logic as S2 and S3). The position ratio (sum_) is used, not the account ratio (count_). This is the only S4 variant tested; no other direction or ratio is evaluated."}
+ },
+
+ "point_values": {
+  "metrics_point": "X(s, t) for a metrics field = value in the row with the largest create_time in [t - 65 min, t - 5 min] whose field is finite and > 0 (a row with create_time c is known at c + 5 min). Undefined if none. Rows are de-duplicated by create_time, first occurrence kept.",
+  "P": "P(s, t) = close of the latest 5m kline with open_time in [t - 65 min, t - 5 min] (closes at or before t). Undefined if none.",
+  "E_entry": "E(s, t) = close of the earliest 5m kline with open_time in [t, t + 60 min) (first close after t; normally the kline closing at t + 5 min). Undefined if none.",
+  "exit": "Exit price for the hold [t, t + 7d] = E(s, t + 7d). If undefined (e.g. delisted during the week), the close of the latest kline with open_time in [t, t + 7d) is used and the case is counted in the outputs.",
+  "no_lookahead": "Every signal at t uses only rows known strictly before or at t as defined above; loaders drop any row beyond the period's data end; the development run opens no file dated 2025-07-01 or later."
+ },
+
+ "universe": {
+  "source": "docs/dev-019-universe-coverage.csv (same 73-coin universe as DEV-021): binance_um_status == MAPPED and stablecoin != 1.",
+  "eligible_at_t": "first 5m kline opened at or before t - 30 days, P(s,t) and E(s,t) defined, and ALL FOUR signals S1..S4 defined at t. The same eligible set is used for every signal and for the universe benchmark in that week.",
+  "min_eligible": 10,
+  "min_eligible_rule": "If fewer than 10 coins are eligible, the strategy and the universe hold cash that week (spread 0) and the week is counted.",
+  "known_bias": "Late-2026 scanner universe (survivorship); shared by the top quintile and the universe benchmark, so the spread shares it; absolute returns do not cancel it."
+ },
+
+ "rebalance": {
+  "times": "Every Monday 00:00 UTC.",
+  "top_quintile": "k = ceil(N / 5) best-ranked eligible coins, ties broken by coin_id ascending; equal weight 1/k at E(s,t); held 7 days to the next Monday's E.",
+  "universe_benchmark": "all N eligible coins equal-weighted, same entry, exit and cost mechanics.",
+  "btc_benchmark": "BTCUSDT (coin_id bitcoin) bought at the period's first rebalance E and held to the last exit; entry and exit cost charged once each.",
+  "cash": "0% return.",
+  "weekly_return": "gross_w = sum_i w_i * (exit_i / E_i - 1)."
+ },
+
+ "costs": {
+  "base_round_trip": 0.005,
+  "sensitivities_round_trip": [0.002, 0.010],
+  "rule": "At each rebalance the weights drift to w_i (1 + r_i) / (1 + gross_w); turnover = sum_i |target_i - drifted_i| (cash leg excluded; first week = 1 from cash). Cost = turnover * round_trip / 2, deducted from that week: net_w = (1 + gross_w) * (1 - cost_w) - 1. In the last week the final liquidation (turnover 1) is also charged: net_w = (1 + gross_w) * (1 - cost_w) * (1 - round_trip / 2) - 1. A cash week (N < 10) liquidates the previous book at the start of that week.",
+  "funding_carry": "Not included (perpetual last-price returns, spot-equivalent long)."
+ },
+
+ "periods": {
+  "development": {"first_rebalance": "2024-01-01T00:00:00Z", "last_rebalance": "2025-06-23T00:00:00Z", "data_before": "2025-07-01T00:00:00Z", "note": "diagnostics only; nothing is tuned (no free parameter exists)."},
+  "test": {"first_rebalance": "2025-07-07T00:00:00Z", "last_rebalance": "2026-11-23T00:00:00Z", "data_before": "2026-12-01T00:00:00Z", "weeks": 73,
+           "note": "Holds start 2025-07-07 (first Monday of July 2025) and the last hold ends 2026-11-30 00:05. Lookbacks for the first test week read late-June 2025 (development) data, which is allowed for features."},
+  "test_halves": {"first": ["2025-07-07T00:00:00Z", "2026-03-16T00:00:00Z"], "second": ["2026-03-23T00:00:00Z", "2026-11-23T00:00:00Z"], "rule": "by rebalance date, inclusive; 37 and 36 weeks; halves are subsets of the single full-period weekly spread series (no separate runs)."},
+  "forward_holdout": {"first_rebalance": "2026-12-07T00:00:00Z", "last_rebalance": "2027-02-22T00:00:00Z", "data_before": "2027-03-02T00:00:00Z", "weeks": 12,
+                      "rule": "Evaluated with the identical code only once all Binance files covering it are published (after 2027-03-01). Until then reported PENDING and the history verdict is given. Needs daily klines and daily metrics for 2026-12-01 .. 2027-03-01 (lookback data up to 2026-11-30 are already held) (cap 200 MB, no aggTrades) and the monthly fundingRate files 2026-11 .. 2027-02 (fundingRate has no daily files; flagged in the results for owner confirmation)."}
+ },
+
+ "statistics": {
+  "spread": "weekly net top-quintile return minus weekly net universe return, at each cost level.",
+  "estimate": "mean weekly spread over the period (also reported: cumulative compounded net returns).",
+  "ci": "95% percentile CI of the mean weekly spread from a circular moving-block bootstrap of the weekly series: block length 4 weeks, 2000 replicates, Python random.Random(seed=7); block starts drawn uniformly, blocks concatenated and truncated to the series length. The same seed (hence the same resampled indices) for every signal and cost.",
+  "p_value": "one-sided bootstrap p = (1 + #{replicate mean <= 0}) / (2000 + 1), from the same replicates, base cost.",
+  "multiple_testing": "Holm across m = 4 (S1..S4, fixed): sorted p ascending, adjusted p_(k) = max_{j<=k} min(1, (m - j + 1) p_(j)); significant if adjusted p < 0.05.",
+  "sharpe": "annualised: mean(weekly net) / stdev(weekly net, sample) * sqrt(52), no risk-free rate; top quintile vs universe vs BTC hold over the same weeks.",
+  "max_drawdown": "largest peak-to-trough fall of the weekly net NAV (starting at 1.0)."
+ },
+
+ "pass_criteria": {
+  "C1": "test mean weekly spread at 0.5% > 0 AND its 95% block-bootstrap CI lower bound > 0",
+  "C2": "Holm-adjusted p (m = 4) < 0.05",
+  "C3": "mean weekly spread at 0.5% > 0 in each test half",
+  "C4": "top-quintile Sharpe at 0.5% > universe Sharpe AND > BTC buy-and-hold Sharpe (test period)",
+  "C5": "top-quintile max drawdown magnitude <= universe max drawdown magnitude (test period, 0.5%)",
+  "C6": "forward holdout mean weekly spread at 0.5% > 0 (PENDING until the holdout data exist)",
+  "verdict": "History verdict = PASS if C1..C5 all hold, else FAIL. Final verdict = FAIL if the history verdict is FAIL or C6 fails; PASS if C1..C6 hold; PASS_HISTORY_HOLDOUT_PENDING while C6 is PENDING. 0.2% and 1.0% results are reported, not decision inputs."
+ },
+
+ "data": {
+  "reuse": "DEV-021 files (Binance USD-M um_klines_5m monthly, um_fundingRate monthly, um_metrics daily; VERIFIED entries of the DEV-021 download ledgers), read in place read-only from workspaces/dev-021-a1/data/dev021/dl. Each file read is SHA-256 hashed and must equal its ledger SHA-256 (refuse otherwise). research/validation_bench is reused for the universe/price conventions only (weekly portfolio maths are new code).",
+  "new_downloads": "None for development or test. Holdout only: Binance daily files dated after 2026-11-30 (plus the monthly fundingRate exception above), total <= 200 MB, never aggTrades, into gitignored data/dev022/.",
+  "manifest": "docs/dev-022-data-manifest.json with per-dataset counts, bytes and the SHA-256 of the per-file checksum list."
+ },
+
+ "access_controls": {
+  "order": "This file is committed and its SHA-256 recorded in docs/prereg/dev-022-plan.sha256 before any test-period feature, return or statistic is computed. The test runner verifies the hash, writes data/dev022/TEST_RUN.lock first and refuses to start if the lock exists (an interrupted run may only be resumed with the same plan hash and the --resume flag, which reuses per-coin caches and never changes a rule).",
+  "known_prior_exposure": [
+   "DEV-021 test results (2025-07 to 2026-11): H1 funding and H2 OI 24 h events had positive but non-significant gross edge vs random; BTC fell about 45% over the window. This motivated DEV-022 (P03 doc).",
+   "DEV-019/DEV-021 format checks of metrics and funding files; while writing this plan the header and first two BTCUSDT rows of the 2026-11-30 metrics file were printed to confirm the column names (sum_taker_long_short_vol_ratio, sum_toptrader_long_short_ratio). No signal, rank or return was computed.",
+   "CRADAR-SNAPSHOT-002 (2026-09-15 to 2026-12-09) scanner prices: a falling market and 72 h reversal; no derivatives ranks."
+  ]
+ },
+
+ "change_log": [
+  {"version": 1, "date": "2026-12-14", "change": "initial plan"}
+ ]
+}

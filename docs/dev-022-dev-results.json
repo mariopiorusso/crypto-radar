@@ -1,0 +1,428 @@
+{
+ "plan_id": "PR-DEV022-v1",
+ "plan_sha256": "b42f46696cd268cb7f259196737e64f260b5d409715c2922f6d27f92f17d34f2",
+ "rebalances": 78,
+ "first_rebalance": "2024-01-01T00:00:00Z",
+ "last_rebalance": "2025-06-23T00:00:00Z",
+ "data_before": "2025-07-01T00:00:00Z",
+ "source_dl": "C:\\crypto-radar-worker\\orchestration_worker\\workspaces\\dev-021-a1\\data\\dev021\\dl",
+ "files_read": 29662,
+ "bytes_read": 663675875,
+ "universe": 73,
+ "weeks_eligible_per_coin": {
+  "aave": 77,
+  "aero": 25,
+  "akedo": 0,
+  "algorand": 77,
+  "aptos": 77,
+  "arbitrum": 77,
+  "aster-2": 0,
+  "avalanche-2": 77,
+  "bianrensheng": 0,
+  "binancecoin": 77,
+  "bitcoin": 77,
+  "bitcoin-cash": 77,
+  "bittensor": 59,
+  "bitway": 0,
+  "blockstack": 77,
+  "canton-network": 0,
+  "cardano": 77,
+  "celestia": 77,
+  "chainlink": 77,
+  "cosmos": 77,
+  "curve-dao-token": 77,
+  "dash": 77,
+  "dogecoin": 77,
+  "ethena": 60,
+  "ether-fi": 62,
+  "ethereum": 77,
+  "ethereum-classic": 77,
+  "filecoin": 77,
+  "hedera-hashgraph": 77,
+  "hyperliquid": 0,
+  "injective-protocol": 77,
+  "internet-computer": 77,
+  "jupiter-exchange-solana": 69,
+  "just": 4,
+  "kaspa": 77,
+  "layerzero": 49,
+  "lighter": 56,
+  "litecoin": 77,
+  "memecore": 0,
+  "midnight-3": 0,
+  "monero": 77,
+  "morpho": 26,
+  "near": 77,
+  "official-trump": 18,
+  "ondo-finance": 70,
+  "pancakeswap-token": 77,
+  "pax-gold": 9,
+  "pepe": 77,
+  "pieverse": 0,
+  "polkadot": 77,
+  "polygon-ecosystem-token": 37,
+  "pudgy-penguins": 23,
+  "pyth-network": 77,
+  "quack-ai": 0,
+  "quant-network": 77,
+  "raydium": 24,
+  "render-token": 44,
+  "ripple": 77,
+  "sky": 0,
+  "solana": 77,
+  "stable-2": 0,
+  "starknet": 66,
+  "stellar": 77,
+  "sui": 77,
+  "tether-gold": 0,
+  "the-open-network": 0,
+  "tron": 77,
+  "uniswap": 77,
+  "vechain": 77,
+  "venice-token": 17,
+  "world-liberty-financial": 0,
+  "worldcoin-wld": 77,
+  "zcash": 77
+ },
+ "results": {
+  "S1_funding7": {
+   "signal": "S1_funding7",
+   "weeks": 78,
+   "cash_weeks": 1,
+   "mean_eligible": 48.69230769230769,
+   "min_eligible": 0,
+   "mean_top_k": 10.233766233766234,
+   "by_cost": {
+    "0.2%": {
+     "mean_weekly_spread": 0.0017894508125980617,
+     "spread_ci95": [
+      -0.004796864256479931,
+      0.00923702705692573
+     ],
+     "p_one_sided": 0.3078460769615192,
+     "top_cum_net": 0.3942256050213382,
+     "universe_cum_net": 0.2847350886740223,
+     "btc_cum_net": 1.5451940454696484,
+     "top_sharpe": 0.6820835910476349,
+     "universe_sharpe": 0.6111937408632838,
+     "btc_sharpe": 1.5462225020874305,
+     "top_max_dd": -0.6128648146019051,
+     "universe_max_dd": -0.6523095422396863,
+     "btc_max_dd": -0.2564080010860854,
+     "top_mean_turnover": 0.7584000710682656,
+     "universe_mean_turnover": 0.08153412102875268
+    },
+    "0.5%": {
+     "mean_weekly_spread": 0.000756247524074777,
+     "spread_ci95": [
+      -0.005777443811098655,
+      0.008123360031434464
+     ],
+     "p_one_sided": 0.42028985507246375,
+     "top_cum_net": 0.27376175276234416,
+     "universe_cum_net": 0.27062214510767224,
+     "btc_cum_net": 1.5375565582650554,
+     "top_sharpe": 0.6142371831068791,
+     "universe_sharpe": 0.6023608772928591,
+     "btc_sharpe": 1.542364756309421,
+     "top_max_dd": -0.6217177186540102,
+     "universe_max_dd": -0.6529526473199925,
+     "btc_max_dd": -0.25640800108608564,
+     "top_mean_turnover": 0.7584000710682656,
+     "universe_mean_turnover": 0.08153412102875268
+    },
+    "1.0%": {
+     "mean_weekly_spread": -0.000965684262467782,
+     "spread_ci95": [
+      -0.007460891300910411,
+      0.006399113808124397
+     ],
+     "p_one_sided": 0.6241879060469765,
+     "top_cum_net": 0.09539492163459173,
+     "universe_cum_net": 0.24742901536187567,
+     "btc_cum_net": 1.5248529158448618,
+     "top_sharpe": 0.5005888598982441,
+     "universe_sharpe": 0.587614175881809,
+     "btc_sharpe": 1.535879475612147,
+     "top_max_dd": -0.6360516425107531,
+     "universe_max_dd": -0.6540220122843474,
+     "btc_max_dd": -0.25640800108608575,
+     "top_mean_turnover": 0.7584000710682656,
+     "universe_mean_turnover": 0.08153412102875268
+    }
+   },
+   "gross_mean_weekly_spread": 0.0024782714285292947,
+   "exit_fallbacks": 0
+  },
+  "S2_taker7": {
+   "signal": "S2_taker7",
+   "weeks": 78,
+   "cash_weeks": 1,
+   "mean_eligible": 48.69230769230769,
+   "min_eligible": 0,
+   "mean_top_k": 10.233766233766234,
+   "by_cost": {
+    "0.2%": {
+     "mean_weekly_spread": 0.0015488253184854134,
+     "spread_ci95": [
+      -0.00695925950084662,
+      0.009627386492181563
+     ],
+     "p_one_sided": 0.3493253373313343,
+     "top_cum_net": 0.6249472718800577,
+     "universe_cum_net": 0.2847350886740223,
+     "btc_cum_net": 1.5451940454696484,
+     "top_sharpe": 0.7958333155689752,
+     "universe_sharpe": 0.6111937408632838,
+     "btc_sharpe": 1.5462225020874305,
+     "top_max_dd": -0.5995135338587001,
+     "universe_max_dd": -0.6523095422396863,
+     "btc_max_dd": -0.2564080010860854,
+     "top_mean_turnover": 0.39828788413999094,
+     "universe_mean_turnover": 0.08153412102875268
+    },
+    "0.5%": {
+     "mean_weekly_spread": 0.0010666970408858571,
+     "spread_ci95": [
+      -0.0074227055594788035,
+      0.009147411488635692
+     ],
+     "p_one_sided": 0.3888055972013993,
+     "top_cum_net": 0.5485696031400802,
+     "universe_cum_net": 0.27062214510767224,
+     "btc_cum_net": 1.5375565582650554,
+     "top_sharpe": 0.7528491103378012,
+     "universe_sharpe": 0.6023608772928591,
+     "btc_sharpe": 1.542364756309421,
+     "top_max_dd": -0.604398823256895,
+     "universe_max_dd": -0.6529526473199925,
+     "btc_max_dd": -0.25640800108608564,
+     "top_mean_turnover": 0.39828788413999094,
+     "universe_mean_turnover": 0.08153412102875268
+    },
+    "1.0%": {
+     "mean_weekly_spread": 0.0002631983954235302,
+     "spread_ci95": [
+      -0.008212444030593919,
+      0.008347550117133121
+     ],
+     "p_one_sided": 0.4657671164417791,
+     "top_cum_net": 0.4290474866766518,
+     "universe_cum_net": 0.24742901536187567,
+     "btc_cum_net": 1.5248529158448618,
+     "top_sharpe": 0.6809759913328692,
+     "universe_sharpe": 0.587614175881809,
+     "btc_sharpe": 1.535879475612147,
+     "top_max_dd": -0.6124182184926688,
+     "universe_max_dd": -0.6540220122843474,
+     "btc_max_dd": -0.25640800108608575,
+     "top_mean_turnover": 0.39828788413999094,
+     "universe_mean_turnover": 0.08153412102875268
+    }
+   },
+   "gross_mean_weekly_spread": 0.0018702562911860226,
+   "exit_fallbacks": 0
+  },
+  "S3_oi_minus_price7": {
+   "signal": "S3_oi_minus_price7",
+   "weeks": 78,
+   "cash_weeks": 1,
+   "mean_eligible": 48.69230769230769,
+   "min_eligible": 0,
+   "mean_top_k": 10.233766233766234,
+   "by_cost": {
+    "0.2%": {
+     "mean_weekly_spread": -0.007465847573689573,
+     "spread_ci95": [
+      -0.016128998629413964,
+      0.0005012109296785561
+     ],
+     "p_one_sided": 0.9645177411294353,
+     "top_cum_net": -0.32200940987554094,
+     "universe_cum_net": 0.2847350886740223,
+     "btc_cum_net": 1.5451940454696484,
+     "top_sharpe": 0.14313804051432677,
+     "universe_sharpe": 0.6111937408632838,
+     "btc_sharpe": 1.5462225020874305,
+     "top_max_dd": -0.697008573558829,
+     "universe_max_dd": -0.6523095422396863,
+     "btc_max_dd": -0.2564080010860854,
+     "top_mean_turnover": 1.6125057454855913,
+     "universe_mean_turnover": 0.08153412102875268
+    },
+    "0.5%": {
+     "mean_weekly_spread": -0.009771726462069207,
+     "spread_ci95": [
+      -0.018367503469127307,
+      -0.0018057138534686597
+     ],
+     "p_one_sided": 0.9955022488755623,
+     "top_cum_net": -0.4397305969889653,
+     "universe_cum_net": 0.27062214510767224,
+     "btc_cum_net": 1.5375565582650554,
+     "top_sharpe": -0.002011030687371374,
+     "universe_sharpe": 0.6023608772928591,
+     "btc_sharpe": 1.542364756309421,
+     "top_max_dd": -0.7100034418296037,
+     "universe_max_dd": -0.6529526473199925,
+     "btc_max_dd": -0.25640800108608564,
+     "top_mean_turnover": 1.6125057454855913,
+     "universe_mean_turnover": 0.08153412102875268
+    },
+    "1.0%": {
+     "mean_weekly_spread": -0.013614559526109198,
+     "spread_ci95": [
+      -0.02217707788684237,
+      -0.005756870691820079
+     ],
+     "p_one_sided": 1.0,
+     "top_cum_net": -0.5927207163857959,
+     "universe_cum_net": 0.24742901536187567,
+     "btc_cum_net": 1.5248529158448618,
+     "top_sharpe": -0.2457649002776539,
+     "universe_sharpe": 0.587614175881809,
+     "btc_sharpe": 1.535879475612147,
+     "top_max_dd": -0.7537529809486434,
+     "universe_max_dd": -0.6540220122843474,
+     "btc_max_dd": -0.25640800108608575,
+     "top_mean_turnover": 1.6125057454855913,
+     "universe_mean_turnover": 0.08153412102875268
+    }
+   },
+   "gross_mean_weekly_spread": -0.0059285203772882844,
+   "exit_fallbacks": 0
+  },
+  "S4_toptrader_ls7": {
+   "signal": "S4_toptrader_ls7",
+   "weeks": 78,
+   "cash_weeks": 1,
+   "mean_eligible": 48.69230769230769,
+   "min_eligible": 0,
+   "mean_top_k": 10.233766233766234,
+   "by_cost": {
+    "0.2%": {
+     "mean_weekly_spread": -0.005434626449320723,
+     "spread_ci95": [
+      -0.012349821225377715,
+      0.0008527912938621093
+     ],
+     "p_one_sided": 0.9515242378810594,
+     "top_cum_net": -0.1709172040828899,
+     "universe_cum_net": 0.2847350886740223,
+     "btc_cum_net": 1.5451940454696484,
+     "top_sharpe": 0.27125200073690775,
+     "universe_sharpe": 0.6111937408632838,
+     "btc_sharpe": 1.5462225020874305,
+     "top_max_dd": -0.6735991716733958,
+     "universe_max_dd": -0.6523095422396863,
+     "btc_max_dd": -0.2564080010860854,
+     "top_mean_turnover": 1.6828937576559428,
+     "universe_mean_turnover": 0.08153412102875268
+    },
+    "0.5%": {
+     "mean_weekly_spread": -0.007846886783934956,
+     "spread_ci95": [
+      -0.014795814848204332,
+      -0.0015792118661858273
+     ],
+     "p_one_sided": 0.991504247876062,
+     "top_cum_net": -0.32052446372557675,
+     "universe_cum_net": 0.27062214510767224,
+     "btc_cum_net": 1.5375565582650554,
+     "top_sharpe": 0.11554647305771977,
+     "universe_sharpe": 0.6023608772928591,
+     "btc_sharpe": 1.542364756309421,
+     "top_max_dd": -0.6878087653547598,
+     "universe_max_dd": -0.6529526473199925,
+     "btc_max_dd": -0.25640800108608564,
+     "top_mean_turnover": 1.6828937576559428,
+     "universe_mean_turnover": 0.08153412102875268
+    },
+    "1.0%": {
+     "mean_weekly_spread": -0.011867125655957987,
+     "spread_ci95": [
+      -0.018862868339830714,
+      -0.005646045557456121
+     ],
+     "p_one_sided": 1.0,
+     "top_cum_net": -0.5128823739997944,
+     "universe_cum_net": 0.24742901536187567,
+     "btc_cum_net": 1.5248529158448618,
+     "top_sharpe": -0.14578905570523287,
+     "universe_sharpe": 0.587614175881809,
+     "btc_sharpe": 1.535879475612147,
+     "top_max_dd": -0.7263191975711842,
+     "universe_max_dd": -0.6540220122843474,
+     "btc_max_dd": -0.25640800108608575,
+     "top_mean_turnover": 1.6828937576559428,
+     "universe_mean_turnover": 0.08153412102875268
+    }
+   },
+   "gross_mean_weekly_spread": -0.0038264041381610506,
+   "exit_fallbacks": 0
+  }
+ },
+ "holm": {
+  "S2_taker7": 1.0,
+  "S1_funding7": 1.0,
+  "S4_toptrader_ls7": 1.0,
+  "S3_oi_minus_price7": 1.0
+ },
+ "verdicts": {
+  "S1_funding7": {
+   "criteria": {
+    "C1": false,
+    "C2": false,
+    "C3": false,
+    "C4": false,
+    "C5": true,
+    "C6": "PENDING"
+   },
+   "holm_p": 1.0,
+   "history_verdict": "FAIL",
+   "verdict": "FAIL"
+  },
+  "S2_taker7": {
+   "criteria": {
+    "C1": false,
+    "C2": false,
+    "C3": false,
+    "C4": false,
+    "C5": true,
+    "C6": "PENDING"
+   },
+   "holm_p": 1.0,
+   "history_verdict": "FAIL",
+   "verdict": "FAIL"
+  },
+  "S3_oi_minus_price7": {
+   "criteria": {
+    "C1": false,
+    "C2": false,
+    "C3": false,
+    "C4": false,
+    "C5": false,
+    "C6": "PENDING"
+   },
+   "holm_p": 1.0,
+   "history_verdict": "FAIL",
+   "verdict": "FAIL"
+  },
+  "S4_toptrader_ls7": {
+   "criteria": {
+    "C1": false,
+    "C2": false,
+    "C3": false,
+    "C4": false,
+    "C5": false,
+    "C6": "PENDING"
+   },
+   "holm_p": 1.0,
+   "history_verdict": "FAIL",
+   "verdict": "FAIL"
+  }
+ },
+ "task": "DEV-022",
+ "phase": "development (diagnostics only)",
+ "started_note": "halves not applicable"
+}
