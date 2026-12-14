@@ -1,0 +1,101 @@
+{
+ "id": "PR-DEV023-v1",
+ "version": 1,
+ "title": "Pre-registered plan: market regime filter for BTC exposure (DEV-023)",
+ "status": "FROZEN at commit. Written before any data was downloaded for, or any computation was made on, the development or test period. Any change requires version 2 with the reason in change_log.",
+ "written_utc": "2026-12-14",
+ "authority": "This JSON governs DEV-023. docs/dev-023-results.md reports it; if they disagree, this file wins.",
+ "source_task": "DEV-023 (docs/p03-alternative-signals-ranking.md section 3) plus the owner's answered clarification of 2026-12-14 on extra Binance funding and price history.",
+
+ "periods": {
+  "development": {"from": "2019-01-01", "to_inclusive": "2022-12-31", "use": "descriptive only: confirms the code runs and shows behaviour; nothing is tuned (all parameters below are fixed by the task)."},
+  "test": {"from": "2023-01-01", "to_inclusive": "2026-11-30", "use": "confirmatory; run exactly once by `python -m research.regime_filter.run --period test`, guarded by a lock file and by this plan's SHA-256.",
+           "years": {"2023": ["2023-01-01", "2023-12-31"], "2024": ["2024-01-01", "2024-12-31"], "2025": ["2025-01-01", "2025-12-31"], "2026": ["2026-01-01", "2026-11-30"]}},
+  "forward_holdout": {"from": "2026-12-01", "to_inclusive": "2027-02-28", "use": "reported PENDING until BTCUSDT 1d data through 2027-02-28 and the rule inputs are published; the history verdict is given anyway."},
+  "dates": "A 'day' D is a UTC calendar day. All periods are inclusive of both ends."
+ },
+
+ "data": {
+  "btc_price": {"source": "data.binance.vision spot monthly klines BTCUSDT 1d, data/spot/monthly/klines/BTCUSDT/1d/BTCUSDT-1d-{YYYY-MM}.zip, 2018-01 to 2026-11, SHA-256 checked against the published .CHECKSUM", "added_by": "owner clarification 2026-12-14 (DEV-021 has no daily BTC price before 2023-11)", "timestamps": "open_time is ms before 2025-01-01 and microseconds from 2025-01-01; normalise to seconds."},
+  "btc_funding": {
+   "segments": [
+    {"from": "2019-09-10", "to": "2019-12-31", "source": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT (public, keyless; monthly files start 2020-01)", "added_by": "owner clarification 2026-12-14"},
+    {"from": "2020-01", "to": "2023-11", "source": "data.binance.vision data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-{YYYY-MM}.zip, SHA-256 checked against .CHECKSUM", "added_by": "owner clarification 2026-12-14"},
+    {"from": "2023-12", "to": "2026-11", "source": "DEV-021 files workspaces/dev-021-a1/data/dev021/dl/um_fundingRate/BTCUSDT/ (copied read-only into data/dev023/raw, checksums recorded)", "added_by": "task"}
+   ],
+   "overlap_rule": "If two segments give a funding event at the same time, the later-listed segment wins. Events are de-duplicated by funding time rounded down to the whole second.",
+   "note_oi": "BTCUSDT open interest is not used: none of R1-R3 needs it."
+  },
+  "stablecoins": {"source": "https://stablecoins.llama.fi/stablecoincharts/all (DefiLlama, free, keyless; checked 2026-12-14)", "series": "S(d) = totalCirculatingUSD.peggedUSD of the row whose date (unix s, 00:00 UTC) falls on day d"},
+  "fear_greed": {"source": "https://api.alternative.me/fng/?limit=0&format=json (free, keyless; checked 2026-12-14)", "series": "FG(d) = int(value) of the row whose timestamp (unix s, 00:00 UTC) falls on day d"},
+  "storage": "All downloads in gitignored data/dev023/, total <= 50 MB, manifest with SHA-256 per file at docs/dev-023-data-manifest.json.",
+  "missing_rule": "A missing input makes the rule's raw signal for that day undefined; see rules.undefined_signal."
+ },
+
+ "decision_timing": "Each rule is evaluated once per day D at 00:00 UTC using only data timestamped strictly before D 00:00 UTC. The resulting state is held during day D.",
+
+ "features": {
+  "G30": "R1 input. G30(D) = S(D-1) / S(D-31) - 1. Undefined if either value is missing or <= 0. (Daily DefiLlama rows are dated 00:00 UTC; the row for D itself is not used, so there is at least one day of lag.)",
+  "F8": "Funding rate normalised to 8 h: last_funding_rate * 8 / funding_interval_hours (fapi segment: fundingRate, interval 8 h).",
+  "M7": "R2 input. M7(D) = arithmetic mean of F8 over funding events with time in [D-7d 00:00, D 00:00). Undefined if fewer than 18 events (of a nominal 21 at 8 h).",
+  "Q90": "R2 threshold. Q90(D) = 90th percentile (linear interpolation, numpy 'linear' / Python statistics.quantiles method='inclusive' equivalent) of {M7(D-j) : j = 1..365}. Undefined unless at least 330 of those 365 values are defined.",
+  "FG7": "R3 input. FG7(D) = mean of FG(D-7) .. FG(D-1). Undefined if fewer than 6 of the 7 values exist."
+ },
+
+ "rules": {
+  "R1_stablecoin_growth": {"risk_off_when": "G30(D) < 0", "mechanism": "Shrinking stablecoin supply means dry powder leaving crypto."},
+  "R2_crowded_funding": {"risk_off_when": "M7(D) > Q90(D) (top decile of the trailing 365 days)", "mechanism": "Crowded, paying longs precede long liquidations.",
+                          "coverage_note": "First funding 2019-09-10, so M7 is first defined about 2019-09-17 and Q90 about 2020-09; in the development period R2 is effectively active only from about 2020-09. The test period has full coverage."},
+  "R3_extreme_greed": {"risk_off_when": "FG7(D) > 80", "mechanism": "Extreme greed precedes drawdowns."},
+  "raw_signal": "raw(D) = OFF if the risk_off condition is true, ON if it is false.",
+  "undefined_signal": "If the rule's input is undefined, raw(D) = the current state (no change).",
+  "minimum_stay": "State machine run continuously from 2018-03-01 (start of simulation) with initial state ON. On day D, if raw(D) differs from the current state and at least 7 days have passed since the last switch (D - last_switch_day >= 7), switch; otherwise keep the state. The first state is treated as set on 2018-03-01. Because the machine is causal, the state on any day depends only on earlier data; periods are evaluated on the slice of this single continuous path.",
+  "position": "ON = hold BTC (spot BTCUSDT); OFF = hold cash (return 0, no interest).",
+  "no_other_rules": "No combination of rules, no other signals, no parameter changes."
+ },
+
+ "returns_and_costs": {
+  "btc_daily_return": "r(D) = close(D) / close(D-1) - 1, close = Binance spot BTCUSDT 1d kline close (kline opening D 00:00 UTC). close(D-1) is the price at the 00:00 decision time.",
+  "strategy_daily_return": "s(D) = r(D) if state(D) = ON, else 0; then multiplied by (1 - c) on every day D where state(D) != state(D-1) (one switch).",
+  "period_start_cost": "At the first day of an evaluated period, buy-and-hold pays c once (entry); the strategy pays c once if its state on that day is ON (entry into BTC), nothing if OFF. No exit cost at period end for either.",
+  "costs": {"primary": 0.002, "secondary": 0.005},
+  "benchmark": "BTC buy-and-hold over the same days with the same entry cost."
+ },
+
+ "metrics": {
+  "net_return": "product(1 + daily return) - 1 over the period (costs included).",
+  "sharpe": "mean(daily net return) / stdev(daily net return, ddof=1) * sqrt(365), risk-free rate 0. If stdev is 0 the Sharpe is 0.",
+  "max_drawdown": "min over days of equity / running max equity - 1, with equity starting at 1 before the first day (so a first-day loss counts). Reported as a negative number; 'shallower' means closer to 0.",
+  "switches": "number of state changes inside the period; days ON fraction also reported."
+ },
+
+ "statistics": {
+  "test": "One-sided paired circular block bootstrap of the Sharpe difference (strategy minus buy-and-hold) on the test period daily return pairs at the primary cost: block length 30 days, B = 2000 resamples, random.Random(seed=20261214). p = (1 + #{resampled Sharpe difference <= 0}) / (B + 1).",
+  "multiplicity": "Holm step-down across m = 3 rules (R1, R2, R3) at family-wise alpha 0.05.",
+  "role": "The Holm-adjusted p is reported for every rule and is part of the PASS conditions (criterion C5)."
+ },
+
+ "verdict": {
+  "scope": "Per rule, on the test period at the primary cost (0.2% per switch). The same verdict computed at 0.5% is reported as a sensitivity result only.",
+  "criteria": {
+   "C1_sharpe": "Test-period Sharpe of the strategy > Sharpe of buy-and-hold.",
+   "C2_drawdown": "Strategy max drawdown at least 25% shallower: |MDD_strategy| <= 0.75 * |MDD_bh|.",
+   "C3_return": "If buy-and-hold net return > 0: strategy net return >= 0.70 * buy-and-hold net return. If buy-and-hold net return <= 0: strategy net return > buy-and-hold net return.",
+   "C4_years": "In each test year (2023, 2024, 2025, 2026 Jan-Nov): strategy max drawdown no deeper than buy-and-hold's in that year AND the C3 return condition holds for that year; AND strategy Sharpe > buy-and-hold Sharpe in at least 3 of the 4 years.",
+   "C5_holm": "Holm-adjusted bootstrap p < 0.05."
+  },
+  "history_verdict": "PASS if C1-C5 all hold, else FAIL.",
+  "forward_holdout": "Over 2026-12-01 .. 2027-02-28: PASS if strategy net return >= buy-and-hold net return - 0.02 (2 percentage points), else FAIL; PENDING while data are not yet available. Final rule verdict = PASS only if the history verdict is PASS and the holdout is PASS; while PENDING the history verdict is reported with 'holdout PENDING'.",
+  "interpretation_notes": "The task text says results must 'hold in each test year, with at least 3 of 4 years better on Sharpe'; C4 is the pre-registered reading of that sentence (per-year drawdown not worse and per-year return condition, plus Sharpe in >= 3 of 4 years). 2026 is a partial year (11 months)."
+ },
+
+ "procedure": [
+  "1. Commit this file and record its SHA-256 in docs/prereg/dev-023-plan.sha256 (done before any download or computation).",
+  "2. Download data (research.regime_filter.fetch), write manifest with checksums.",
+  "3. Development run (research.regime_filter.run --period development): writes data/dev023/results/dev_results.json after each rule; copied to docs/dev-023-dev-results.json.",
+  "4. Test run exactly once (--period test): refuses to start if the plan hash differs from the recorded one or if the test lock file exists; writes partial results after each rule; final results to docs/dev-023-test-results.json.",
+  "5. Forward holdout: reported PENDING (today 2026-12-14); to be run after 2027-03 with the same code and this plan unchanged."
+ ],
+
+ "change_log": []
+}
