@@ -16,7 +16,9 @@ Claude Code runs headless (`claude -p`), edits code in an isolated git worktree 
 ## Orchestrator step (runs first, same lock)
 `orchestration_worker/claude_orchestrator.py` does the orchestrator's part of the protocol
 automatically (owner-authorised 2026-12-11 for this research project). At most one handoff per run:
-1. **Review IN_REVIEW**: a read-only Claude Code reviewer checks the PR at its recorded `commit_sha`
+1. **Review IN_REVIEW**: if the worker asked the owner anything (an `owner_question=` in `result_summary`,
+   or a phrase such as "please confirm" / "needs owner acceptance" in the summary or PR text), the PR is
+   escalated straight away (no reviewer run, never approved) and waits for the owner. Otherwise a read-only Claude Code reviewer checks the PR at its recorded `commit_sha`
    against the task's acceptance criteria and guardrails and runs its tests.
    - APPROVE (every criterion shown as met) -> `MERGE_READY` with `approved_by`, `approved_at_utc`,
      `approved_head_sha` appended to `result_summary`; Acceptance rows get PASS/FAIL and notes.
@@ -34,7 +36,10 @@ automatically (owner-authorised 2026-12-11 for this research project). At most o
    60 minutes, if attempts are left.
 3. **Promote** when nothing is READY/CLAIMED/IN_PROGRESS/IN_REVIEW/MERGE_READY: the best BACKLOG task
    (priority, then `queue_order`) whose dependencies are DONE and whose TaskSpec (objective, instructions,
-   guardrails, deliverable) and Acceptance rows are filled becomes READY.
+   guardrails, deliverable) and Acceptance rows are filled becomes READY. A dependency that is DONE but
+   closed NOT APPLICABLE (`resolution=NOT_APPLICABLE`, or "not applicable" in its `result_summary`), or that
+   is CANCELLED/FAILED, does not count: its dependents are held and listed in the decision log. The owner
+   accepts such a dependency by writing it as `DEV-016:ANY` in `depends_on_task_ids`.
 
 OPEN clarifications from the worker are still answered by the owner. Disable the step with the
 environment variable `CLAUDE_ORCHESTRATOR=off`; `CLAUDE_ORCHESTRATOR_MAX_IN_FLIGHT` (default 1) and
@@ -47,11 +52,15 @@ environment variable `CLAUDE_ORCHESTRATOR=off`; `CLAUDE_ORCHESTRATOR_MAX_IN_FLIG
    `approved_head_sha` in `result_summary` and the checks are green, then DONE. Otherwise move it back to IN_REVIEW with `last_error`.
 3. **Answered blocking clarification**: resume that task on its existing branch.
 4. Any IN_REVIEW task means wait; IN_REVIEW belongs to the orchestrator.
-5. **READY claim**: unassigned, attempts left, all `depends_on_task_ids` DONE. Pick by priority P0-P3,
+5. **READY claim**: unassigned, attempts left, all `depends_on_task_ids` DONE (and not closed NOT APPLICABLE
+   unless written `ID:ANY`, as above). Pick by priority P0-P3,
    then `queue_order`. Claim (CLAIMED, re-read), start (IN_PROGRESS), and heartbeat every 10 minutes (2-hour lease).
 6. On COMPLETED with new commits, the controller pushes the branch, opens a PR and publishes IN_REVIEW
    with `pr_url`, `commit_sha`, `result_summary` and `finished_at_utc` in one save.
    Other outcomes record an OPEN clarification, or FAILED or BLOCKED with `last_error`.
+   The worker's result may carry `owner_questions` (added to the PR and to `result_summary` as
+   `owner_question=...`, so the orchestrator leaves the PR to the owner) and `resolution: NOT_APPLICABLE`
+   (added as `resolution=NOT_APPLICABLE`, so dependents are held).
 
 Every save first compares the workbook's current content md5 with the one read. A stale write is dropped and never retried.
 Drive calls renew the Google access token before it is 40 minutes old or after a 401 (a task can run 2 hours),

@@ -524,7 +524,8 @@ Each run (every 15 minutes, never overlapping):
 2. Decide: blocking OPEN clarification, another active worker or IN_REVIEW -> no write;
    MERGE_READY -> merge only the exact `approved_head_sha`, then DONE (or back to IN_REVIEW
    with `last_error`); blocking ANSWERED clarification -> resume that task; otherwise claim the
-   best READY task (P0..P3, then queue_order; dependencies DONE; attempts left).
+   best READY task (P0..P3, then queue_order; dependencies DONE and not closed NOT APPLICABLE
+   unless written `ID:ANY`; attempts left).
 3. Claim (CLAIMED, re-read), start (IN_PROGRESS), heartbeat every 10 minutes while Claude Code works.
 4. Push `claude/<task>-a<attempt>`, open a PR, publish IN_REVIEW with pr_url, commit_sha,
    result_summary and finished_at_utc in one save. Or record an OPEN clarification, or BLOCKED/FAILED.
