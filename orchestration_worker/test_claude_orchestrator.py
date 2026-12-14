@@ -25,8 +25,8 @@ def in_review(task_id="A", **extra):
     return row
 
 
-def details(files=("docs/a.md", "tests/test_a.py"), head=HEAD, state="open"):
-    return lambda url: ({"state": state, "base": {"ref": "main"}, "head": {"sha": head}}, list(files))
+def details(files=("docs/a.md", "tests/test_a.py"), head=HEAD, state="open", body="Adds a study."):
+    return lambda url: ({"state": state, "base": {"ref": "main"}, "head": {"sha": head}, "body": body}, list(files))
 
 
 def reviewer(verdict):
@@ -63,6 +63,22 @@ class DecideTests(unittest.TestCase):
         self.assertEqual(co.decide(queue([in_review()]), NOW)[:2], ("review", "A"))
         q = queue([in_review(result_summary="x | review_escalated_head=" + HEAD), task("B", "BACKLOG")])
         self.assertEqual(co.decide(q, NOW)[0], "none")
+
+    def test_not_applicable_or_cancelled_dependency_holds_dependents(self):
+        na = task("D16", "DONE")
+        na["result_summary"] = "DEV-016 closes as NOT APPLICABLE: DEV-015 did not pass. | merge_commit_sha=x"
+        for dep in (na, task("D16", "CANCELLED"), task("D16", "FAILED")):
+            q = queue([dep, task("B", "BACKLOG", deps="D16")])
+            action, _, detail = co.decide(q, NOW)
+            self.assertEqual(action, "none", dep["status"])
+            self.assertIn("held for the owner: B (D16", detail)
+        # The owner accepts a not-applicable dependency explicitly.
+        q = queue([na, task("B", "BACKLOG", deps="D16:ANY")])
+        self.assertEqual(co.decide(q, NOW)[:2], ("promote", "B"))
+        # The worker does not claim a READY dependent either.
+        q = queue([na, task("B", "READY", deps="D16")])
+        self.assertEqual(cw.decide(q, NOW)[0], "idle")
+        self.assertEqual(cw.decide(queue([na, task("B", "READY", deps="D16 : any")]), NOW)[:2], ("claim", "B"))
 
     def test_answered_review_clarification_belongs_to_worker(self):
         q = queue([in_review()], [clar("REVIEW-A", "A", "ANSWERED")])
@@ -133,6 +149,30 @@ class WriteTests(unittest.TestCase):
         self.assertEqual((row["status"], ran), ("IN_REVIEW", []))
         self.assertIn("config.yaml", row["last_error"])
         self.assertIn("review_escalated_head=" + HEAD, row["result_summary"])
+
+    def test_owner_question_escalates_without_running_the_reviewer(self):
+        cases = [
+            (in_review(result_summary="x | branch=b | owner_question=Is an abstain-only build OK?"), "Adds a study."),
+            # DEV-017: the question was only in the PR text and the summary.
+            (in_review(result_summary="ABSTAIN. Gate unmet (DEV-016 N/A); confirm this abstain-only build is "
+                                      "acceptable. | branch=claude/dev-017-a1"), "Adds a tool."),
+            (in_review(), "### Gate note\nNo strategy added. **Owner: please confirm this is acceptable.**"),
+            (in_review(result_summary="AC-01 not delivered, so closing as not applicable needs owner acceptance."), ""),
+        ]
+        for row, body in cases:
+            book = FakeBook(workbook_bytes([row]))
+            ran = []
+            co.review(book, book.fetch(), "A", reviewer=lambda p, h: ran.append(1), details=details(body=body))
+            after = book.fetch().task("A")
+            self.assertEqual((after["status"], ran), ("IN_REVIEW", []), body)
+            self.assertTrue(after["last_error"].startswith("Needs owner review: Worker asked the owner"))
+            self.assertEqual(co.decide(book.fetch(), NOW)[0], "none")
+
+    def test_plain_research_text_is_not_an_owner_question(self):
+        body = "Results confirm this finding. Real capital stays the owner's decision. Strongest output: OWNER_REVIEW."
+        book = FakeBook(workbook_bytes([in_review()]))
+        co.review(book, book.fetch(), "A", reviewer=reviewer(APPROVE), details=details(body=body))
+        self.assertEqual(book.fetch().task("A")["status"], "MERGE_READY")
 
     def test_moved_pr_head_is_not_approved(self):
         book = FakeBook(workbook_bytes([in_review()]))

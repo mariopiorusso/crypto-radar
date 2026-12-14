@@ -15,9 +15,12 @@ at most per run, and only in states the WorkerProtocol gives to the orchestrator
 2. BLOCKED with a transient error (e.g. a Claude usage limit) and attempts left, after a
    cool-down -> READY again.
 3. Nothing in flight -> promote the best BACKLOG task whose dependencies are DONE and whose
-   spec and acceptance rows are filled, to READY.
+   spec and acceptance rows are filled, to READY. A dependency that closed NOT APPLICABLE
+   (or was CANCELLED/FAILED) holds its dependents for the owner (accept it with "ID:ANY").
 
-Answering a worker's own OPEN clarification stays with the owner. Set CLAUDE_ORCHESTRATOR=off
+Answering a worker's own OPEN clarification stays with the owner, and so does any question a
+worker asks the owner in its result (owner_questions) or PR text: such a PR is escalated, never
+approved, so it waits IN_REVIEW for the owner. Set CLAUDE_ORCHESTRATOR=off
 to disable this step. Nothing here touches production, real capital or the scanner.
 """
 
@@ -29,7 +32,7 @@ from datetime import timedelta
 
 import claude_worker as cw
 from claude_worker import (ACTIVE, DONE, Stop, as_int, blocking, log, parse_utc, read_rows, text,
-                           utc_now, utc_text, write_row)
+                           unmet_dependencies, utc_now, utc_text, write_row)
 
 ORCHESTRATOR_NAME = "Claude-orchestrator"
 MAX_IN_FLIGHT = int(os.getenv("CLAUDE_ORCHESTRATOR_MAX_IN_FLIGHT", "1"))
@@ -49,10 +52,6 @@ def enabled():
     return os.getenv("CLAUDE_ORCHESTRATOR", "on").lower() not in ("0", "off", "false", "no")
 
 
-def deps_of(task):
-    return [d.strip() for d in re.split(r"[;,]", text(task["depends_on_task_ids"])) if d.strip()]
-
-
 def priority_rank(task):
     priority = text(task["priority"]).upper()
     return int(priority[1]) if re.fullmatch(r"P[0-3]", priority) else 9
@@ -67,6 +66,29 @@ def spec_ready(queue, task):
     if not all(text(spec.get(k)) for k in ("objective", "worker_instructions", "guardrails", "required_deliverable")):
         return False
     return any(text(a["criterion"]) for a in queue.acceptance(text(task["task_id"])))
+
+
+# Phrases a worker uses to ask the owner something in prose (e.g. DEV-016, DEV-017). Escalating on a
+# false match only leaves the PR to the owner, which is the safe direction.
+OWNER_ASK = re.compile(
+    r"please confirm|\bconfirm (?:whether|if)\b|\bconfirm (?:that )?this\b.{0,80}\b(?:acceptable|ok|okay|fine)\b"
+    r"|\bowner(?:'s)? (?:acceptance|confirmation|sign-off)\b"
+    r"|\b(?:needs?|requires?|awaiting|pending) (?:the )?owner(?:'s)? (?:approval|decision|input)\b"
+    r"|\bowner:\s|\b(?:ask|asks|asking|for) the owner to\b|questions? for the owner", re.I)
+
+
+def owner_question(task, pr):
+    """The question a worker left for the owner in its result or PR text, or ''."""
+    asked = re.findall(r"owner_question=([^|]+)", text(task["result_summary"]))
+    if asked:
+        return asked[-1].strip()
+    for source in (text(task["result_summary"]), text(pr.get("body"))):
+        match = OWNER_ASK.search(source)
+        if match:
+            start = max(source.rfind(".", 0, match.start()) + 1, source.rfind("\n", 0, match.start()) + 1)
+            end = min(i for i in (source.find(".", match.end()), source.find("\n", match.end()), len(source)) if i >= 0)
+            return source[start:end + 1].strip()
+    return ""
 
 
 def escalated_at(task):
@@ -102,7 +124,8 @@ def decide(queue, now=None):
 
     if sum(s in IN_FLIGHT for s in statuses.values()) >= MAX_IN_FLIGHT:
         return "none", None, "enough work in flight"
-    eligible = []
+    eligible, held = [], []
+    by_id = {text(t["task_id"]): t for t in queue.tasks}
     for task in queue.tasks:
         task_id = text(task["task_id"])
         if statuses[task_id] != "BACKLOG" or text(task["assigned_to"]):
@@ -111,12 +134,15 @@ def decide(queue, now=None):
             continue
         if text(task["repo_url"]).removesuffix(".git").rstrip("/") != cw.REPO_URL:
             continue
-        if any(statuses.get(dep) != DONE for dep in deps_of(task)) or not spec_ready(queue, task):
+        unmet = unmet_dependencies(task, by_id)
+        if any(reason.endswith("NOT APPLICABLE") or reason.endswith(("CANCELLED", "FAILED")) for reason in unmet):
+            held.append(task_id + " (" + ", ".join(unmet) + ")")
+        if unmet or not spec_ready(queue, task):
             continue
         eligible.append((priority_rank(task), as_int(task["queue_order"], 10**9), task_id))
     if eligible:
         return "promote", min(eligible)[2], "BACKLOG with dependencies DONE"
-    return "none", None, "nothing to promote"
+    return "none", None, "nothing to promote" + ("; held for the owner: " + "; ".join(held) if held else "")
 
 
 # ------------------------------------------------------------------------- writes
@@ -202,7 +228,7 @@ def protected_files(files):
     return [f for f in files if not f.startswith(AUTO_APPROVE_PATHS)]
 
 
-def build_review_prompt(task, spec, acceptance, base, head, files):
+def build_review_prompt(task, spec, acceptance, base, head, files, pr_body=""):
     lines = [
         "You are the Crypto Radar orchestrator, reviewing a worker's pull request before merge.",
         "The current directory is a read-only checkout of the PR head " + head + ". Base: origin/" + base + ".",
@@ -218,6 +244,7 @@ def build_review_prompt(task, spec, acceptance, base, head, files):
         "## Guardrails (any breach means CHANGES_REQUESTED or ESCALATE)\n" + text(spec.get("guardrails")),
         "## Required deliverable\n" + text(spec.get("required_deliverable")),
         "## Worker's summary\n" + text(task["result_summary"]),
+        "## PR description\n" + text(pr_body)[:6000],
         "## Changed files\n" + "\n".join(files),
         "## Acceptance criteria",
     ]
@@ -228,7 +255,8 @@ def build_review_prompt(task, spec, acceptance, base, head, files):
         "- APPROVE only if every acceptance criterion is met with evidence in the PR, the tests pass, no guardrail",
         "  is breached, nothing touches production, trading or the scanner, and no claim is unsupported.",
         "- CHANGES_REQUESTED if the worker can fix the gaps on the same branch; give concrete, actionable feedback.",
-        "- ESCALATE if the owner must decide (scope change, guardrail question, real-money or production impact).",
+        "- ESCALATE if the owner must decide (scope change, guardrail question, real-money or production impact),",
+        "  or if the worker asks the owner to confirm, accept or decide anything. Never answer it yourself.",
         "- Judge the work on evidence; do not reward length. Missing evidence is a failed criterion.",
         "",
         "Finish with exactly one fenced ```json block, nothing after it:",
@@ -300,12 +328,17 @@ def review(book, queue, task_id, reviewer=None, details=None):
     if pr.get("state") != "open" or pr["base"]["ref"] != base or pr["head"]["sha"] != head:
         return publish_verdict(book, task_id, head, {"verdict": "ESCALATE", "summary":
                                "PR is not open on " + base + " at the recorded commit_sha " + head})
+    question = owner_question(task, pr)
+    if question:  # the worker asked the owner: the reviewer must not answer it by approving
+        return publish_verdict(book, task_id, head, {"verdict": "ESCALATE", "summary":
+                               "Worker asked the owner: " + question[:250]})
     risky = protected_files(files)
     if risky:
         return publish_verdict(book, task_id, head, {"verdict": "ESCALATE", "summary":
                                "PR changes files outside research paths: " + ", ".join(risky)[:250]})
     acceptance = queue.acceptance(task_id)
-    prompt = build_review_prompt(task, queue.spec(text(task["task_spec_id"]) or task_id), acceptance, base, head, files)
+    prompt = build_review_prompt(task, queue.spec(text(task["task_spec_id"]) or task_id), acceptance, base, head, files,
+                                 pr.get("body"))
     try:
         output = (reviewer or run_reviewer)(prompt, head)
     except Exception as exc:

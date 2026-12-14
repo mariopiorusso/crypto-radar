@@ -322,6 +322,11 @@ class ResultTests(unittest.TestCase):
         self.assertEqual(cw.parse_result(self.envelope("```json\n{\"outcome\": \"MAYBE\"}\n```"))["outcome"], "FAILED")
         self.assertEqual(cw.parse_result(self.envelope("x", error=True))["outcome"], "FAILED")
 
+    def test_owner_questions_accepts_a_list_or_a_string(self):
+        self.assertEqual(cw.owner_questions({"owner_questions": ["OK?", " "]}), ["OK?"])
+        self.assertEqual(cw.owner_questions({"owner_questions": "OK?"}), ["OK?"])
+        self.assertEqual(cw.owner_questions({}), [])
+
     def test_usage_limit_is_blocked_not_failed(self):
         body = "You've hit your 5-hour limit \u00b7 resets 6:10pm (Europe/Dublin)"
         self.assertEqual(cw.parse_result(self.envelope(body, error=True))["outcome"], "BLOCKED")
@@ -329,7 +334,8 @@ class ResultTests(unittest.TestCase):
     def test_prompt_contains_spec_acceptance_and_rules(self):
         q = queue([task("DEV-011", "READY")])
         prompt = cw.build_prompt(q.task("DEV-011"), q.spec("DEV-011"), q.acceptance("DEV-011"), "claude/dev-011-a1")
-        for expected in ("Offline only", "AC-01: Tests pass", "Do NOT push", "```json"):
+        for expected in ("Offline only", "AC-01: Tests pass", "Do NOT push", "```json", "owner_questions",
+                         "NOT_APPLICABLE"):
             self.assertIn(expected, prompt)
         self.assertEqual(cw.branch_name("DEV-011", 1), "claude/dev-011-a1")
 

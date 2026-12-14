@@ -272,6 +272,32 @@ def blocking(clar):
     return text(clar.get("blocking")).upper() in ("YES", "Y", "TRUE", "1")
 
 
+# A DONE task whose result says it closed as NOT APPLICABLE (its gate was not met) delivered nothing
+# its dependents can build on. Legacy rows only say so in prose, hence the loose match; a false match
+# only holds a dependent back. The owner can accept such a dependency by writing it as "DEV-016:ANY".
+NOT_APPLICABLE = re.compile(r"\bnot[ _-]applicable\b", re.I)
+
+
+def deps_of(task):
+    return [d.strip() for d in re.split(r"[;,]", text(task["depends_on_task_ids"])) if d.strip()]
+
+
+def unmet_dependencies(task, tasks_by_id):
+    """Reasons the task's dependencies do not let it start; empty means it may start.
+    A dependency must be DONE, and not closed as NOT APPLICABLE unless written as ID:ANY.
+    CANCELLED, FAILED or missing dependencies never count."""
+    unmet = []
+    for dep in deps_of(task):
+        dep_id, _, mode = (part.strip() for part in dep.partition(":"))
+        row = tasks_by_id.get(dep_id)
+        status = text(row["status"]).upper() if row else "MISSING"
+        if status != DONE:
+            unmet.append(dep_id + " is " + status)
+        elif mode.upper() != "ANY" and NOT_APPLICABLE.search(text(row["result_summary"])):
+            unmet.append(dep_id + " closed NOT APPLICABLE")
+    return unmet
+
+
 def decide(queue, now=None, worker=WORKER_NAME):
     """Return (action, task_id, detail). Pure: no I/O, no writes."""
     now = now or utc_now()
@@ -317,8 +343,7 @@ def decide(queue, now=None, worker=WORKER_NAME):
             continue
         if as_int(task["attempt_count"]) >= as_int(task["max_attempts"]):
             continue
-        deps = [d.strip() for d in re.split(r"[;,]", text(task["depends_on_task_ids"])) if d.strip()]
-        if any(statuses.get(dep) != DONE for dep in deps):
+        if unmet_dependencies(task, {text(t["task_id"]): t for t in queue.tasks}):
             continue
         priority = text(task["priority"]).upper()
         rank = int(priority[1]) if re.fullmatch(r"P[0-3]", priority) else 9
@@ -425,11 +450,17 @@ def build_prompt(task, spec, acceptance, branch, clarifications=()):
     ] + data_rules() + [
         "- Run the relevant tests (python -m pytest ...) before finishing and report the result honestly.",
         "- Do not invent evidence. If a material ambiguity blocks progress, stop and ask instead of guessing.",
+        "- If the owner must confirm, accept or decide anything (e.g. a gate in the notes is unmet, or the deliverable",
+        "  changes scope), ask with NEEDS_CLARIFICATION before building it. If the question only arises at the end,",
+        "  list it in owner_questions: the PR then waits for the owner. Never leave such a question only in prose.",
+        "- If the task cannot apply (e.g. its precondition failed) and you deliver only a closing note, set",
+        "  resolution to NOT_APPLICABLE: tasks that depend on this one will then wait for the owner.",
         "",
         "Finish with exactly one fenced ```json block, nothing after it:",
         '{"outcome": "COMPLETED" | "NEEDS_CLARIFICATION" | "FAILED",',
         ' "summary": "<=600 chars: what changed, tests run and results, limitations",',
         ' "pr_title": "short PR title", "pr_body": "markdown PR description",',
+        ' "resolution": "DELIVERED" | "NOT_APPLICABLE", "owner_questions": ["only what the owner must answer"],',
         ' "question": "only for NEEDS_CLARIFICATION", "context": "", "options": "", "recommendation": "",',
         ' "error": "only for FAILED"}',
     ]
@@ -456,6 +487,13 @@ def parse_result(output):
     if result.get("outcome") not in ("COMPLETED", "NEEDS_CLARIFICATION", "FAILED"):
         return {"outcome": "FAILED", "error": "Unknown outcome " + repr(result.get("outcome"))}
     return result
+
+
+def owner_questions(result):
+    questions = result.get("owner_questions") or []
+    if isinstance(questions, str):
+        questions = [questions]
+    return [text(q).strip() for q in questions if text(q).strip()]
 
 
 DEFAULT_ALLOWED_TOOLS = ("Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,Bash(python *),Bash(py *),Bash(pytest *),"
@@ -645,7 +683,9 @@ def work(book, task_id, attempt, clarification_ids=()):
         if not remote or remote[0] != head:
             raise RuntimeError("Remote branch does not match local head")
         title = text(result.get("pr_title")) or text(task["title"])
+        questions = owner_questions(result)
         body = (text(result.get("pr_body")) or text(result.get("summary"))) + \
+            ("\n\n## Questions for the owner\n" + "\n".join("- " + q for q in questions) if questions else "") + \
             "\n\nWorkbook task: `" + task_id + "` (attempt " + str(attempt) + "). Do not merge without MERGE_READY approval."
         pr_url = open_pull_request(branch, base, task_id + ": " + title, body)
     except Exception as exc:
@@ -653,6 +693,10 @@ def work(book, task_id, attempt, clarification_ids=()):
         return {"action": "blocked", "task_id": task_id}
 
     summary = text(result.get("summary"))[:1500] + " | branch=" + branch
+    if text(result.get("resolution")).upper().replace(" ", "_") == "NOT_APPLICABLE":
+        summary += " | resolution=NOT_APPLICABLE"
+    if questions:  # the orchestrator leaves the PR to the owner instead of reviewing it
+        summary += " | owner_question=" + "; ".join(questions).replace("|", "/")[:600]
     publish_in_review(book, task_id, pr_url, head, summary, clarification_ids)
     return {"action": "in_review", "task_id": task_id, "pr_url": pr_url, "commit_sha": head}
 
