@@ -1,0 +1,27 @@
+{
+ "task": "DEV-024",
+ "step": 1,
+ "checked_at_utc": "2026-12-14T23:08:55+00:00",
+ "key_required": false,
+ "payment_or_signup_required": false,
+ "listing_endpoint": "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?delimiter=/&prefix=data/spot/monthly/klines/",
+ "probe": {
+  "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1d/BTCUSDT-1d-2017-08.zip",
+  "http_status": 200,
+  "bytes": 1150,
+  "checksum_http_status": 200,
+  "checksum_text": "c92970f74893163b848f117a37fa5e7110ee1d800c0d9ada949940fccccfdd2f  BTCUSDT-1d-2017-08.zip"
+ },
+ "n_spot_symbols_in_archive": 3788,
+ "n_usdt_symbols_in_archive": 794,
+ "n_usdt_with_1d_monthly": 789,
+ "earliest_month": "2017-08",
+ "latest_month": "2026-11",
+ "btcusdt_first_month": "2017-08",
+ "exchange_info_source": "https://data-api.binance.vision/api/v3/exchangeInfo",
+ "n_live_usdt_trading": 540,
+ "n_usdt_in_archive_not_trading_now": 257,
+ "n_usdt_last_file_before_latest_month": 256,
+ "total_1d_monthly_files_usdt": 29300,
+ "definition": "delisted = USDT pair with 1d monthly files in the archive whose status in the live keyless exchangeInfo is not TRADING (or which is absent from it); the second count uses 'last monthly file earlier than the latest month'"
+}

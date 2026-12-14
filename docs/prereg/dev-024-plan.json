@@ -1,0 +1,93 @@
+{
+ "id": "PR-DEV024-v1",
+ "task": "DEV-024",
+ "title": "Slow strategies on long daily history: weekly momentum/reversal and BTC trend cash filter",
+ "written_utc": "2026-12-14",
+ "status": "Pre-registered before any computation on any period. Written after step 1 (access check and symbol inventory only; no prices, returns or volumes were computed).",
+ "step1_access": {
+  "checked_utc": "2026-12-14T23:08:55Z",
+  "key_required": false,
+  "source": "https://data.binance.vision/data/spot/monthly/klines/<SYMBOL>/1d/<SYMBOL>-1d-<YYYY-MM>.zip (+ .CHECKSUM)",
+  "earliest_month": "2017-08",
+  "latest_month": "2026-11",
+  "usdt_pairs_with_1d_monthly_files": 789,
+  "usdt_pairs_not_trading_now": 257,
+  "details": "docs/dev-024-step1-access.json"
+ },
+ "data": {
+  "files": "All 1d monthly kline zips 2017-08..2026-11 of every USDT pair in the archive, minus the excluded symbols below (they can never enter the universe). Each zip verified against its published .CHECKSUM; SHA-256 manifest in docs/dev-024-data-manifest.json; files in gitignored data/dev024/. Cap 200 MB.",
+  "fields": "open_time (ms, or microseconds from 2025), close (col 4), quote asset volume (col 7). Rows with close <= 0 are dropped.",
+  "day_convention": "A candle with open date d gives close_d = price at d+1 00:00 UTC. The price 'at time t' (a Monday 00:00 UTC) is close_{t-1} (the Sunday candle).",
+  "segments": "A symbol's history is split into separate segments wherever there are 7 or more consecutive calendar days with no candle (covers delist/relist and ticker reuse, e.g. LUNAUSDT 2022). Each segment is treated as a separate asset: it exits at the last close before the gap, and the post-gap segment needs 90 days of history again.",
+  "no_later_data": "Each period is computed with candles whose open date is <= the period end only; holdout months (2026-12..2027-02) are not downloaded."
+ },
+ "universe": {
+  "rebalance": "Every Monday 00:00 UTC, rebuilt from data before that time only.",
+  "eligible": "USDT pair segment with (i) first candle open date <= t - 90 days, (ii) a candle on day t-1, (iii) base asset not excluded.",
+  "rank": "Top 50 by median daily quote volume over candle days t-30..t-1 (days present in the window). Ties broken by symbol name. If fewer than 50 are eligible, all eligible are used.",
+  "exclusions": {
+   "stablecoins_and_pegged": ["BUSD", "USDC", "TUSD", "PAX", "USDP", "USDS", "USDSB", "DAI", "FDUSD", "UST", "USTC", "SUSD", "AEUR", "EURI", "BFUSD", "XUSD", "USD1", "RLUSD", "U", "KGST", "RWUSD", "USDEB", "PAXG", "XAUT"],
+   "fiat": ["EUR", "GBP", "AUD", "BKRW"],
+   "leveraged_tokens": "Base asset ends in UP, DOWN, BULL or BEAR and is a Binance leveraged token: 1INCHDOWN 1INCHUP AAVEDOWN AAVEUP ADADOWN ADAUP BCHDOWN BCHUP BEAR BNBBEAR BNBBULL BNBDOWN BNBUP BTCDOWN BTCUP BULL DOTDOWN DOTUP EOSBEAR EOSBULL EOSDOWN EOSUP ETHBEAR ETHBULL ETHDOWN ETHUP FILDOWN FILUP LINKDOWN LINKUP LTCDOWN LTCUP SUSHIDOWN SUSHIUP SXPDOWN SXPUP TRXDOWN TRXUP UNIDOWN UNIUP XLMDOWN XLMUP XRPBEAR XRPBULL XRPDOWN XRPUP XTZDOWN XTZUP YFIDOWN YFIUP (JUP and SYRUP are ordinary tokens and are kept).",
+   "tokenized_equities_etfs": "Interpretation (not crypto assets; several are leveraged ETFs): every base asset ending in 'B' whose first archive month is 2026-06 or later (the Binance tokenized stock/ETF batch, e.g. AAPLB, SPYB, TQQQB, NVDAB). Frozen list = inventory bases matching that rule on 2026-12-14. Their earliest possible eligibility (90 days) is 2026-09. Whether any would have entered the top 50 is reported as information only.",
+   "kept": "Wrapped/staked tokens (WBTC, WBETH, BETH, BNSOL), FRAX (governance token since 2025), all other crypto assets."
+  }
+ },
+ "rules": {
+  "M1": "Weekly cross-sectional momentum: rank universe by P(t-7d)/P(t-28d)-1; hold the top quintile (k = max(1, floor(N/5)), N = universe size; ties by symbol) equal-weighted from t to t+7d.",
+  "M2": "Weekly cross-sectional reversal: rank universe by P(t)/P(t-7d)-1; hold the bottom quintile (same k) equal-weighted from t to t+7d.",
+  "F1": "BTC trend cash filter: at Monday t, hold BTCUSDT for the week if close_{t-1} > simple mean of close_{t-200}..close_{t-1} (200 daily closes, BTCUSDT); else cash. If fewer than 200 closes exist, cash.",
+  "M1F": "M1 basket in weeks where F1 is risk-on, else cash.",
+  "EW": "Benchmark: equal weight across the whole universe, rebalanced weekly with the same costs.",
+  "BTC_BH": "Benchmark: buy BTCUSDT at the first close of the period, hold to the end.",
+  "prices_for_ranking": "P(t-k days) = last close with open date <= t-k-1 within the asset's segment.",
+  "execution": "Trades at the Monday 00:00 price (= Sunday close). Weights drift with prices within the week. A held asset whose segment ends inside the week is sold at its last close (cost charged) and the proceeds stay in cash until the next Monday. A short (< 7 day) gap carries the last close forward.",
+  "nothing_tuned": true
+ },
+ "costs": {
+  "main": 0.005,
+  "sensitivity": [0.002, 0.01],
+  "definition": "Round-trip cost c; each buy or sell costs c/2 of the traded value. Turnover at a rebalance = sum over assets (cash excluded) of |w_target - w_drift| (traded value / NAV, buys plus sells); cost = (c/2) * turnover, deducted from NAV. A forced exit at a segment end costs (c/2) * the exited weight. Initial entry from cash at the period start is charged; no liquidation charge at the period end. BTC_BH pays entry only. Cash earns 0%.",
+  "cost_drag": "Gross CAGR (c = 0, identical positions) minus net CAGR; also total cost paid per year."
+ },
+ "splits": {
+  "in_sample": ["2018-01-01", "2021-12-31"],
+  "test": ["2022-01-01", "2026-11-30"],
+  "holdout": ["2026-12-01", "2027-02-28"],
+  "week_assignment": "A week (Monday t to t+7d) belongs to a period if t >= period start and t+7d <= period end + 1 day. In-sample: Mondays 2018-01-01..2021-12-20; test: Mondays 2022-01-03..2026-11-23; holdout: Mondays 2026-12-07..2027-02-22. Each period starts from cash with NAV 1 (entry costs charged).",
+  "calendar_years": "Weeks are assigned to the calendar year of their Monday. Test years 2022, 2023, 2024, 2025, 2026 (partial).",
+  "in_sample_role": "Descriptive only; nothing is tuned. Run before the test period.",
+  "test_runs": "Exactly once, enforced by a lock file; no rerun with changed rules."
+ },
+ "metrics": {
+  "CAGR": "NAV_end^(365/days) - 1 over the period's daily NAV (days = calendar days covered by the period's weeks).",
+  "net_total_return": "NAV_end - 1.",
+  "volatility": "stdev of weekly returns * sqrt(52).",
+  "sharpe": "mean / stdev of weekly returns * sqrt(52), risk-free 0. A zero-variance series has Sharpe 0.",
+  "sortino": "mean weekly return / sqrt(mean(min(r,0)^2)) * sqrt(52); reported as null when there is no negative week.",
+  "max_drawdown": "On the daily NAV path (mark-to-market each daily close).",
+  "calmar": "CAGR / |max drawdown|.",
+  "weekly_turnover": "Mean turnover (buys plus sells, fraction of NAV) per weekly rebalance, forced exits included.",
+  "share_weeks_in_cash": "Share of weeks with 100% cash at the rebalance.",
+  "per_year": "Compounded weekly returns and Sharpe per calendar year.",
+  "bootstrap": "Excess series = weekly return of strategy minus weekly return of EW (for M1, M2, M1F) and minus BTC_BH (for F1, interpretation: F1 is a BTC-only rule). Circular block bootstrap, block 4 weeks, 10,000 resamples, seed 20261214; one-sided p = (1 + #{resampled mean <= 0}) / (10000 + 1). Holm step-down across m = 4 (M1, M2, F1, M1F). Computed for all costs; verdicts use 0.5%."
+ },
+ "pass_fail_verbatim": "PASS/FAIL, decided only on the out-of-sample test at 0.5% cost. M1, M2, M1F PASS needs all of: (a) net CAGR above both BTC buy-and-hold and the equal-weight basket; (b) Sharpe above both; (c) max drawdown no deeper than BTC buy-and-hold; (d) Holm-adjusted p < 0.05 for mean weekly return minus the equal-weight basket; (e) Sharpe above BTC buy-and-hold in at least 3 of the 5 test calendar years (2026 partial). F1 PASS needs all of: Sharpe above BTC buy-and-hold; max drawdown at least 25% shallower; net return at least 70% of buy-and-hold when buy-and-hold is positive and higher when it is negative; Sharpe better in at least 3 of 5 test years. Holdout: not worse than the benchmark by more than 2 percentage points, or PENDING.",
+ "pass_fail_operational": {
+  "M1_M2_M1F": {
+   "a": "CAGR_s > CAGR_BTC_BH and CAGR_s > CAGR_EW",
+   "b": "Sharpe_s > Sharpe_BTC_BH and Sharpe_s > Sharpe_EW",
+   "c": "MDD_s >= MDD_BTC_BH (drawdowns negative numbers)",
+   "d": "Holm-adjusted p (excess vs EW) < 0.05",
+   "e": "count of test years 2022..2026 with Sharpe_s > Sharpe_BTC_BH >= 3"
+  },
+  "F1": {
+   "1": "Sharpe_F1 > Sharpe_BTC_BH",
+   "2": "|MDD_F1| <= 0.75 * |MDD_BTC_BH|",
+   "3": "if R_BTC_BH > 0: R_F1 >= 0.70 * R_BTC_BH else R_F1 > R_BTC_BH (net total returns)",
+   "4": "count of test years with Sharpe_F1 > Sharpe_BTC_BH >= 3"
+  },
+  "holdout": "Net total return over the holdout of the strategy >= benchmark - 0.02 (benchmark: EW for M1, M2, M1F; BTC_BH for F1); PENDING while the 2026-12..2027-02 monthly files are not published. The history verdict is given regardless.",
+  "verdict": "PASS if every criterion holds at 0.5% cost on the test period, else FAIL. 0.2% and 1.0% are reported only."
+ }
+}
