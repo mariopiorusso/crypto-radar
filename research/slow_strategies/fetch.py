@@ -18,6 +18,7 @@ import hashlib
 import json
 import pathlib
 import threading
+import urllib.parse
 
 from . import core
 from .inventory import BV, get
@@ -43,7 +44,8 @@ def wanted(inv: dict) -> list[tuple[str, str]]:
 
 
 def rel(sym: str, m: str) -> str:
-    return f"data/spot/monthly/klines/{sym}/1d/{sym}-1d-{m}.zip"
+    """URL path (percent-encoded: a few symbols have non-ASCII names)."""
+    return urllib.parse.quote(f"data/spot/monthly/klines/{sym}/1d/{sym}-1d-{m}.zip")
 
 
 def local(sym: str, m: str) -> pathlib.Path:
@@ -102,7 +104,7 @@ def main(argv=None) -> None:
         line = f"{k},{v.get('bytes', '')},{v.get('sha256', '')},{v['status'] == 'VERIFIED'}"
         lines.append(line)
         digest.update((line + "\n").encode())
-    CSV.write_text("\n".join(lines) + "\n", newline="\n")
+    CSV.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     excluded = {}
     for sym, months in inv["months"].items():
         r = core.exclusion_reason(sym, months[0])
@@ -121,7 +123,7 @@ def main(argv=None) -> None:
         "excluded_not_downloaded": {k: sorted(v) for k, v in excluded.items() if k != "tokenized_equity"},
         "tokenized_equity_downloaded_for_information_only": sorted(excluded.get("tokenized_equity", [])),
     }
-    MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n", newline="\n")
+    MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({k: v for k, v in manifest.items() if not k.startswith(("excluded", "tokenized"))},
                      indent=1))
 

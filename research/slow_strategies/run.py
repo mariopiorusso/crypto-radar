@@ -111,7 +111,7 @@ def targets(univ_of: dict, btc: core.Asset, ms: list[dt.date]) -> dict:
 def save(path: pathlib.Path, obj: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(obj, indent=1, default=str) + "\n", newline="\n")
+    tmp.write_text(json.dumps(obj, indent=1, default=str) + "\n", encoding="utf-8", newline="\n")
     tmp.replace(path)
 
 
