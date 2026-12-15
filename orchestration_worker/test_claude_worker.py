@@ -244,14 +244,22 @@ class DriveSessionTests(unittest.TestCase):
     def test_save_treats_a_landed_upload_as_done(self):
         import hashlib
         q = queue([task("A")])
-        buffer = io.BytesIO(); q.workbook.save(buffer)
-        ours = hashlib.md5(buffer.getvalue()).hexdigest()
         meta = lambda md5: response(200, {"md5Checksum": md5, "capabilities": {"canEdit": True}})
+        # openpyxl stamps the save time into the file, so a second save of the same workbook can
+        # differ; take the md5 of the bytes save() actually uploaded, not of a copy saved here.
+        landed = []
+
+        def drive(method, url, **kwargs):
+            if method == "PATCH":
+                landed.append(hashlib.md5(kwargs["data"]).hexdigest())
+                raise ConnectionError("dropped")
+            return meta(landed[-1] if landed else "7")
         session = Mock()
-        session.request.side_effect = [meta("7"), ConnectionError("dropped"), meta(ours)]
+        session.request.side_effect = drive
         book = cw.Workbook(Mock(session=session))
         with patch.object(cw.time, "sleep"), patch.object(book, "fetch", return_value="fresh"):
             self.assertEqual(book.save(q, "t"), "fresh")
+        self.assertEqual([c.args[0] for c in session.request.call_args_list], ["GET", "PATCH", "GET"])
 
 
 class FetchTests(unittest.TestCase):
