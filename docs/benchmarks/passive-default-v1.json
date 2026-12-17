@@ -1,0 +1,134 @@
+{
+  "id": "passive-default-v1",
+  "task": "DEV-025",
+  "created": "2026-12-17",
+  "status": "proposed (research benchmark definition; owner approval via PR)",
+  "memo": "docs/dev-025-passive-benchmark.md",
+  "disclaimer": "Research yardstick for evaluating CryptoRadar strategies. Not investment advice; no trade, amount or allocation is recommended.",
+
+  "data_source": {
+    "provider": "Binance public data archive (data.binance.vision), keyless",
+    "url_template": "https://data.binance.vision/data/spot/monthly/klines/<SYMBOL>/1d/<SYMBOL>-1d-<YYYY-MM>.zip",
+    "symbols": { "BTC": "BTCUSDT", "ETH": "ETHUSDT" },
+    "verification": "each zip must match its published .CHECKSUM; SHA-256 recorded in a manifest",
+    "existing_manifest": "docs/dev-024-data-manifest.json (BTCUSDT and ETHUSDT 2017-08..2026-11, 112 months each, all matches_published=True; per-file SHA-256 in docs/dev-024-file-checksums.csv)",
+    "price_field": "close (column 5 of the kline row) of the daily candle",
+    "valuation_time": "daily candle close (00:00 UTC of the next day); the close of day D is the price for any decision or trade dated D+1 00:00 UTC",
+    "quote_currency": "USDT treated as 1 USD; no depeg adjustment",
+    "missing_day_rule": "carry the last available close forward; never interpolate; report the number of carried days"
+  },
+
+  "common_conventions": {
+    "start_rule": "at window start (first 00:00 UTC of the window) convert 100% cash into target weights at the prior day's close, paying entry costs",
+    "end_rule": "at window end sell everything into cash at the last close, paying exit costs and (in tax cases b and c) tax; every reported figure is after this final sale",
+    "cash_return": 0.0,
+    "metrics": {
+      "nav_frequency": "daily",
+      "cagr": "(final_nav / initial_nav)^(365.25 / calendar_days) - 1",
+      "volatility": "std of weekly (Monday 00:00 UTC to Monday 00:00 UTC) simple returns * sqrt(52), as DEV-024",
+      "sharpe": "mean(weekly returns) / std(weekly returns) * sqrt(52), risk-free 0; a fully-cash week counts as return 0; Sharpe of a constant-cash series is defined as 0",
+      "max_drawdown": "min over t of nav_t / max_{s<=t} nav_s - 1, on daily NAV",
+      "turnover": "sum of |traded notional| / NAV per year, both legs counted",
+      "actions_per_year": "number of dates with at least one trade, divided by years"
+    },
+    "standard_windows": [
+      { "name": "in_sample_2018_2021", "start": "2018-01-01", "end": "2021-12-31", "note": "same span as DEV-024 in-sample" },
+      { "name": "test_2022_2026", "start": "2022-01-03", "end": "2026-11-30", "note": "same span as DEV-024 out-of-sample test" },
+      { "name": "full_2018_2026", "start": "2018-01-01", "end": "2026-11-30" },
+      { "name": "forward_window", "start": "per test pre-registration", "end": "per test pre-registration", "note": "DEV-026/027 forward tests compute the benchmark over exactly their own window" }
+    ],
+    "calendar_year_rule": "a year is reported if it has at least 26 weeks inside the window; partial years are labelled"
+  },
+
+  "cost_model": {
+    "fee_per_side": 0.001,
+    "spread_cost_per_side": 0.0005,
+    "total_cost_per_side": 0.0015,
+    "round_trip": 0.003,
+    "applied_to": "absolute traded notional on every buy and every sell, including the initial purchase and the final sale",
+    "notes": "0.1% taker fee plus 0.05% spread cost per side (conservative: the full quoted 0.05% is charged on each side rather than half). No slippage beyond this, no funding, no withdrawal fees, no stablecoin yield."
+  },
+
+  "tax_cases": {
+    "jurisdiction": "UNKNOWN (owner question). Rates are placeholders, not a statement about any country's law.",
+    "flat_rate_placeholder": 0.26,
+    "cost_basis_method": "average cost per asset; fees and spread on buys are added to basis, on sells deducted from proceeds",
+    "cases": {
+      "a_no_tax": { "description": "no tax at any time" },
+      "b_taxed_on_each_sale": {
+        "description": "tax = rate * realized gain on every sale (rebalance sells, drawdown-rule exits, final sale), paid from proceeds on the sale date, so it reduces NAV and compounding from that date",
+        "loss_treatment": "realized losses are carried forward inside the window and offset later realized gains; unused losses at the end expire (no refund)",
+        "crypto_to_crypto_swaps": "treated as a sale of the asset given up (taxable event)"
+      },
+      "c_deferred_to_final_sale": {
+        "description": "no tax until the window end; then tax = rate * max(0, final_nav_before_tax - initial_capital)",
+        "path_metrics": "volatility, Sharpe and max drawdown are computed on the pre-tax daily NAV; CAGR and final value are after the final tax"
+      }
+    },
+    "reporting": "every benchmark and strategy is reported under all three cases; until the owner names a jurisdiction, a strategy must pass under all three"
+  },
+
+  "official_benchmark": {
+    "id": "PB1",
+    "candidate": "P1",
+    "name": "100% BTC buy-and-hold",
+    "assets": { "BTCUSDT": 1.0 },
+    "rebalance_rule": { "type": "none" },
+    "drawdown_rule": null,
+    "trades": "one buy at window start, one sale at window end",
+    "expected_actions_per_year": 0
+  },
+
+  "secondary_benchmark": {
+    "id": "PB2",
+    "candidate": "P2-T",
+    "name": "BTC/ETH 70/30, 10-point threshold rebalancing",
+    "assets": { "BTCUSDT": 0.7, "ETHUSDT": 0.3 },
+    "rebalance_rule": {
+      "type": "threshold",
+      "check_schedule": "every Monday 00:00 UTC using the Sunday close (same clock as DEV-024)",
+      "trigger": "BTC weight < 0.60 or > 0.80 (absolute deviation from 0.70 strictly greater than 0.10)",
+      "action": "trade back to exactly 0.70 / 0.30 at the Sunday close, paying cost_model on both legs and tax per tax case",
+      "trigger_drift_reference": "BTC weight reaches 0.80 when ETH underperforms BTC by about 41.7% since the last rebalance; it reaches 0.60 when ETH outperforms by about 55.6%"
+    },
+    "drawdown_rule": null,
+    "listing_rule": "ETHUSDT and BTCUSDT both trade on Binance spot from 2017-08; no substitution needed in the standard windows"
+  },
+
+  "candidates_not_selected": {
+    "P2-N": { "assets": { "BTCUSDT": 0.7, "ETHUSDT": 0.3 }, "rebalance_rule": { "type": "none" } },
+    "P2-Q": { "assets": { "BTCUSDT": 0.7, "ETHUSDT": 0.3 }, "rebalance_rule": { "type": "calendar", "dates": "first Monday 00:00 UTC of Jan, Apr, Jul, Oct", "action": "trade to target weights" } },
+    "P3-N": { "assets": { "BTCUSDT": 0.5, "ETHUSDT": 0.5 }, "rebalance_rule": { "type": "none" } },
+    "P3-Q": { "assets": { "BTCUSDT": 0.5, "ETHUSDT": 0.5 }, "rebalance_rule": { "type": "calendar", "dates": "first Monday 00:00 UTC of Jan, Apr, Jul, Oct" } },
+    "P3-T": { "assets": { "BTCUSDT": 0.5, "ETHUSDT": 0.5 }, "rebalance_rule": { "type": "threshold", "check_schedule": "weekly Monday 00:00 UTC", "trigger": "BTC weight < 0.40 or > 0.60" } },
+    "P4": {
+      "base": "PB1 (P1); applies to whichever of P1-P3 is best once computed",
+      "drawdown_rule": {
+        "exit": "at a Monday 00:00 UTC check, if NAV <= 0.70 * running peak NAV (30% fall from peak), sell everything to cash",
+        "re_entry": "re-buy the base weights at the first Monday check where the base portfolio's shadow NAV (what the base would be worth had it stayed invested) is >= 1.20 * its lowest Monday value since the exit; running peak resets to NAV at re-entry",
+        "note": "this is a timing rule, i.e. closer to an active strategy than a passive default; kept as a reference variant only"
+      }
+    },
+    "P5": { "name": "cash / stablecoin", "assets": { "USD_cash": 1.0 }, "return": 0.0, "costs": 0.0, "tax": 0.0, "role": "definition of 'not investing'" }
+  },
+
+  "beat_rule": {
+    "required_vs_official": [
+      "net CAGR (after costs and the tax case) strictly above PB1",
+      "Sharpe strictly above PB1",
+      "max drawdown no deeper than PB1 (strategy_mdd >= pb1_mdd, both negative numbers)"
+    ],
+    "all_three_together": true,
+    "tax_cases_required": "all three (a, b, c) until the owner sets a jurisdiction; then the owner's case plus case a",
+    "periods": "the pre-registered test window (historical default test_2022_2026) and, where the test has one, its forward window; per-year robustness: Sharpe above PB1 in at least 3 of the full calendar years of the test window (3 of 5 for 2022-2026), as in DEV-024",
+    "statistics": "if the strategy's own pre-registration requires a bootstrap/Holm test, it is applied against PB1 as well; this file does not lower any pre-registered bar",
+    "secondary_check": "the result vs PB2 is always reported; a strategy that beats PB1 but is below PB2 on net CAGR and Sharpe together is labelled 'not distinguishable from passive diversification' and cannot be promoted without owner review",
+    "not_investing": "P5 (cash, 0% return, Sharpe 0, max drawdown 0). Reported alongside every result. A strategy with net CAGR <= 0 in the owner's tax case loses to not investing even if it beats PB1 in a falling market; it must beat PB1 to count toward G2 and should also beat P5 to be worth acting on."
+  },
+
+  "follow_ups": [
+    "FU-1: compute P1-P5 (all variants) on the standard windows and three tax cases from the already-verified DEV-024 BTCUSDT/ETHUSDT files (no download) and store the results under docs/benchmarks/; needs a small runner, so it is a separate coding task.",
+    "FU-2: confirm the -81.2% (2018) and -76.6% (2021-22) BTC drawdown peak/trough dates from the daily NAV (attribution in the memo is inferred).",
+    "FU-3: re-run tax cases b and c with the owner's real jurisdiction rules once known."
+  ]
+}
