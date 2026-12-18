@@ -8,6 +8,7 @@ import time
 import uuid
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, ROUND_CEILING
+from typing import Literal
 
 import requests
 from pydantic import Field, model_validator
@@ -53,6 +54,11 @@ class AttentionSettings(ProviderSettings):
 class ApeSettings(AttentionSettings):
     asset_map_limit = 100
     poll_seconds: int = Field(default=1800, ge=60)
+    # A ticker seen on two different pages has no stable provider ID to resolve it.
+    # discard_run (legacy default): persist nothing and mark the run partial.
+    # exclude_ticker: drop every row of the ambiguous ticker, never merge it, and
+    # keep the unambiguous rows of a fully paginated response (DEV-026).
+    ambiguous_ticker_policy: Literal['discard_run', 'exclude_ticker'] = 'discard_run'
 
 
 class XSettings(AttentionSettings):
@@ -240,6 +246,8 @@ class ApeWisdomCollector(NativeCollector):
         rows = {}; complete = False; pages = 0
         seen_pages={}
         ambiguous_ticker = False
+        exclude=self.settings.ambiguous_ticker_policy=='exclude_ticker'
+        excluded=set(); excluded_detail=None
         self._diagnostic={}
         try:
             for page in range(1,self.settings.max_pages+1):
@@ -261,6 +269,7 @@ class ApeWisdomCollector(NativeCollector):
                 self._diagnostic['reason']='page_mismatch'
                 if current_page != page:
                     raise ProviderError('malformed')
+                page_seen=set()
                 for index,item in enumerate(results):
                     self._diagnostic.update(phase='row_validation',reason='invalid_row',row_index=index,field='ticker')
                     if not isinstance(item,dict):
@@ -270,21 +279,28 @@ class ApeWisdomCollector(NativeCollector):
                     if not isinstance(ticker,str) or not re.fullmatch(r'[A-Za-z0-9_.-]{1,100}',ticker):
                         raise ProviderError('malformed')
                     ticker=ticker.upper()
-                    if ticker in rows:
-                        first_page=seen_pages[ticker]
-                        if first_page != page:
-                            self._diagnostic.update(reason='ambiguous_ticker',field='ticker',
-                                first_page=first_page,duplicate_scope='cross_page')
-                            ambiguous_ticker=True
-                            break
+                    if ticker in page_seen:
                         self._diagnostic.update(reason='same_page_duplicate_ticker',field='ticker',
-                            first_page=first_page,duplicate_scope='same_page')
+                            first_page=page,duplicate_scope='same_page')
                         raise ProviderError('malformed')
+                    page_seen.add(ticker)
+                    if ticker in seen_pages and not exclude:
+                        self._diagnostic.update(reason='ambiguous_ticker',field='ticker',
+                            first_page=seen_pages[ticker],duplicate_scope='cross_page')
+                        ambiguous_ticker=True
+                        break
                     # Net votes can be negative; mentions and ranks cannot.
                     values=[]
                     for field in ('mentions','upvotes','rank','mentions_24h_ago','rank_24h_ago'):
                         self._diagnostic.update(reason='invalid_count',field=field)
                         values.append(integer(item.get(field),signed=field=='upvotes'))
+                    if ticker in seen_pages:
+                        # exclude_ticker: drop every copy; never merge or pick one.
+                        if excluded_detail is None:
+                            excluded_detail=dict(first_page=seen_pages[ticker],page=page,row_index=index)
+                        excluded.add(ticker)
+                        rows.pop(ticker,None)
+                        continue
                     rows[ticker]=values
                     seen_pages[ticker]=page
                 if ambiguous_ticker:
@@ -310,8 +326,13 @@ class ApeWisdomCollector(NativeCollector):
             for ticker, values in rows.items():
                 conn.execute('INSERT INTO apewisdom_snapshots VALUES (?,?,?,?,?,?,?,?,?,?)',
                     (key,ticker,mapping.get(ticker),receipt.isoformat(),None,*values))
-            conn.execute('UPDATE attention_runs SET observed_ts=?,status=?,complete=?,pages=?,resources=?,fingerprint=? WHERE id=?',
-                (receipt.isoformat(),state,int(complete),pages,len(rows),fingerprint,key))
+            # Bounded counts only: no ticker text, matching the failure diagnostics.
+            note=None if not excluded else json.dumps(dict(category='ambiguous_excluded',
+                reason='ambiguous_ticker',duplicate_scope='cross_page',excluded_tickers=len(excluded),
+                excluded_mapped=sum(t in mapping for t in excluded),**excluded_detail),
+                sort_keys=True,separators=(',',':'))
+            conn.execute('UPDATE attention_runs SET observed_ts=?,status=?,complete=?,pages=?,resources=?,fingerprint=?,error=? WHERE id=?',
+                (receipt.isoformat(),state,int(complete),pages,len(rows),fingerprint,note,key))
             conn.commit()
             return state,len(rows)
         except Exception as exc:

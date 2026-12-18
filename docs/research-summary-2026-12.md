@@ -17,8 +17,9 @@ what is still open, and a ranked plan for the next research, with a focus on new
 4. **Small gross edges exist (funding, OI, some weekly ranks), but turnover costs eat them.** The two rules that
    protect capital (R1 stablecoin filter, F1 BTC 200-day trend) cut the worst drawdown but fail the robustness
    criteria.
-5. **News, social and whale data have barely been tested.** News lags price, social history is weeks long and 85%
-   of ApeWisdom polls are in cooldown, and there is no whale/on-chain data at all. This is the largest untested area,
+5. **News, social and whale data have barely been tested.** News lags price, social history is weeks long and about 15%
+   of real ApeWisdom polls were discarded as 'partial' (the 'cooldown' scans are just the 30-minute poll
+   interval, not lost data; corrected by DEV-026), and there is no whale/on-chain data at all. This is the largest untested area,
    and §4 ranks how to test it cheaply.
 
 ## 1. What was tested (historical / simulated only)
@@ -69,7 +70,7 @@ NOT APPLICABLE because nothing passed.
 | DEV-027 paper log for F1 and R1 | Starts after DEV-026 | Pre-registered date in the task |
 | DEV-021 H3/H5 large taker trades (aggTrades, 152 GB) | DEFERRED by owner 2026-12-12 | See §4, task W1 |
 | Owner questions from DEV-025: tax rules (26% is a placeholder), max drawdown limit, rebalance cadence | Open | Needed before any real-money decision, not before research |
-| Scanner health: ApeWisdom in cooldown ~85% of scans; weekly report task times out; C: drive ~41 GB free | Open (DEV-026 covers ApeWisdom) | |
+| Scanner health: ApeWisdom 'partial' (discarded) on ~15% of real polls ('cooldown' on ~85% of scans is the expected 30-min throttle, not a gap; see `docs/dev-026-social-coverage.md`); weekly report task times out; C: drive ~41 GB free | Open (DEV-026 covers ApeWisdom) | |
 
 ## 4. News, social and whale data: what exists, what is missing, what it costs
 
@@ -83,7 +84,7 @@ that was not approved.
 |---|---|---|---|---|
 | **News: Google News RSS** (scanner `collectors/news.py`) | 90,662 items in snapshot 002 | Event type (91% uncategorised), publisher timestamps, coverage of exchange announcements | Free | Since Sep 2026 |
 | **News: catalyst calendars** (exchange listing announcements, token unlocks, hacks) | Nothing | Everything | Listing announcements: exchange sites, likely free. Unlock calendars: mostly paid vendors | Years (if accessible) |
-| **Social: ApeWisdom** (Reddit/4chan mention counts) | ~72k rows, 30 to 41 mapped coins, from Nov 2026 | ~85% of polls lost to cooldown; 611 failed runs vs 543 available; no provider timestamps | Free; licence terms unconfirmed | ~5 weeks, fragmented |
+| **Social: ApeWisdom** (Reddit/4chan mention counts) | ~72k rows, 30 to 41 mapped coins, from Nov 2026 | ~15% of real polls discarded as 'partial' (cross-page duplicate ticker; 'cooldown' is throttling, not loss); 611 failed runs vs 543 available; no provider timestamps | Free; licence terms unconfirmed | ~5 weeks, fragmented |
 | **Social: X/Twitter** | Adapter exists, disabled | Account, budget, deletion-compliance process | Paid per read | 7 days back only |
 | **Social: StockGeist, LunarCrush, Santiment** | StockGeist adapter, disabled | Account and plan | Paid | Vendor-dependent |
 | **Attention: Wikipedia pageviews** | Nothing | Coin-to-article mapping | Free, keyless | ~10 years, daily |
@@ -220,4 +221,5 @@ must be answered before any real-money decision.
 `docs/p03-alternative-signals-ranking.md`, `docs/dev-019-derivatives-history-inventory.md`,
 `docs/social-coverage.md`, `docs/CRYPTO_SOCIAL_002.md`, `docs/SOCIAL_PROVIDERS.md`, `docs/candidate-shadow-report.md`,
 `research/cradar_snapshot_002/README.md`. The ApeWisdom cooldown figure (234 of 271 scans in 24 h, about 85%) comes from
-a scanner check on 2026-12-16 on the owner PC.
+a scanner check on 2026-12-16 on the owner PC. DEV-026 correction: with `poll_seconds: 1800` and scans every ~5.5 min,
+'cooldown' only means the next poll is not yet due; it is expected throttling, not missing data.

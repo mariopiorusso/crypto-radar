@@ -1,0 +1,1259 @@
+{
+ "complete_polls": 505,
+ "cooldown_note": "cooldown = poll not yet due under poll_seconds 1800; throttling, not missing data",
+ "expected_polls": 672,
+ "gaps_over_2h_between_polls": [],
+ "gaps_over_2h_between_polls_with_data": [
+  {
+   "from": "2026-11-26T18:46:35.892943+00:00",
+   "hours": 2.84,
+   "to": "2026-11-26T21:36:44.136943+00:00"
+  },
+  {
+   "from": "2026-11-26T21:36:44.136943+00:00",
+   "hours": 2.07,
+   "to": "2026-11-26T23:40:59.947477+00:00"
+  },
+  {
+   "from": "2026-11-27T11:49:33.936346+00:00",
+   "hours": 2.39,
+   "to": "2026-11-27T14:12:55.126627+00:00"
+  },
+  {
+   "from": "2026-11-27T18:55:46.735227+00:00",
+   "hours": 2.09,
+   "to": "2026-11-27T21:00:55.624160+00:00"
+  },
+  {
+   "from": "2026-11-27T21:00:55.624160+00:00",
+   "hours": 3.1,
+   "to": "2026-11-28T00:07:04.021496+00:00"
+  },
+  {
+   "from": "2026-11-28T01:40:23.545148+00:00",
+   "hours": 2.81,
+   "to": "2026-11-28T04:28:46.710879+00:00"
+  },
+  {
+   "from": "2026-12-03T03:49:53.289922+00:00",
+   "hours": 4.46,
+   "to": "2026-12-03T08:17:32.462970+00:00"
+  },
+  {
+   "from": "2026-12-04T22:52:38.686623+00:00",
+   "hours": 2.12,
+   "to": "2026-12-05T00:59:40.361031+00:00"
+  },
+  {
+   "from": "2026-12-05T00:59:40.361031+00:00",
+   "hours": 2.23,
+   "to": "2026-12-05T03:13:35.008359+00:00"
+  },
+  {
+   "from": "2026-12-05T11:04:01.197448+00:00",
+   "hours": 2.2,
+   "to": "2026-12-05T13:16:04.842603+00:00"
+  },
+  {
+   "from": "2026-12-05T14:55:00.959948+00:00",
+   "hours": 3.65,
+   "to": "2026-12-05T18:33:59.835330+00:00"
+  },
+  {
+   "from": "2026-12-05T18:33:59.835330+00:00",
+   "hours": 2.08,
+   "to": "2026-12-05T20:38:43.804794+00:00"
+  },
+  {
+   "from": "2026-12-05T20:38:43.804794+00:00",
+   "hours": 8.08,
+   "to": "2026-12-06T04:43:34.448105+00:00"
+  },
+  {
+   "from": "2026-12-06T09:05:52.090233+00:00",
+   "hours": 2.19,
+   "to": "2026-12-06T11:17:12.640816+00:00"
+  },
+  {
+   "from": "2026-12-06T11:17:12.640816+00:00",
+   "hours": 2.16,
+   "to": "2026-12-06T13:26:42.602188+00:00"
+  },
+  {
+   "from": "2026-12-06T13:58:10.617659+00:00",
+   "hours": 3.23,
+   "to": "2026-12-06T17:11:41.483333+00:00"
+  }
+ ],
+ "mapped_coins": [
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "aave",
+   "complete_polls_present": 56,
+   "market_symbol": "aave",
+   "share_present": 0.111,
+   "ticker": "AAVE.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "algorand",
+   "complete_polls_present": 225,
+   "market_symbol": "algo",
+   "share_present": 0.446,
+   "ticker": "ALGO.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "aptos",
+   "complete_polls_present": 0,
+   "market_symbol": null,
+   "share_present": 0.0,
+   "ticker": "APT.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "arbitrum",
+   "complete_polls_present": 0,
+   "market_symbol": "arb",
+   "share_present": 0.0,
+   "ticker": "ARB.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "aster-2",
+   "complete_polls_present": 0,
+   "market_symbol": "aster",
+   "share_present": 0.0,
+   "ticker": "ASTER.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "avalanche-2",
+   "complete_polls_present": 268,
+   "market_symbol": "avax",
+   "share_present": 0.531,
+   "ticker": "AVAX.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "beldex",
+   "complete_polls_present": 0,
+   "market_symbol": "bdx",
+   "share_present": 0.0,
+   "ticker": "BDX.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "bfusd",
+   "complete_polls_present": 0,
+   "market_symbol": "bfusd",
+   "share_present": 0.0,
+   "ticker": "BFUSD.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "binancecoin",
+   "complete_polls_present": 481,
+   "market_symbol": "bnb",
+   "share_present": 0.952,
+   "ticker": "BNB.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "bitcoin",
+   "complete_polls_present": 505,
+   "market_symbol": "btc",
+   "share_present": 1.0,
+   "ticker": "BTC.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "bitcoin-cash",
+   "complete_polls_present": 431,
+   "market_symbol": "bch",
+   "share_present": 0.853,
+   "ticker": "BCH.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "bitget-token",
+   "complete_polls_present": 0,
+   "market_symbol": "bgb",
+   "share_present": 0.0,
+   "ticker": "BGB.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "bittensor",
+   "complete_polls_present": 0,
+   "market_symbol": "tao",
+   "share_present": 0.0,
+   "ticker": "TAO.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "bitway",
+   "complete_polls_present": 0,
+   "market_symbol": "btw",
+   "share_present": 0.0,
+   "ticker": "BTW.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "blackrock-usd-institutional-digital-liquidity-fund",
+   "complete_polls_present": 87,
+   "market_symbol": "buidl",
+   "share_present": 0.172,
+   "ticker": "BUIDL.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "blockstack",
+   "complete_polls_present": 0,
+   "market_symbol": null,
+   "share_present": 0.0,
+   "ticker": "STX.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "canton-network",
+   "complete_polls_present": 0,
+   "market_symbol": "cc",
+   "share_present": 0.0,
+   "ticker": "CC.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "cardano",
+   "complete_polls_present": 301,
+   "market_symbol": "ada",
+   "share_present": 0.596,
+   "ticker": "ADA.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "chainlink",
+   "complete_polls_present": 505,
+   "market_symbol": "link",
+   "share_present": 1.0,
+   "ticker": "LINK.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "cosmos",
+   "complete_polls_present": 385,
+   "market_symbol": "atom",
+   "share_present": 0.762,
+   "ticker": "ATOM.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "crypto-com-chain",
+   "complete_polls_present": 241,
+   "market_symbol": "cro",
+   "share_present": 0.477,
+   "ticker": "CRO.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "dai",
+   "complete_polls_present": 0,
+   "market_symbol": "dai",
+   "share_present": 0.0,
+   "ticker": "DAI.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "dash",
+   "complete_polls_present": 173,
+   "market_symbol": null,
+   "share_present": 0.343,
+   "ticker": "DASH.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "dogecoin",
+   "complete_polls_present": 456,
+   "market_symbol": "doge",
+   "share_present": 0.903,
+   "ticker": "DOGE.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "ethena",
+   "complete_polls_present": 0,
+   "market_symbol": "ena",
+   "share_present": 0.0,
+   "ticker": "ENA.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "ethena-usde",
+   "complete_polls_present": 0,
+   "market_symbol": "usde",
+   "share_present": 0.0,
+   "ticker": "USDE.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "ether-fi",
+   "complete_polls_present": 0,
+   "market_symbol": null,
+   "share_present": 0.0,
+   "ticker": "ETHFI.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "ethereum",
+   "complete_polls_present": 505,
+   "market_symbol": "eth",
+   "share_present": 1.0,
+   "ticker": "ETH.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "ethereum-classic",
+   "complete_polls_present": 182,
+   "market_symbol": "etc",
+   "share_present": 0.36,
+   "ticker": "ETC.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "falcon-finance",
+   "complete_polls_present": 0,
+   "market_symbol": "usdf",
+   "share_present": 0.0,
+   "ticker": "USDF.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "figure-heloc",
+   "complete_polls_present": 0,
+   "market_symbol": "figr_heloc",
+   "share_present": 0.0,
+   "ticker": "FIGR_HELOC.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "filecoin",
+   "complete_polls_present": 0,
+   "market_symbol": null,
+   "share_present": 0.0,
+   "ticker": "FIL.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "gatechain-token",
+   "complete_polls_present": 174,
+   "market_symbol": "gt",
+   "share_present": 0.345,
+   "ticker": "GT.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "gho",
+   "complete_polls_present": 0,
+   "market_symbol": "gho",
+   "share_present": 0.0,
+   "ticker": "GHO.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "global-dollar",
+   "complete_polls_present": 0,
+   "market_symbol": "usdg",
+   "share_present": 0.0,
+   "ticker": "USDG.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "hashnote-usyc",
+   "complete_polls_present": 0,
+   "market_symbol": "usyc",
+   "share_present": 0.0,
+   "ticker": "USYC.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "hedera-hashgraph",
+   "complete_polls_present": 486,
+   "market_symbol": "hbar",
+   "share_present": 0.962,
+   "ticker": "HBAR.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "htx-dao",
+   "complete_polls_present": 0,
+   "market_symbol": "htx",
+   "share_present": 0.0,
+   "ticker": "HTX.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "hyperliquid",
+   "complete_polls_present": 340,
+   "market_symbol": "hype",
+   "share_present": 0.673,
+   "ticker": "HYPE.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "injective-protocol",
+   "complete_polls_present": 196,
+   "market_symbol": "inj",
+   "share_present": 0.388,
+   "ticker": "INJ.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "internet-computer",
+   "complete_polls_present": 505,
+   "market_symbol": "icp",
+   "share_present": 1.0,
+   "ticker": "ICP.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "janus-henderson-anemoy-aaa-clo-fund",
+   "complete_polls_present": 0,
+   "market_symbol": "jaaa",
+   "share_present": 0.0,
+   "ticker": "JAAA.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "jupiter-exchange-solana",
+   "complete_polls_present": 31,
+   "market_symbol": "jup",
+   "share_present": 0.061,
+   "ticker": "JUP.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "just",
+   "complete_polls_present": 0,
+   "market_symbol": "jst",
+   "share_present": 0.0,
+   "ticker": "JST.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "kaspa",
+   "complete_polls_present": 0,
+   "market_symbol": "kas",
+   "share_present": 0.0,
+   "ticker": "KAS.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "kucoin-shares",
+   "complete_polls_present": 0,
+   "market_symbol": "kcs",
+   "share_present": 0.0,
+   "ticker": "KCS.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "layerzero",
+   "complete_polls_present": 0,
+   "market_symbol": "zro",
+   "share_present": 0.0,
+   "ticker": "ZRO.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "leo-token",
+   "complete_polls_present": 0,
+   "market_symbol": "leo",
+   "share_present": 0.0,
+   "ticker": "LEO.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "lighter",
+   "complete_polls_present": 31,
+   "market_symbol": "lit",
+   "share_present": 0.061,
+   "ticker": "LIT.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "litecoin",
+   "complete_polls_present": 425,
+   "market_symbol": "ltc",
+   "share_present": 0.842,
+   "ticker": "LTC.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "mantle",
+   "complete_polls_present": 0,
+   "market_symbol": "mnt",
+   "share_present": 0.0,
+   "ticker": "MNT.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "memecore",
+   "complete_polls_present": 0,
+   "market_symbol": "m",
+   "share_present": 0.0,
+   "ticker": "M.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "midnight-3",
+   "complete_polls_present": 0,
+   "market_symbol": "night",
+   "share_present": 0.0,
+   "ticker": "NIGHT.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "monero",
+   "complete_polls_present": 505,
+   "market_symbol": "xmr",
+   "share_present": 1.0,
+   "ticker": "XMR.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "morpho",
+   "complete_polls_present": 0,
+   "market_symbol": "morpho",
+   "share_present": 0.0,
+   "ticker": "MORPHO.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "near",
+   "complete_polls_present": 309,
+   "market_symbol": "near",
+   "share_present": 0.612,
+   "ticker": "NEAR.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "nexo",
+   "complete_polls_present": 18,
+   "market_symbol": "nexo",
+   "share_present": 0.036,
+   "ticker": "NEXO.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "okb",
+   "complete_polls_present": 0,
+   "market_symbol": "okb",
+   "share_present": 0.0,
+   "ticker": "OKB.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "ondo-finance",
+   "complete_polls_present": 0,
+   "market_symbol": "ondo",
+   "share_present": 0.0,
+   "ticker": "ONDO.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "ondo-us-dollar-yield",
+   "complete_polls_present": 0,
+   "market_symbol": "usdy",
+   "share_present": 0.0,
+   "ticker": "USDY.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "open-usd",
+   "complete_polls_present": 0,
+   "market_symbol": "ousd",
+   "share_present": 0.0,
+   "ticker": "OUSD.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "pancakeswap-token",
+   "complete_polls_present": 71,
+   "market_symbol": "cake",
+   "share_present": 0.141,
+   "ticker": "CAKE.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "pax-gold",
+   "complete_polls_present": 93,
+   "market_symbol": "paxg",
+   "share_present": 0.184,
+   "ticker": "PAXG.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "paypal-usd",
+   "complete_polls_present": 0,
+   "market_symbol": "pyusd",
+   "share_present": 0.0,
+   "ticker": "PYUSD.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "pearl-2",
+   "complete_polls_present": 0,
+   "market_symbol": "pearl",
+   "share_present": 0.0,
+   "ticker": "PEARL.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "pepe",
+   "complete_polls_present": 0,
+   "market_symbol": "pepe",
+   "share_present": 0.0,
+   "ticker": "PEPE.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "pi-network",
+   "complete_polls_present": 0,
+   "market_symbol": "pi",
+   "share_present": 0.0,
+   "ticker": "PI.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "polkadot",
+   "complete_polls_present": 423,
+   "market_symbol": "dot",
+   "share_present": 0.838,
+   "ticker": "DOT.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "polygon-ecosystem-token",
+   "complete_polls_present": 139,
+   "market_symbol": "pol",
+   "share_present": 0.275,
+   "ticker": "POL.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "pump-fun",
+   "complete_polls_present": 0,
+   "market_symbol": "pump",
+   "share_present": 0.0,
+   "ticker": "PUMP.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "quant-network",
+   "complete_polls_present": 117,
+   "market_symbol": "qnt",
+   "share_present": 0.232,
+   "ticker": "QNT.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "rain",
+   "complete_polls_present": 0,
+   "market_symbol": "rain",
+   "share_present": 0.0,
+   "ticker": "RAIN.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "render-token",
+   "complete_polls_present": 0,
+   "market_symbol": "render",
+   "share_present": 0.0,
+   "ticker": "RENDER.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "ripple",
+   "complete_polls_present": 505,
+   "market_symbol": "xrp",
+   "share_present": 1.0,
+   "ticker": "XRP.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "ripple-usd",
+   "complete_polls_present": 0,
+   "market_symbol": "rlusd",
+   "share_present": 0.0,
+   "ticker": "RLUSD.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "shiba-inu",
+   "complete_polls_present": 238,
+   "market_symbol": "shib",
+   "share_present": 0.471,
+   "ticker": "SHIB.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "sky",
+   "complete_polls_present": 131,
+   "market_symbol": "sky",
+   "share_present": 0.259,
+   "ticker": "SKY.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "solana",
+   "complete_polls_present": 505,
+   "market_symbol": "sol",
+   "share_present": 1.0,
+   "ticker": "SOL.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "spiko-amundi-overnight-swap-fund-eur",
+   "complete_polls_present": 0,
+   "market_symbol": "eursafo",
+   "share_present": 0.0,
+   "ticker": "EURSAFO.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "stellar",
+   "complete_polls_present": 415,
+   "market_symbol": "xlm",
+   "share_present": 0.822,
+   "ticker": "XLM.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "sui",
+   "complete_polls_present": 0,
+   "market_symbol": "sui",
+   "share_present": 0.0,
+   "ticker": "SUI.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "superstate-short-duration-us-government-securities-fund-ustb",
+   "complete_polls_present": 0,
+   "market_symbol": "ustb",
+   "share_present": 0.0,
+   "ticker": "USTB.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "tether",
+   "complete_polls_present": 505,
+   "market_symbol": "usdt",
+   "share_present": 1.0,
+   "ticker": "USDT.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "tether-gold",
+   "complete_polls_present": 92,
+   "market_symbol": "xaut",
+   "share_present": 0.182,
+   "ticker": "XAUT.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "the-open-network",
+   "complete_polls_present": 0,
+   "market_symbol": "gram",
+   "share_present": 0.0,
+   "ticker": "GRAM.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "tron",
+   "complete_polls_present": 87,
+   "market_symbol": "trx",
+   "share_present": 0.172,
+   "ticker": "TRX.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "uniswap",
+   "complete_polls_present": 347,
+   "market_symbol": "uni",
+   "share_present": 0.687,
+   "ticker": "UNI.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "united-stables",
+   "complete_polls_present": 0,
+   "market_symbol": "u",
+   "share_present": 0.0,
+   "ticker": "U.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "usd-coin",
+   "complete_polls_present": 505,
+   "market_symbol": "usdc",
+   "share_present": 1.0,
+   "ticker": "USDC.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "usd1-wlfi",
+   "complete_polls_present": 0,
+   "market_symbol": "usd1",
+   "share_present": 0.0,
+   "ticker": "USD1.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "usdd",
+   "complete_polls_present": 0,
+   "market_symbol": "usdd",
+   "share_present": 0.0,
+   "ticker": "USDD.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "usdgo",
+   "complete_polls_present": 0,
+   "market_symbol": "usdgo",
+   "share_present": 0.0,
+   "ticker": "USDGO.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "usds",
+   "complete_polls_present": 60,
+   "market_symbol": "usds",
+   "share_present": 0.119,
+   "ticker": "USDS.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "usual-usd",
+   "complete_polls_present": 0,
+   "market_symbol": "usd0",
+   "share_present": 0.0,
+   "ticker": "USD0.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "venice-token",
+   "complete_polls_present": 0,
+   "market_symbol": "vvv",
+   "share_present": 0.0,
+   "ticker": "VVV.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "whitebit",
+   "complete_polls_present": 0,
+   "market_symbol": "wbt",
+   "share_present": 0.0,
+   "ticker": "WBT.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "world-liberty-financial",
+   "complete_polls_present": 0,
+   "market_symbol": null,
+   "share_present": 0.0,
+   "ticker": "WLFI.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "worldcoin-wld",
+   "complete_polls_present": 0,
+   "market_symbol": "wld",
+   "share_present": 0.0,
+   "ticker": "WLD.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "not_in_ranked_pages",
+   "coin_id": "xdce-crowd-sale",
+   "complete_polls_present": 0,
+   "market_symbol": "xdc",
+   "share_present": 0.0,
+   "ticker": "XDC.X"
+  },
+  {
+   "candidate_polls_present": null,
+   "candidate_ticker": null,
+   "cause": "present",
+   "coin_id": "zcash",
+   "complete_polls_present": 505,
+   "market_symbol": "zec",
+   "share_present": 1.0,
+   "ticker": "ZEC.X"
+  }
+ ],
+ "max_pages_in_complete_runs": 3,
+ "partial_reasons": {
+  "{\"first_page\": 1, \"page\": 2, \"reason\": \"ambiguous_ticker\", \"reported_pages\": 2, \"rows_persisted\": 0, \"scope\": \"cross_page\"}": 51,
+  "{\"first_page\": 1, \"page\": 2, \"reason\": \"ambiguous_ticker\", \"reported_pages\": 3, \"rows_persisted\": 0, \"scope\": \"cross_page\"}": 9,
+  "{\"first_page\": 1, \"page\": 3, \"reason\": \"ambiguous_ticker\", \"reported_pages\": 3, \"rows_persisted\": 0, \"scope\": \"cross_page\"}": 37
+ },
+ "partial_rows_persisted": 0,
+ "partial_share": 0.1511,
+ "per_day": [
+  {
+   "day": "2026-11-25",
+   "expected": 48,
+   "failed": 0,
+   "partial": 0,
+   "partial_day_is_window_edge": true,
+   "polls": 14,
+   "with_data": 14
+  },
+  {
+   "day": "2026-11-26",
+   "expected": 48,
+   "failed": 14,
+   "partial": 0,
+   "partial_day_is_window_edge": false,
+   "polls": 51,
+   "with_data": 37
+  },
+  {
+   "day": "2026-11-27",
+   "expected": 48,
+   "failed": 26,
+   "partial": 15,
+   "partial_day_is_window_edge": false,
+   "polls": 58,
+   "with_data": 17
+  },
+  {
+   "day": "2026-11-28",
+   "expected": 48,
+   "failed": 0,
+   "partial": 5,
+   "partial_day_is_window_edge": false,
+   "polls": 45,
+   "with_data": 40
+  },
+  {
+   "day": "2026-11-29",
+   "expected": 48,
+   "failed": 0,
+   "partial": 0,
+   "partial_day_is_window_edge": false,
+   "polls": 44,
+   "with_data": 44
+  },
+  {
+   "day": "2026-11-30",
+   "expected": 48,
+   "failed": 0,
+   "partial": 0,
+   "partial_day_is_window_edge": false,
+   "polls": 45,
+   "with_data": 45
+  },
+  {
+   "day": "2026-12-01",
+   "expected": 48,
+   "failed": 0,
+   "partial": 0,
+   "partial_day_is_window_edge": false,
+   "polls": 45,
+   "with_data": 45
+  },
+  {
+   "day": "2026-12-02",
+   "expected": 48,
+   "failed": 0,
+   "partial": 5,
+   "partial_day_is_window_edge": false,
+   "polls": 43,
+   "with_data": 38
+  },
+  {
+   "day": "2026-12-03",
+   "expected": 48,
+   "failed": 0,
+   "partial": 18,
+   "partial_day_is_window_edge": false,
+   "polls": 45,
+   "with_data": 27
+  },
+  {
+   "day": "2026-12-04",
+   "expected": 48,
+   "failed": 0,
+   "partial": 2,
+   "partial_day_is_window_edge": false,
+   "polls": 44,
+   "with_data": 42
+  },
+  {
+   "day": "2026-12-05",
+   "expected": 48,
+   "failed": 0,
+   "partial": 26,
+   "partial_day_is_window_edge": false,
+   "polls": 44,
+   "with_data": 18
+  },
+  {
+   "day": "2026-12-06",
+   "expected": 48,
+   "failed": 0,
+   "partial": 23,
+   "partial_day_is_window_edge": false,
+   "polls": 44,
+   "with_data": 21
+  },
+  {
+   "day": "2026-12-07",
+   "expected": 48,
+   "failed": 0,
+   "partial": 1,
+   "partial_day_is_window_edge": false,
+   "polls": 45,
+   "with_data": 44
+  },
+  {
+   "day": "2026-12-08",
+   "expected": 48,
+   "failed": 0,
+   "partial": 0,
+   "partial_day_is_window_edge": false,
+   "polls": 44,
+   "with_data": 44
+  },
+  {
+   "day": "2026-12-09",
+   "expected": 48,
+   "failed": 0,
+   "partial": 2,
+   "partial_day_is_window_edge": true,
+   "polls": 31,
+   "with_data": 29
+  }
+ ],
+ "polls": 642,
+ "scheduler_statuses": {
+  "available": 504,
+  "cooldown": 3085,
+  "failed": 1,
+  "malformed": 39,
+  "partial": 97,
+  "repeated": 1
+ },
+ "status_after_partial": {
+  "available": 35,
+  "partial": 62
+ },
+ "status_counts": {
+  "available": 504,
+  "failed": 40,
+  "partial": 97,
+  "repeated": 1
+ },
+ "window": {
+  "days": 14,
+  "end": "2026-12-09T16:24:31+00:00",
+  "start": "2026-11-25T16:24:31+00:00"
+ }
+}
