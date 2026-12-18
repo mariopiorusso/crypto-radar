@@ -105,6 +105,24 @@ Effect on usable history: 16 gaps over 2 h between polls *with data*, the longes
 2. **Page headroom.** `max_pages` 3 to 5. Requests still stop at the provider's reported page
    count, so the extra pages cost nothing until the list exceeds 300 rows.
 
+## Forward test (steps 3-5)
+
+* Plan: [`docs/prereg/dev-026-plan.json`](prereg/dev-026-plan.json), committed on its own
+  before the evaluator existed, before any forward data was read. SHA-256 (CRLF normalised to LF)
+  `457731d3a87195c94c29bf0ba7a668cb618390491031a8e20f6683df538ce308`, recorded in
+  `docs/prereg/dev-026-plan.sha256` and hard-coded in the evaluator.
+* Evaluator: `scripts/dev026_evaluate.py`. It verifies the hash, reads only data received
+  before each Monday 00:00 UTC decision, and opens the DB read-only. It refuses a judging run
+  before 2027-02-15. `--dry-run` never computes a verdict, never writes `docs/`, and refuses any
+  window ending after the earliest possible forward start.
+* Dry run on snapshot-002 pre-window history (Mondays 2026-11-16 to 2026-12-07, 3 weeks;
+  output in `data/dev026/`, not committed). This only exercises the pipeline and says nothing
+  about the hypothesis. S1 had 20/17/15 eligible coins and held 3-4 coins a week. Net results:
+  S1 -23.0%, S2 -22.2%, EW basket -16.2%, PB1 -28.9% (market_observations fallback, since no
+  Binance daily files are offline). The point-in-time check passed on all 22 reads.
+* Judging run: a separate follow-up task on or after 2027-02-15, using
+  `python scripts/dev026_evaluate.py --db <read-only DB> --download-binance`.
+
 Not changed: `poll_seconds` (1800; no evidence the provider updates faster, and terms are
 unconfirmed), the 57 absent coins, and the TON.X lead. The scanner was not restarted. The
 fix takes effect when the owner restarts it.
