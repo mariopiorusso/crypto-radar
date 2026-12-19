@@ -159,8 +159,13 @@ v12:
         poll_seconds: 1800
         retry_seconds: 900
         timeout_seconds: 20
-        max_pages: 3
+        # DEV-026: complete runs reached 291 of the 300 rows that 3 pages hold
+        # (2026-12-07); requests stop at the provider's reported page count.
+        max_pages: 5
         max_attempts: 3
+        # DEV-026: 97 of 642 polls (25 Nov-9 Dec) were discarded whole because one
+        # ticker appeared on two pages. Drop only that ticker; never merge it.
+        ambiguous_ticker_policy: exclude_ticker
     baseline_hours: 24
     min_baseline_windows: 12
     min_coverage: 0.8

@@ -1,0 +1,91 @@
+{
+  "id": "dev-026-social-forward-v1",
+  "task": "DEV-026",
+  "created": "2026-12-18",
+  "status": "pre-registered before any forward data is evaluated; no rule changes after this file's SHA-256 is recorded",
+  "purpose": "Forward test of ApeWisdom social-attention ranking signals against the DEV-025 passive benchmark. Research only: paper portfolio, no orders, no capital, no scoring or alert change.",
+  "hash_rule": "SHA-256 of this file's bytes after normalising CRLF to LF, recorded in docs/prereg/dev-026-plan.sha256. scripts/dev026_evaluate.py refuses to run if the digest differs.",
+
+  "data": {
+    "database": "production data/crypto_radar.db or a later analysis snapshot of it, opened read-only (SQLite mode=ro); the path and file SHA-256 are written to the results",
+    "social": "tables attention_runs (provider='apewisdom') and apewisdom_snapshots",
+    "prices": "table market_observations (CoinGecko USD price, ~5-minute scanner cadence)",
+    "qualifying_social_run": "attention_runs row with provider='apewisdom', complete=1, status in ('available','repeated') and observed_ts in [t - 2h, t). Runs whose error column records 'ambiguous_excluded' qualify (the excluded ticker simply has no row). The latest qualifying run before t is used; its snapshot rows must also have observed_ts < t.",
+    "point_in_time_rule": "every value used at decision time t (signals, eligibility, entry price) has a receipt timestamp strictly before t. Nothing received at or after t is read for the decision at t.",
+    "price_at": "price(c, t) = price of the last market_observations row for coin c with ts in [t - 30 min, t). Undefined if no such row.",
+    "exit_price": "the holding of coin c bought at t is valued at the next decision time t' = t + 7d at price(c, t') if defined, else at the last observed price of c with ts in [t, t'), else at the entry price (zero return), and the number of such carried prices is reported"
+  },
+
+  "universe": {
+    "definition": "the 74 coins below: the ApeWisdom asset_map in config.yaml at the time of pre-registration, minus 26 stablecoins, pegged tokens and fund/RWA tokens. Frozen here; later config.yaml changes do not alter it.",
+    "excluded_pegged_or_fund": ["bfusd", "blackrock-usd-institutional-digital-liquidity-fund", "dai", "ethena-usde", "falcon-finance", "figure-heloc", "gho", "global-dollar", "hashnote-usyc", "janus-henderson-anemoy-aaa-clo-fund", "ondo-us-dollar-yield", "open-usd", "pax-gold", "paypal-usd", "ripple-usd", "spiko-amundi-overnight-swap-fund-eur", "superstate-short-duration-us-government-securities-fund-ustb", "tether", "tether-gold", "united-stables", "usd-coin", "usd1-wlfi", "usdd", "usdgo", "usds", "usual-usd"],
+    "coins": {"aave": "AAVE.X", "algorand": "ALGO.X", "aptos": "APT.X", "arbitrum": "ARB.X", "aster-2": "ASTER.X", "avalanche-2": "AVAX.X", "beldex": "BDX.X", "binancecoin": "BNB.X", "bitcoin": "BTC.X", "bitcoin-cash": "BCH.X", "bitget-token": "BGB.X", "bittensor": "TAO.X", "bitway": "BTW.X", "blockstack": "STX.X", "canton-network": "CC.X", "cardano": "ADA.X", "chainlink": "LINK.X", "cosmos": "ATOM.X", "crypto-com-chain": "CRO.X", "dash": "DASH.X", "dogecoin": "DOGE.X", "ethena": "ENA.X", "ether-fi": "ETHFI.X", "ethereum": "ETH.X", "ethereum-classic": "ETC.X", "filecoin": "FIL.X", "gatechain-token": "GT.X", "hedera-hashgraph": "HBAR.X", "htx-dao": "HTX.X", "hyperliquid": "HYPE.X", "injective-protocol": "INJ.X", "internet-computer": "ICP.X", "jupiter-exchange-solana": "JUP.X", "just": "JST.X", "kaspa": "KAS.X", "kucoin-shares": "KCS.X", "layerzero": "ZRO.X", "leo-token": "LEO.X", "lighter": "LIT.X", "litecoin": "LTC.X", "mantle": "MNT.X", "memecore": "M.X", "midnight-3": "NIGHT.X", "monero": "XMR.X", "morpho": "MORPHO.X", "near": "NEAR.X", "nexo": "NEXO.X", "okb": "OKB.X", "ondo-finance": "ONDO.X", "pancakeswap-token": "CAKE.X", "pearl-2": "PEARL.X", "pepe": "PEPE.X", "pi-network": "PI.X", "polkadot": "DOT.X", "polygon-ecosystem-token": "POL.X", "pump-fun": "PUMP.X", "quant-network": "QNT.X", "rain": "RAIN.X", "render-token": "RENDER.X", "ripple": "XRP.X", "shiba-inu": "SHIB.X", "sky": "SKY.X", "solana": "SOL.X", "stellar": "XLM.X", "sui": "SUI.X", "the-open-network": "GRAM.X", "tron": "TRX.X", "uniswap": "UNI.X", "venice-token": "VVV.X", "whitebit": "WBT.X", "world-liberty-financial": "WLFI.X", "worldcoin-wld": "WLD.X", "xdce-crowd-sale": "XDC.X", "zcash": "ZEC.X"},
+    "row_match": "a snapshot row belongs to coin c when its ticker equals the frozen ticker of c (case-insensitive). The stored coin_id column is not used, so later asset_map edits cannot change the test."
+  },
+
+  "signals": {
+    "S1_mention_growth": {
+      "role": "primary: decides the overall verdict",
+      "value": "ln((mentions + 1) / (mentions_24h_ago + 1)) from c's row in the latest qualifying run before t",
+      "requires": "mentions and mentions_24h_ago both non-null"
+    },
+    "S2_rank_jump": {
+      "role": "secondary: own verdict reported, labelled exploratory, does not change the overall verdict",
+      "value": "rank_24h_ago - rank from the same row (positive = moved up the mention ranking)",
+      "requires": "rank and rank_24h_ago both non-null"
+    },
+    "note": "mentions_24h_ago and rank_24h_ago are provider fields received in the same response, so they are known at receipt time"
+  },
+
+  "portfolio_rule": {
+    "decision_times": "every Monday 00:00 UTC t with window_start <= t <= window_end - 7 days",
+    "eligible": "universe coins with a defined signal value at t and a defined price(c, t)",
+    "valid_week": "a decision time with at least 10 eligible coins for the signal and a defined price(bitcoin, t)",
+    "selection": "sort eligible coins by signal descending, ties by coin_id ascending; hold the top ceil(n / 5) coins (top quintile) at equal weight until the next decision time",
+    "invalid_week": "the strategy holds cash (0% return) for that week, selling any prior holdings at a cost",
+    "rebalance": "at each decision time trade from the drifted weights to the new target weights; cost on the traded notional"
+  },
+
+  "costs": {
+    "round_trip": 0.005,
+    "per_side": 0.0025,
+    "applied_to": "absolute traded notional on every buy and sell, including the first purchase and the final sale at window end; the same 0.5% round trip is used for the strategy, BTC hold and the equal-weight basket",
+    "pb1_costs": "PB1 uses its DEV-025 definition (0.15% per side) as the official benchmark; PB1 at 0.25% per side is also reported",
+    "sensitivity_reported_only": [0.002, 0.01]
+  },
+
+  "benchmarks": {
+    "PB1_official": "docs/benchmarks/passive-default-v1.json official_benchmark: 100% BTC buy-and-hold, bought at window start and sold at window end. Price source: Binance BTCUSDT daily close per DEV-025 if the daily kline files for every needed day are available and match their published CHECKSUM; otherwise price(bitcoin, t) from market_observations, with the fallback recorded in the results. Weekly returns are measured Monday 00:00 to Monday 00:00 (Sunday close to Sunday close).",
+    "BTC_hold": "100% bitcoin from market_observations prices, bought at window start and sold at window end, 0.25% per side. Reported, not a PASS criterion (same asset as PB1; a cross-check of the price source).",
+    "EW_basket": "equal weight across all universe coins with a defined price(c, t), whatever their social data, rebalanced every Monday under the same exit-price and cost rules as the strategy",
+    "PB2_reported": "DEV-025 secondary benchmark (BTC/ETH 70/30, 10-point threshold, Monday check) on market_observations prices at 0.15% per side; reported only",
+    "cash": "P5 cash, 0% return; reported only"
+  },
+
+  "window": {
+    "start_rule": "the first Monday 00:00 UTC strictly after the merge of the DEV-026 pull request into main. The evaluator takes it from the committer time of the first first-parent commit on main that contains this file; if git history is unavailable, it must be passed explicitly and is recorded as operator-supplied",
+    "end": "2027-02-15T00:00:00Z (Monday, inclusive end of the last holding week)",
+    "judge_date": "2027-02-15",
+    "expected_weeks": "8 (decisions 2026-12-21 to 2027-02-08) if the PR merges before 2026-12-21T00:00Z; 7 if it merges in the following week; below 6 valid weeks (merge after 2027-01-04T00:00Z, or too many invalid weeks) the result is INCONCLUSIVE"
+  },
+
+  "metrics": {
+    "weekly_returns": "simple NAV returns Monday 00:00 to Monday 00:00 UTC, net of costs; the final week includes the closing sale",
+    "net_return": "final NAV / initial NAV - 1 over the window, after all costs",
+    "sharpe": "mean(weekly returns) / std(weekly returns, ddof=1) * sqrt(52), risk-free 0; defined as 0 if std is 0",
+    "max_drawdown": "on the weekly NAV series; reported only",
+    "bootstrap": "for the strategy minus EW and the strategy minus PB1 weekly excess returns: circular block bootstrap, block 2 weeks, 10,000 resamples, seed 20270215; one-sided p = (1 + #{resampled mean excess <= 0}) / (10000 + 1). Reported only; significance is not required at this sample size"
+  },
+
+  "verdict": {
+    "INCONCLUSIVE": "fewer than 6 valid weeks for the signal in the forward window",
+    "PASS": "at least 6 valid weeks AND, at 0.5% round-trip cost, all four strict inequalities hold: strategy net_return > PB1_official net_return, strategy net_return > EW_basket net_return, strategy sharpe > PB1_official sharpe, strategy sharpe > EW_basket sharpe",
+    "FAIL": "the default: any other case with at least 6 valid weeks, including a criterion that cannot be computed",
+    "overall": "the S1 verdict. S2's verdict is reported as exploratory.",
+    "scope": "a PASS means the forward social signal beat the benchmarks in this paper test. It does not promote anything: promotion still needs the full DEV-025 beat_rule (including max drawdown and tax cases) and owner review.",
+    "no_verdict_cases": "plan hash mismatch, run before 2027-02-15, or --dry-run: the evaluator writes no verdict"
+  },
+
+  "outputs": ["docs/dev-026-results.md", "docs/dev-026-results.json"],
+  "judging_run": "separate follow-up task queued for 2027-02-15: python scripts/dev026_evaluate.py --db <read-only DB> (no --dry-run)"
+}
