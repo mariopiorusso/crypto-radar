@@ -1,0 +1,376 @@
+{
+ "task": "DEV-028",
+ "frozen_on": "2026-12-19",
+ "source": "DEV-021 plan universe: research/derivatives_prereg/dev_checks.load_universe() over docs/dev-019-universe-coverage.csv (binance_um_status == MAPPED, stablecoins excluded); same symbol count as docs/dev-021-data-manifest.json",
+ "source_csv_sha256": "9558df147f10e4ee90a9a41ac37b6192c931fe17b6e4b8852a26591fd2d3fe2f",
+ "note": "Frozen list. New Binance listings are NOT added automatically. A delisted symbol stays in the list and produces zero-activity rows (its hours are still covered by the connection).",
+ "coins": [
+  {
+   "coin_id": "pepe",
+   "symbol": "1000PEPEUSDT"
+  },
+  {
+   "coin_id": "aave",
+   "symbol": "AAVEUSDT"
+  },
+  {
+   "coin_id": "cardano",
+   "symbol": "ADAUSDT"
+  },
+  {
+   "coin_id": "aero",
+   "symbol": "AEROUSDT"
+  },
+  {
+   "coin_id": "akedo",
+   "symbol": "AKEUSDT"
+  },
+  {
+   "coin_id": "algorand",
+   "symbol": "ALGOUSDT"
+  },
+  {
+   "coin_id": "aptos",
+   "symbol": "APTUSDT"
+  },
+  {
+   "coin_id": "arbitrum",
+   "symbol": "ARBUSDT"
+  },
+  {
+   "coin_id": "aster-2",
+   "symbol": "ASTERUSDT"
+  },
+  {
+   "coin_id": "cosmos",
+   "symbol": "ATOMUSDT"
+  },
+  {
+   "coin_id": "avalanche-2",
+   "symbol": "AVAXUSDT"
+  },
+  {
+   "coin_id": "bitcoin-cash",
+   "symbol": "BCHUSDT"
+  },
+  {
+   "coin_id": "binancecoin",
+   "symbol": "BNBUSDT"
+  },
+  {
+   "coin_id": "bitcoin",
+   "symbol": "BTCUSDT"
+  },
+  {
+   "coin_id": "bitway",
+   "symbol": "BTWUSDT"
+  },
+  {
+   "coin_id": "pancakeswap-token",
+   "symbol": "CAKEUSDT"
+  },
+  {
+   "coin_id": "canton-network",
+   "symbol": "CCUSDT"
+  },
+  {
+   "coin_id": "curve-dao-token",
+   "symbol": "CRVUSDT"
+  },
+  {
+   "coin_id": "dash",
+   "symbol": "DASHUSDT"
+  },
+  {
+   "coin_id": "dogecoin",
+   "symbol": "DOGEUSDT"
+  },
+  {
+   "coin_id": "polkadot",
+   "symbol": "DOTUSDT"
+  },
+  {
+   "coin_id": "ethena",
+   "symbol": "ENAUSDT"
+  },
+  {
+   "coin_id": "ethereum-classic",
+   "symbol": "ETCUSDT"
+  },
+  {
+   "coin_id": "ether-fi",
+   "symbol": "ETHFIUSDT"
+  },
+  {
+   "coin_id": "ethereum",
+   "symbol": "ETHUSDT"
+  },
+  {
+   "coin_id": "filecoin",
+   "symbol": "FILUSDT"
+  },
+  {
+   "coin_id": "the-open-network",
+   "symbol": "GRAMUSDT"
+  },
+  {
+   "coin_id": "hedera-hashgraph",
+   "symbol": "HBARUSDT"
+  },
+  {
+   "coin_id": "hyperliquid",
+   "symbol": "HYPEUSDT"
+  },
+  {
+   "coin_id": "internet-computer",
+   "symbol": "ICPUSDT"
+  },
+  {
+   "coin_id": "injective-protocol",
+   "symbol": "INJUSDT"
+  },
+  {
+   "coin_id": "just",
+   "symbol": "JSTUSDT"
+  },
+  {
+   "coin_id": "jupiter-exchange-solana",
+   "symbol": "JUPUSDT"
+  },
+  {
+   "coin_id": "kaspa",
+   "symbol": "KASUSDT"
+  },
+  {
+   "coin_id": "chainlink",
+   "symbol": "LINKUSDT"
+  },
+  {
+   "coin_id": "lighter",
+   "symbol": "LITUSDT"
+  },
+  {
+   "coin_id": "litecoin",
+   "symbol": "LTCUSDT"
+  },
+  {
+   "coin_id": "morpho",
+   "symbol": "MORPHOUSDT"
+  },
+  {
+   "coin_id": "memecore",
+   "symbol": "MUSDT"
+  },
+  {
+   "coin_id": "near",
+   "symbol": "NEARUSDT"
+  },
+  {
+   "coin_id": "midnight-3",
+   "symbol": "NIGHTUSDT"
+  },
+  {
+   "coin_id": "ondo-finance",
+   "symbol": "ONDOUSDT"
+  },
+  {
+   "coin_id": "pax-gold",
+   "symbol": "PAXGUSDT"
+  },
+  {
+   "coin_id": "pudgy-penguins",
+   "symbol": "PENGUUSDT"
+  },
+  {
+   "coin_id": "pieverse",
+   "symbol": "PIEVERSEUSDT"
+  },
+  {
+   "coin_id": "polygon-ecosystem-token",
+   "symbol": "POLUSDT"
+  },
+  {
+   "coin_id": "pyth-network",
+   "symbol": "PYTHUSDT"
+  },
+  {
+   "coin_id": "quant-network",
+   "symbol": "QNTUSDT"
+  },
+  {
+   "coin_id": "quack-ai",
+   "symbol": "QUSDT"
+  },
+  {
+   "coin_id": "raydium",
+   "symbol": "RAYSOLUSDT"
+  },
+  {
+   "coin_id": "render-token",
+   "symbol": "RENDERUSDT"
+  },
+  {
+   "coin_id": "sky",
+   "symbol": "SKYUSDT"
+  },
+  {
+   "coin_id": "solana",
+   "symbol": "SOLUSDT"
+  },
+  {
+   "coin_id": "stable-2",
+   "symbol": "STABLEUSDT"
+  },
+  {
+   "coin_id": "starknet",
+   "symbol": "STRKUSDT"
+  },
+  {
+   "coin_id": "blockstack",
+   "symbol": "STXUSDT"
+  },
+  {
+   "coin_id": "sui",
+   "symbol": "SUIUSDT"
+  },
+  {
+   "coin_id": "bittensor",
+   "symbol": "TAOUSDT"
+  },
+  {
+   "coin_id": "celestia",
+   "symbol": "TIAUSDT"
+  },
+  {
+   "coin_id": "official-trump",
+   "symbol": "TRUMPUSDT"
+  },
+  {
+   "coin_id": "tron",
+   "symbol": "TRXUSDT"
+  },
+  {
+   "coin_id": "uniswap",
+   "symbol": "UNIUSDT"
+  },
+  {
+   "coin_id": "vechain",
+   "symbol": "VETUSDT"
+  },
+  {
+   "coin_id": "venice-token",
+   "symbol": "VVVUSDT"
+  },
+  {
+   "coin_id": "worldcoin-wld",
+   "symbol": "WLDUSDT"
+  },
+  {
+   "coin_id": "world-liberty-financial",
+   "symbol": "WLFIUSDT"
+  },
+  {
+   "coin_id": "tether-gold",
+   "symbol": "XAUTUSDT"
+  },
+  {
+   "coin_id": "stellar",
+   "symbol": "XLMUSDT"
+  },
+  {
+   "coin_id": "monero",
+   "symbol": "XMRUSDT"
+  },
+  {
+   "coin_id": "ripple",
+   "symbol": "XRPUSDT"
+  },
+  {
+   "coin_id": "zcash",
+   "symbol": "ZECUSDT"
+  },
+  {
+   "coin_id": "layerzero",
+   "symbol": "ZROUSDT"
+  },
+  {
+   "coin_id": "bianrensheng",
+   "symbol": "\u5e01\u5b89\u4eba\u751fUSDT"
+  }
+ ],
+ "symbols": [
+  "1000PEPEUSDT",
+  "AAVEUSDT",
+  "ADAUSDT",
+  "AEROUSDT",
+  "AKEUSDT",
+  "ALGOUSDT",
+  "APTUSDT",
+  "ARBUSDT",
+  "ASTERUSDT",
+  "ATOMUSDT",
+  "AVAXUSDT",
+  "BCHUSDT",
+  "BNBUSDT",
+  "BTCUSDT",
+  "BTWUSDT",
+  "CAKEUSDT",
+  "CCUSDT",
+  "CRVUSDT",
+  "DASHUSDT",
+  "DOGEUSDT",
+  "DOTUSDT",
+  "ENAUSDT",
+  "ETCUSDT",
+  "ETHFIUSDT",
+  "ETHUSDT",
+  "FILUSDT",
+  "GRAMUSDT",
+  "HBARUSDT",
+  "HYPEUSDT",
+  "ICPUSDT",
+  "INJUSDT",
+  "JSTUSDT",
+  "JUPUSDT",
+  "KASUSDT",
+  "LINKUSDT",
+  "LITUSDT",
+  "LTCUSDT",
+  "MORPHOUSDT",
+  "MUSDT",
+  "NEARUSDT",
+  "NIGHTUSDT",
+  "ONDOUSDT",
+  "PAXGUSDT",
+  "PENGUUSDT",
+  "PIEVERSEUSDT",
+  "POLUSDT",
+  "PYTHUSDT",
+  "QNTUSDT",
+  "QUSDT",
+  "RAYSOLUSDT",
+  "RENDERUSDT",
+  "SKYUSDT",
+  "SOLUSDT",
+  "STABLEUSDT",
+  "STRKUSDT",
+  "STXUSDT",
+  "SUIUSDT",
+  "TAOUSDT",
+  "TIAUSDT",
+  "TRUMPUSDT",
+  "TRXUSDT",
+  "UNIUSDT",
+  "VETUSDT",
+  "VVVUSDT",
+  "WLDUSDT",
+  "WLFIUSDT",
+  "XAUTUSDT",
+  "XLMUSDT",
+  "XMRUSDT",
+  "XRPUSDT",
+  "ZECUSDT",
+  "ZROUSDT",
+  "\u5e01\u5b89\u4eba\u751fUSDT"
+ ]
+}
