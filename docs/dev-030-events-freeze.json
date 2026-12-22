@@ -1,0 +1,27 @@
+{
+ "frozen_utc": "2026-12-22T17:20:32Z",
+ "events_csv_sha256": "94743b44fd69f67c19f799548eec0629e3672425afebf6fdd459e3413fe5d99e",
+ "telegram_pages": 457,
+ "telegram_pages_combined_sha256": "5b809c03491a2e386062875f0980c15e9dc62f26eb3a424658aa91b25d9ccbc0",
+ "daily_archive_combined_sha256": "b8b762b194491edba155bcf5cfda4a6d27eb7e5d9713ee96424e3fc1e9933755",
+ "n_eligible": 171,
+ "n_eligible_posts": 88,
+ "counts_by_kind_and_status": {
+  "SPOT_LISTING": {
+   "outside_study_window": 316,
+   "not_on_binance_spot_usdt_before_announcement": 96,
+   "repeat_mention_of_kind": 1,
+   "stablecoin": 1
+  },
+  "MARGIN": {
+   "outside_study_window": 67,
+   "ELIGIBLE": 171,
+   "repeat_mention_of_kind": 66,
+   "stablecoin": 9,
+   "not_on_binance_spot_usdt_before_announcement": 171
+  },
+  "FUTURES": {
+   "outside_study_window": 6
+  }
+ }
+}
