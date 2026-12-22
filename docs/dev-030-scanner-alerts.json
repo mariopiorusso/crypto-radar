@@ -1,0 +1,10 @@
+{
+ "snapshot_alert_window_utc": [
+  "2026-09-22T20:48:51.035275+00:00",
+  "2026-12-08T13:57:22.923622+00:00"
+ ],
+ "n_events_in_window": 0,
+ "n_with_alert_24h_before": 0,
+ "n_with_alert_24h_after": 0,
+ "events": []
+}
