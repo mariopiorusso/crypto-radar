@@ -1,0 +1,107 @@
+{
+ "id": "PR-DEV027-v1",
+ "task": "DEV-027",
+ "title": "Pre-registered weekly paper log for near-misses F1 (BTC 200-day trend filter, DEV-024) and R1 (stablecoin-growth regime filter, DEV-023), judged once on 2027-03-29",
+ "written_utc": "2026-12-22",
+ "status": "FROZEN at commit. Written and committed before any forward week is evaluated and before scripts/dev027_paper_log.py exists. No rule change after the SHA-256 is recorded; any change requires version 2 with the reason in change_log and is reported as a deviation.",
+ "hash_rule": "SHA-256 of this file's bytes after normalising CRLF to LF, recorded in docs/prereg/dev-027-plan.sha256 and embedded in scripts/dev027_paper_log.py and scripts/dev027_evaluate.py. Both scripts refuse to run if the digest differs.",
+ "scope": "Paper only. Research log: no orders, no exchange account or keys, no real capital, no scoring, alert or snapshot-workflow change. Not investment advice.",
+
+ "source_plans": {
+  "F1": {"file": "docs/prereg/dev-024-plan.json", "id": "PR-DEV024 (task DEV-024)", "sha256": "467acc0d34dd4c7e976256b664eca74a887e193cf231d88884008bae27f5a009"},
+  "R1": {"file": "docs/prereg/dev-023-plan.json", "id": "PR-DEV023-v1", "sha256": "40ecf09ae55ae7bea11a0a36429d129cf49ecb737ca1781833a53fbb0305983b"},
+  "benchmark": {"file": "docs/benchmarks/passive-default-v1.json", "id": "passive-default-v1 (DEV-025)", "sha256": "a0a24eb0feffed9a60be35fd68b74d11ab20a7cbaf97a5155c43505528dbce7f"},
+  "hash_check": "Both scripts verify these three digests (raw file bytes) and refuse to run on a mismatch."
+ },
+
+ "rules_verbatim": {
+  "F1": {
+   "dev024_rules_F1": "BTC trend cash filter: at Monday t, hold BTCUSDT for the week if close_{t-1} > simple mean of close_{t-200}..close_{t-1} (200 daily closes, BTCUSDT); else cash. If fewer than 200 closes exist, cash.",
+   "dev024_day_convention": "A candle with open date d gives close_d = price at d+1 00:00 UTC. The price 'at time t' (a Monday 00:00 UTC) is close_{t-1} (the Sunday candle).",
+   "dev024_execution_short_gap": "A short (< 7 day) gap carries the last close forward."
+  },
+  "R1": {
+   "dev023_decision_timing": "Each rule is evaluated once per day D at 00:00 UTC using only data timestamped strictly before D 00:00 UTC. The resulting state is held during day D.",
+   "dev023_stablecoins": "S(d) = totalCirculatingUSD.peggedUSD of the row whose date (unix s, 00:00 UTC) falls on day d",
+   "dev023_G30": "R1 input. G30(D) = S(D-1) / S(D-31) - 1. Undefined if either value is missing or <= 0. (Daily DefiLlama rows are dated 00:00 UTC; the row for D itself is not used, so there is at least one day of lag.)",
+   "dev023_R1_stablecoin_growth": {"risk_off_when": "G30(D) < 0", "mechanism": "Shrinking stablecoin supply means dry powder leaving crypto."},
+   "dev023_raw_signal": "raw(D) = OFF if the risk_off condition is true, ON if it is false.",
+   "dev023_undefined_signal": "If the rule's input is undefined, raw(D) = the current state (no change).",
+   "dev023_minimum_stay": "State machine run continuously from 2018-03-01 (start of simulation) with initial state ON. On day D, if raw(D) differs from the current state and at least 7 days have passed since the last switch (D - last_switch_day >= 7), switch; otherwise keep the state. The first state is treated as set on 2018-03-01. Because the machine is causal, the state on any day depends only on earlier data; periods are evaluated on the slice of this single continuous path.",
+   "dev023_position": "ON = hold BTC (spot BTCUSDT); OFF = hold cash (return 0, no interest)."
+  }
+ },
+
+ "weekly_application": {
+  "decision_time": "Monday t 00:00 UTC. Only data timestamped strictly before t is used (Binance candles with open date <= t-1, i.e. close time < t; DefiLlama rows dated <= t-1). The position decided at t is held from t to t+7d.",
+  "F1": "Applied exactly as DEV-024 (F1 is natively a Monday rule). Position ON = hold BTCUSDT, OFF = cash.",
+  "R1_weekly_cadence": "Required by this task (weekly decision time) and recorded here as the one adaptation of DEV-023, which evaluated R1 daily: raw(t) = OFF if G30(t) < 0, ON if G30(t) >= 0, undefined -> current state; the state machine is run on Mondays only, starting Monday 2018-03-05 (first Monday on or after the DEV-023 simulation start 2018-03-01) with initial state ON set on 2018-03-05; at Monday t switch if raw(t) differs from the current state and t - last_switch >= 7 days (always true at weekly spacing; implemented anyway). G30, the threshold 0, the 7-day minimum stay, the position definition and the costs are unchanged.",
+  "R1_daily_path_informational": "The DEV-023 daily state-path value at day t (daily machine from 2018-03-01, initial ON) is logged in column r1_daily_state for information only. It is not the paper position and is not judged; the share of weeks where it differs from the weekly state is reported."
+ },
+
+ "data": {
+  "btc": {
+   "source": "data.binance.vision spot BTCUSDT 1d klines, free and keyless: monthly files data/spot/monthly/klines/BTCUSDT/1d/BTCUSDT-1d-{YYYY-MM}.zip; for months whose monthly file is not yet published, daily files data/spot/daily/klines/BTCUSDT/1d/BTCUSDT-1d-{YYYY-MM-DD}.zip. Every zip is SHA-256 checked against its published .CHECKSUM.",
+   "fields": "open_time (ms before 2025-01-01, microseconds from 2025-01-01; normalised to seconds), close (col 4), close_time (col 6).",
+   "missing_candle": "If a candle needed for t is not yet published when the logger runs, the logger refuses to log t (retry later). A candle that is absent from the archive for good is forward-filled from the previous close (DEV-024 short-gap rule) and the count is logged."
+  },
+  "stablecoins": {"source": "https://stablecoins.llama.fi/stablecoincharts/all (DefiLlama, free, keyless), as DEV-023.", "series": "S(d) as in rules_verbatim.R1.dev023_stablecoins; rows dated t or later are discarded before any computation."},
+  "storage": "Raw downloads in gitignored data/dev027/ (each run in its own timestamped folder, with SHA-256 per file). Only research/dev027/paper_log.csv and the results files are committed."
+ },
+
+ "paper_log": {
+  "file": "research/dev027/paper_log.csv",
+  "rows": "One row per strategy (F1, R1) per Monday decision time t. Columns include: decision_utc, strategy, decision (ON/OFF), the rule inputs (F1: close_{t-1}, SMA200, number of closes, forward-filled count; R1: S(t-1), S(t-31), G30, raw, previous weekly state, r1_daily_state), data timestamps (last candle close_time, last stablecoin row date, fetch time), inputs_sha256 (SHA-256 of the canonical JSON of the exact input series used), plan_sha256, code version (git HEAD), logged_utc, row_type, prev_row_sha256 and row_sha256 (hash chain).",
+  "append_only": "The logger only appends. Before appending it re-verifies the whole hash chain of the existing file and refuses to run if any past row was changed, removed or reordered. It never rewrites past rows. A Monday already logged is never logged again.",
+  "which_mondays": "Each run logs, in order, every Monday t in [log_start, latest Monday <= now] not yet logged, provided its data are published. A row logged more than 7 days after its decision time is flagged late=true (still point-in-time, but not prospective); late rows are reported.",
+  "row_type": "'forward' for t >= log_start; 'shakedown' for the single first-run row described in log_window.shakedown_row."
+ },
+
+ "log_window": {
+  "plan_commit": "this file's commit on 2026-12-22 (Tuesday)",
+  "log_start": "2026-12-28 (first Monday after this plan is committed)",
+  "judge_date": "2027-03-29",
+  "judged_weeks": "Mondays 2026-12-28 .. 2027-03-22 (13 weeks, holding days 2026-12-28 .. 2027-03-28). A decision for 2027-03-29, if logged, is checked for reproduction but has no return in the window.",
+  "shakedown_row": "Because the plan is committed on a Tuesday, the first-run requirement ('run once now to record the first decision') is met by logging the most recent completed Monday, 2026-12-21, as row_type 'shakedown'. It is computed with the same code and point-in-time rule, is included in the primary reproduction check, and is excluded from all financial metrics."
+ },
+
+ "returns_and_costs": {
+  "btc_daily_return": "r(D) = close(D) / close(D-1) - 1 (DEV-023 convention; close(D) = close of the candle with open date D).",
+  "strategy": "s(D) = r(D) if the position for day D is ON, else 0 (cash earns 0%). The position for D is the decision of the Monday t with t <= D < t+7d.",
+  "switch_cost": "Each change of position at a Monday (ON->OFF or OFF->ON) multiplies NAV by (1 - c) on that day. At log_start the strategy starts from cash: it pays c if its first position is ON.",
+  "costs": {"primary": 0.002, "sensitivity": 0.005},
+  "no_exit_cost": "No exit cost at the window end for the strategies or BTC hold (DEV-023 convention).",
+  "position_source": "Financial metrics use the logged decisions. For a judged Monday with no logged row, the point-in-time recomputed decision is used and the week is counted as missing."
+ },
+
+ "benchmarks": {
+  "PB1_official": "DEV-025 official benchmark PB1 = 100% BTCUSDT buy-and-hold over exactly the judged days, DEV-025 cost model: 0.15% per side (0.1% fee + 0.05% spread) on the initial buy at log_start and on the final sale at the window end; tax case a (no tax). Tax cases b and c are not computed (descriptive log, jurisdiction unknown).",
+  "BTC_hold": "BTCUSDT buy-and-hold over the judged days paying c once at entry, same c as the strategy (0.2% primary, 0.5% sensitivity), no exit cost.",
+  "PB2_secondary": "Not computed (the strategies are BTC-only; PB2 is listed in DEV-025 as always reported for promotion questions, which this log does not answer)."
+ },
+
+ "criteria": {
+  "primary_operational": {
+   "statement": "PASS if every weekly decision in the log (forward and shakedown rows, both strategies) is reproduced exactly by an independent point-in-time recomputation; else FAIL.",
+   "recomputation": "At the judge date scripts/dev027_evaluate.py downloads the data again, discards everything timestamped at or after each decision time, and recomputes each decision with independent code (DEV-024 research.slow_strategies.core.f1_risk_on on build_segments for F1; DEV-023 research.regime_filter.core.g30 / raw_r1 for R1 plus a separate weekly state loop). It also recomputes each decision from the inputs written in the row.",
+   "pass_conditions": "(1) plan_sha256 in every row equals the recorded hash; (2) the hash chain verifies (no past row rewritten, removed or reordered) and no Monday is logged twice per strategy; (3) for every row, the decision recomputed from fresh point-in-time data equals the logged decision; (4) for every row, the decision recomputed from the logged inputs equals the logged decision; (5) at least 10 of the 13 judged Mondays have a logged row for both strategies.",
+   "outcome": "PASS if (1)-(5) hold. FAIL if (1), (2), (3) or (4) fails. INCONCLUSIVE if only (5) fails (too few weeks logged to judge operations).",
+   "diagnostics_not_criteria": "Per row: whether the fresh inputs_sha256 equals the logged one (a difference with the same decision indicates a data revision and is reported, not failed), maximum absolute input differences, late rows, missing Mondays, and the cause of any mismatch (data revision vs code/rule)."
+  },
+  "secondary_descriptive": {
+   "statement": "Descriptive only, no PASS/FAIL: over the judged weeks, for F1 and R1 at 0.2% (primary) and 0.5%: net return, max drawdown (daily NAV, equity 1 before the first day), weeks in cash, number of switches; the same for PB1 and BTC hold; and the differences strategy minus each benchmark.",
+   "short_window": "13 weeks is far too short for any Sharpe or significance verdict: no Sharpe-based or statistical verdict is made and Sharpe is not computed. The paper log cannot prove or disprove an edge; it checks that the rules run live and reproducibly.",
+   "holdouts_alongside": "The pre-registered DEV-023 R1 forward holdout (days 2026-12-01..2027-02-28, daily R1 path, 0.2%, PASS if net return >= buy-and-hold - 0.02) and DEV-024 F1 holdout (Mondays 2026-12-07..2027-02-22, round-trip c = 0.5% main as DEV-024, PASS if net return >= BTC buy-and-hold - 0.02) are computed by the evaluator from the same downloaded data with the DEV-023/DEV-024 code and reported alongside, labelled as those tasks' holdouts. They do not change this task's verdict."
+  }
+ },
+
+ "procedure": [
+  "1. Commit this file; record its SHA-256 in docs/prereg/dev-027-plan.sha256 (commit) before any forward week is evaluated and before the logger is written.",
+  "2. Add scripts/dev027_paper_log.py (append-only logger, refuses on plan-hash mismatch) and run it once on 2026-12-22 to log the 2026-12-21 shakedown rows.",
+  "3. Weekly (orchestrator follow-up, after each Monday's daily candle is published, e.g. Monday >= 06:00 UTC): python scripts/dev027_paper_log.py ; commit research/dev027/paper_log.csv.",
+  "4. On 2027-03-29 (after the 2027-03-28 candle is published): python scripts/dev027_paper_log.py then python scripts/dev027_evaluate.py ; writes docs/dev-027-results.md and docs/dev-027-results.json. Run once; the evaluator refuses to overwrite existing results without --force-rerun, which is reported in the results.",
+  "5. scripts/dev027_evaluate.py --dry-run (any date) runs the whole evaluation on the current log and writes only to data/dev027/dry_run/, labelled DRY RUN."
+ ],
+
+ "change_log": []
+}
