@@ -10,6 +10,13 @@ All checks were plain GET requests with the generic User-Agent `research-script/
 | Upbit notices JSON (`api-manager.upbit.com/api/v1/announcements`) | one request: TLS certificate chain failed to verify from this machine, so no data was read | yes | (listed_at timestamps, per public docs; not verified) | not verified | **No**: `upbit.com/robots.txt` has `User-agent: *` / `Disallow: /` | **No** |
 | Coinbase (asset-listing posts on X `@CoinbaseAssets`; Coinbase blog) | not fetched: X requires login to read history; the blog dates posts by day, not minute | X: no | blog: no | - | X: login needed | **No** |
 
+**Disclosure about the Binance `bapi` and Upbit requests:**
+- Each was a single one-off access probe, sent before or despite the site's robots.txt disallow rule. Robots.txt should have been checked first.
+  - Binance `bapi`: one GET for 5 items.
+  - Upbit: one GET. Its TLS handshake failed, so no content was received.
+- No data from either probe was saved for analysis or used anywhere in DEV-030. The event list comes only from the Telegram preview pages.
+- No further requests were made to either endpoint. No analysis code calls them: a search of the repository's `*.py` files finds no `bapi` or `upbit` URL.
+
 **Result:** a free, keyless, minute-timestamped history of at least 2 years exists for **Binance only** (Telegram preview, 2017-10 onwards).
 No usable source was found for Upbit or Coinbase within the rules, so the "drift by exchange" comparison can only cover Binance; it is reported by announcement type instead (futures, margin, spot listing).
 

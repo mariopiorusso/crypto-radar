@@ -18,15 +18,29 @@ A scanner polling every few minutes cannot profit from these announcements. The 
   - So "by exchange" here means Binance only.
 
 ## Event counts by source (Binance Telegram, announcements dated 2022-01-01..2026-11-30)
-| Kind | Mentions | Eligible | Main exclusions |
-|---|---|---|---|
-| Margin additions | 416 (all years) | **171** | 164 not on spot USDT the day before; 28 repeat margin mentions (e.g. new quote pairs); 6 stablecoins |
-| Spot listings | 414 | 0 | 96 in-window listings were for coins not yet on Binance spot USDT (by design); the rest are outside the window |
-| Futures launches | 6 | 0 | The channel carries almost no futures-launch posts; all 6 fall outside the window |
+Generated from `docs/dev-030-events-freeze.json` by `research.listing_events.sensitivity.counts_table` (a test checks that this table matches the freeze JSON). One row per (post, coin, kind) mention; each mention has exactly one status.
 
-- 168 of the 171 frozen events have a pre-announcement price (t0-60 min) and enter every analysis.
-- They span 85 announcement posts.
+<!-- counts-table:start -->
+| Kind | Mentions (all years) | Eligible | Not on spot USDT the day before | Repeat mention of kind | Stablecoin | Same coin within 7 d | Outside 2022-01-01..2026-11-30 |
+|---|---|---|---|---|---|---|---|
+| Margin additions | 484 | **171** | 171 | 66 | 9 | 0 | 67 |
+| Spot listings | 414 | **0** | 96 | 1 | 1 | 0 | 316 |
+| Futures launches | 6 | **0** | 0 | 0 | 0 | 0 | 6 |
+<!-- counts-table:end -->
+
+- The 171 eligible events come from **88** announcement posts.
+- 168 of them have a pre-announcement price (t0-60 min) and enter every analysis. These 168 come from **85** posts.
+- Spot listings have no eligible events: in-window listings were for coins not yet on Binance spot USDT (by design).
+- The channel carries almost no futures-launch posts; all 6 fall outside the window.
 - **All tested events are margin additions.**
+
+### Caveat: what "first margin mention" lets in
+- The frozen rule keeps the first post in the channel that names a coin in a margin addition. For some coins that first matched post is a new **pair** addition, not the coin's first margin listing.
+- Those coins were already on margin for years. Example: post 3719 (2022-01-21) adds BTC/USDC, ETH/USDC, FTM/ETH, LINK/ETH, POWR/ETH, SOL/ETH, SYS/USDT and XMR/ETH on isolated margin. Later "New Pairs" posts bring in LTC, TRX, ADA, AVAX, ZEC, BCH, AAVE, UNI, APT and XLM.
+- 20 of the 171 frozen events are of this kind, listed in `docs/dev-030-sensitivity.json`.
+  - The flag is mechanical: the coin appears in its post only as a BASE/QUOTE pair, or the post is a "New Pairs" post.
+  - It also catches BURGER (post 4406) and VTHO (post 5651), whose posts name only pairs.
+- The frozen CSV, the plan and the pre-registered verdict are unchanged. See the sensitivity section below.
 
 ## Results: net excess return vs the same-hour top-50 equal-weight control (mean; 95% cluster-bootstrap CI)
 | Entry -> exit | 0.2% cost | 0.5% cost | 1.0% cost | Gross coin | Control |
@@ -45,6 +59,19 @@ A scanner polling every few minutes cannot profit from these announcements. The 
 - First half > 0: no (-1.86%).
 - Second half > 0: no (-0.25%).
 - Hit rate: 39%.
+
+## Post-hoc sensitivity: primary rule excluding pair-only / "New Pairs" coins (DESCRIPTIVE, not pre-registered)
+- Added after review of PR 55. It does not change the verdict above, which stays the pre-registered result on the frozen list.
+- Source: `python -m research.listing_events.sensitivity`, output `docs/dev-030-sensitivity.json`. It reuses the per-event returns already computed; no new prices were downloaded.
+- Rule: +30 min -> +24 h, 0.5% round trip, net excess vs the top-50 control. Mean with 95% cluster-bootstrap CI (posts resampled).
+
+| Subset | n events (posts) | Mean net excess | 95% CI | First half | Second half | Hit rate |
+|---|---|---|---|---|---|---|
+| All frozen (pre-registered primary) | 168 (85) | -1.06% | -2.44% to +0.48% | -1.86% | -0.25% | 39% |
+| **Excluding pair-only / New Pairs coins** | **148 (75)** | **-1.13%** | **-2.71% to +0.55%** | **-1.88%** | **-0.39%** | 39% |
+| Pair-only / New Pairs coins only | 20 (11) | -0.48% | -2.45% to +1.19% | -1.28% | +0.33% | 40% |
+
+- Dropping the already-margined coins makes the result slightly worse, not better. The same pre-registered criteria would still fail on all four checks: mean, CI lower bound and both halves.
 
 ## Descriptive (not tested)
 - **Pre-run:** from t0-60 min to t0+5 min the coin beats the control by **+0.62%** (CI +0.15% to +1.07%; 61% positive).

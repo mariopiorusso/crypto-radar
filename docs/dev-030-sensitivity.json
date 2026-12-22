@@ -1,0 +1,100 @@
+{
+ "task": "DEV-030",
+ "type": "post-hoc descriptive sensitivity, NOT pre-registered; the pre-registered verdict is unchanged",
+ "plan_sha256": "b0d8a2192c2adbedc719da0b4fcd8d7dcb7bb97e69dc6b3e7fe7372a7fd1b999",
+ "rule": "buy at announcement +30 min, sell at +24 h, cost 0.5% round trip",
+ "exclusion": "events whose coin appears in its post only as a BASE/QUOTE pair, or in a 'New Pairs' post",
+ "n_frozen_eligible": 171,
+ "n_frozen_flagged_pair_only": 20,
+ "flagged_pair_only_events": [
+  "3719:BTC",
+  "3719:ETH",
+  "3719:FTM",
+  "3719:LINK",
+  "3719:POWR",
+  "3719:SOL",
+  "3719:SYS",
+  "3719:XMR",
+  "4406:BURGER",
+  "5651:VTHO",
+  "8138:LTC",
+  "8170:TRX",
+  "8229:ADA",
+  "8259:AVAX",
+  "8259:ZEC",
+  "8282:BCH",
+  "8307:AAVE",
+  "8307:UNI",
+  "8350:APT",
+  "8632:XLM"
+ ],
+ "all_primary": {
+  "n": 168,
+  "n_posts": 85,
+  "mean": -0.010561706119620476,
+  "median": -0.014338139948221574,
+  "hit_rate": 0.3869047619047619,
+  "ci95_low": -0.024410748867950832,
+  "ci95_high": 0.004755206680294408,
+  "first_half_mean": -0.01859930017705558,
+  "second_half_mean": -0.0025241120621853734,
+  "mean_gross": -0.017471957214494703,
+  "mean_control": -0.011910251094874228,
+  "criteria_if_applied": {
+   "checks": {
+    "n_events_ge_100": true,
+    "mean_gt_0": false,
+    "ci95_low_gt_0": false,
+    "first_half_gt_0": false,
+    "second_half_gt_0": false
+   },
+   "verdict": "FAIL"
+  }
+ },
+ "excluding_pair_only": {
+  "n": 148,
+  "n_posts": 75,
+  "mean": -0.011345274545431388,
+  "median": -0.015064915323765544,
+  "hit_rate": 0.38513513513513514,
+  "ci95_low": -0.027058915365461202,
+  "ci95_high": 0.005465118550159539,
+  "first_half_mean": -0.018769243551091986,
+  "second_half_mean": -0.00392130553977079,
+  "mean_gross": -0.01509424616192041,
+  "mean_control": -0.008748971616489023,
+  "criteria_if_applied": {
+   "checks": {
+    "n_events_ge_100": true,
+    "mean_gt_0": false,
+    "ci95_low_gt_0": false,
+    "first_half_gt_0": false,
+    "second_half_gt_0": false
+   },
+   "verdict": "FAIL"
+  }
+ },
+ "pair_only": {
+  "n": 20,
+  "n_posts": 11,
+  "mean": -0.004763299768619738,
+  "median": -0.010158512334059067,
+  "hit_rate": 0.4,
+  "ci95_low": -0.02446595781340907,
+  "ci95_high": 0.01189496262839479,
+  "first_half_mean": -0.012821881060725354,
+  "second_half_mean": 0.0032952815234858768,
+  "mean_gross": -0.035067019003544496,
+  "mean_control": -0.035303719234924764,
+  "criteria_if_applied": {
+   "checks": {
+    "n_events_ge_100": false,
+    "mean_gt_0": false,
+    "ci95_low_gt_0": false,
+    "first_half_gt_0": false,
+    "second_half_gt_0": true
+   },
+   "verdict": "FAIL"
+  }
+ }
+}
