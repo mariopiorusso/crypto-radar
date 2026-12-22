@@ -1,0 +1,435 @@
+{
+ "task": "DEV-029",
+ "created_utc": "2026-12-22T12:21:03+00:00",
+ "source": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/<ARTICLE>/daily/20171101/20261130",
+ "key_required": false,
+ "local_root": "data/dev029/pageviews/ (gitignored)",
+ "n_articles": 53,
+ "total_bytes": 1605933,
+ "files": [
+  {
+   "title": "$Trump",
+   "file": "f22cff6866c96f30366e17ad5d5c3233df57bfdc.json",
+   "sha256": "093d7aa28ca90289bca85c37fa192eeb50722d7481c7137ee83a497390d9d9ca",
+   "days": 682,
+   "first": "20250118",
+   "last": "20261130"
+  },
+  {
+   "title": "Aave",
+   "file": "0df21ad01ec7934448b460184effbc2e22873fff.json",
+   "sha256": "5fd577950b8fd7088620651c08ab0548d7aa704d951039b7278e02e3ac6ee76b",
+   "days": 564,
+   "first": "20180714",
+   "last": "20261130"
+  },
+  {
+   "title": "Algorand",
+   "file": "f53bbd0d6e3bcc88a630e98436259097289f6464.json",
+   "sha256": "dba4f4b95b8fc448c61214fcb7c1a2c98ddb4fc950b4ba4e4fd9c09842ac07f9",
+   "days": 1994,
+   "first": "20210221",
+   "last": "20261130"
+  },
+  {
+   "title": "Arkham (blockchain analytics)",
+   "file": "84d8a8fe3bfb24afd13416db931c176de6154b66.json",
+   "sha256": "5d92347e124c244f3859c576e0f88d6ab3f4e32b25eea34ea2ef25c36a88c803",
+   "days": 0,
+   "first": null,
+   "last": null
+  },
+  {
+   "title": "Astar Network",
+   "file": "0759a166c9a0ed7153b779bf8a021d2fde6fe3e3.json",
+   "sha256": "793bc1ad57001afb506d587dc74aa99b50b6628df2f84bc93a1a5abed94151c9",
+   "days": 1404,
+   "first": "20220926",
+   "last": "20261130"
+  },
+  {
+   "title": "Avalanche (blockchain platform)",
+   "file": "406af97ab3e0204d714366fe4790661f2d5f31de.json",
+   "sha256": "157d5ba12c4028947b19426a4254da4778afbd27d1f95451cda73019d5a737e1",
+   "days": 1808,
+   "first": "20211219",
+   "last": "20261130"
+  },
+  {
+   "title": "Axie Infinity",
+   "file": "6d01b2c9b687b485a76754cdc7ac0918785c4c50.json",
+   "sha256": "d6322e617b3115c8de91a16680510e1eb181541600e56cc272cb7168d0d5b013",
+   "days": 1972,
+   "first": "20210708",
+   "last": "20261130"
+  },
+  {
+   "title": "Bitcoin",
+   "file": "42bd6b9eeb1da01504fefe014e16415246c0f66f.json",
+   "sha256": "765d450f3b982ec543c82ee10d83a9acef58483f8801d41e7e8516e6cbd0e253",
+   "days": 3317,
+   "first": "20171101",
+   "last": "20261130"
+  },
+  {
+   "title": "Bitcoin Cash",
+   "file": "fec4fda3473ceb5ebf9e4c2144d00a50f4e3a326.json",
+   "sha256": "52c5ee50209c32291d5cab2c010b9f1d46c7610996dd8a02b4ea2a091db18775",
+   "days": 3317,
+   "first": "20171101",
+   "last": "20261130"
+  },
+  {
+   "title": "Bitcoin Satoshi Vision",
+   "file": "073d1b2e9e6af5386585344cf0809bb2e29e0510.json",
+   "sha256": "4d699e3bd58512ac42eca3d28b6d3d3a565ecde60a0ef60979e78fa36d10ac3e",
+   "days": 797,
+   "first": "20240925",
+   "last": "20261130"
+  },
+  {
+   "title": "Cardano (blockchain platform)",
+   "file": "274ae6502abb64b1736e823ed81b1c58ca6cbbfc.json",
+   "sha256": "4643972bf26277e3af39a282cf8ff09ded2e18964fa611538796723088aca83c",
+   "days": 2043,
+   "first": "20210428",
+   "last": "20261130"
+  },
+  {
+   "title": "Chainlink (blockchain oracle)",
+   "file": "cdc916c9800e4cfbc84a32677c8301aca09ae7f0.json",
+   "sha256": "3e8f7ada169278c42261a5aa8818f44420c8d44b7a97945098c7783836439271",
+   "days": 720,
+   "first": "20241211",
+   "last": "20261130"
+  },
+  {
+   "title": "Chiliz",
+   "file": "e8621192f208b338c9a355e231dc896857a51244.json",
+   "sha256": "939a529ff2d448df0d041a08d619166d1256ee3a5b3d2dc99c461247a970c7ea",
+   "days": 1387,
+   "first": "20230213",
+   "last": "20261130"
+  },
+  {
+   "title": "ConstitutionDAO",
+   "file": "9407956a96b440ff2fd2081d23c5d5e69d513a81.json",
+   "sha256": "378d5c7f41ff4aa0af76d9ddf6d3043ae7e98ddd0e9a3f257517b76b5f43f723",
+   "days": 1836,
+   "first": "20211121",
+   "last": "20261130"
+  },
+  {
+   "title": "Dash (cryptocurrency)",
+   "file": "80e9837e0f5ea8b6dd9386d2a5347f814018f582.json",
+   "sha256": "aa6b0f66ea07f0c84a858674fbf0174152f9a097306b1c4b9d0706d763a0d727",
+   "days": 3317,
+   "first": "20171101",
+   "last": "20261130"
+  },
+  {
+   "title": "Decentraland",
+   "file": "abea59a61134572514c51ee98b7cbb8cfefa2664.json",
+   "sha256": "6b8dc231583427e255306173c2b68688c3550039b4a25a90e16bce200ac9c50d",
+   "days": 2709,
+   "first": "20180410",
+   "last": "20261130"
+  },
+  {
+   "title": "Dogecoin",
+   "file": "13ca38caf8356c2d887ef12184f5f94e0b6bdd4e.json",
+   "sha256": "f6b87fd877d5af4dacc36520b2fb53011e408d20ba33bade57efbbb80809139b",
+   "days": 3317,
+   "first": "20171101",
+   "last": "20261130"
+  },
+  {
+   "title": "EOS.IO",
+   "file": "ecb27c9f5f155588c1f101e8174b1167b0da36ba.json",
+   "sha256": "3ad425648d59a7cc075a48f1f2423e02628659ffd170b311ffaad767728c25b7",
+   "days": 3217,
+   "first": "20180209",
+   "last": "20261130"
+  },
+  {
+   "title": "Ethereum",
+   "file": "953e3cc73d13bb54759da8f8bf9c2b83accc6f5d.json",
+   "sha256": "74e01849ab0cc5e5e1ab29702c52222fc1f3205a2e6b808e25af269c5a50af72",
+   "days": 3317,
+   "first": "20171101",
+   "last": "20261130"
+  },
+  {
+   "title": "Ethereum Classic",
+   "file": "06419050f835213ab2773bc66aa51f4872d0c63b.json",
+   "sha256": "8248b9eb9279b4aa4c917aa29f883d7d94d8d1623cc17bb60939a78a8c513c30",
+   "days": 3317,
+   "first": "20171101",
+   "last": "20261130"
+  },
+  {
+   "title": "Filecoin",
+   "file": "cc23acbff538fbfcee429643cc5abcea24f60a0d.json",
+   "sha256": "abb44ca2d2ee1d0784c46d5566cea47149f0dbe62d7883345411fd4c8b9b94ff",
+   "days": 3317,
+   "first": "20171101",
+   "last": "20261130"
+  },
+  {
+   "title": "Hedera (distributed ledger)",
+   "file": "a3adefa1ac40284db0b306e9ef15cc73dc4965c4.json",
+   "sha256": "c2873da911d353755d2b2c3b8666893105ad39cefde2dfa8a9d0c33565cf7a26",
+   "days": 660,
+   "first": "20250209",
+   "last": "20261130"
+  },
+  {
+   "title": "Helium Network",
+   "file": "dd3e8f85291a5bb5468b792d749c747c395e3e53.json",
+   "sha256": "7315f48b1a9572736c5862c855ea74cebf136c5d0e08e1623d693dc6e2a20879",
+   "days": 1592,
+   "first": "20220723",
+   "last": "20261130"
+  },
+  {
+   "title": "ICON (blockchain platform)",
+   "file": "91d8a5ecb259f03d848ea9b5c38fe6993bb77d0a.json",
+   "sha256": "6cb2da4fdd8917ad200bf48ba70b17d44c28b7edd08b00bb86f262c28963381a",
+   "days": 1772,
+   "first": "20220123",
+   "last": "20261130"
+  },
+  {
+   "title": "IOTA (technology)",
+   "file": "6541e6e99a58926990ecd36f66acf73384bd3faf.json",
+   "sha256": "6c69636538fc81c4fb08d217e2ed0a57e7c06341a4aff0991a13a35bea501498",
+   "days": 2753,
+   "first": "20171101",
+   "last": "20261130"
+  },
+  {
+   "title": "Injective (blockchain)",
+   "file": "8d41f1437b6ece3e7f1344ddda4d83bd3e3b4ebc.json",
+   "sha256": "2e8dcd341bfee9db35981233d74afd58ac24b1e2308fba1f2c6ff3c6bab0f7a2",
+   "days": 813,
+   "first": "20240909",
+   "last": "20261130"
+  },
+  {
+   "title": "Litecoin",
+   "file": "4384b41f73f4f743fd8bdd71d974f979c9a55dd8.json",
+   "sha256": "f1a0c2e69c92c7997c5d367487c271997eb25b4f15a9126b89d73484b43083b4",
+   "days": 3317,
+   "first": "20171101",
+   "last": "20261130"
+  },
+  {
+   "title": "Monero",
+   "file": "e9b74480ca5f07d9a30654ee0dbf96f3b423531e.json",
+   "sha256": "fdf3a4558b78b2184c987957453c4df44ef9d43b9f90c431c0928d76d5890f4c",
+   "days": 3317,
+   "first": "20171101",
+   "last": "20261130"
+  },
+  {
+   "title": "Nano (cryptocurrency)",
+   "file": "facd6593d08dfdd7317ed4ab527125e39ab8c75d.json",
+   "sha256": "7e69b91ca588ce6f5de25d526fcaa84f65ee898234f25609cd119f1878ebcef0",
+   "days": 2486,
+   "first": "20200210",
+   "last": "20261130"
+  },
+  {
+   "title": "PancakeSwap",
+   "file": "45b29dfa1f6c1ef5dd4cdb84a71e3cd6d42ccfd3.json",
+   "sha256": "85b1484cf5ac4f0645b81aac194fb6567037f809b7b44e15f6bef1c383506aa3",
+   "days": 838,
+   "first": "20240815",
+   "last": "20261130"
+  },
+  {
+   "title": "Polkadot (blockchain platform)",
+   "file": "79651038cc058639b600bbbe2ec444c01183f901.json",
+   "sha256": "1d9e40d3547dd99ea0c446cab0fbf192bcea4525eb093e1e705c8a7776bd7956",
+   "days": 810,
+   "first": "20240912",
+   "last": "20261130"
+  },
+  {
+   "title": "Polygon (blockchain)",
+   "file": "eea0bbba350997534fcec75b60d1d81bf2c15ea0.json",
+   "sha256": "c90de6d29c8e08827fd8fbeccaad328f118e626c0375b04955d2d6e9cb308ff9",
+   "days": 1570,
+   "first": "20220805",
+   "last": "20261130"
+  },
+  {
+   "title": "Pudgy Penguins",
+   "file": "a9c88a3ade8ee2a3e30ce919aa3bdd6a809f011e.json",
+   "sha256": "ad2a81f22c1b4a25d536cc99b349a2e8b39cdc78e3f0cda9e1b1d1f77b21152c",
+   "days": 1014,
+   "first": "20240221",
+   "last": "20261130"
+  },
+  {
+   "title": "Pump.fun",
+   "file": "054601ef21747bf4a956eb5de30c01f4c0e95470.json",
+   "sha256": "7787bae18033cb8e3faa664079bf07914fdfc87406e0d054ac58cbce11d26490",
+   "days": 734,
+   "first": "20241123",
+   "last": "20261130"
+  },
+  {
+   "title": "Pyth Network",
+   "file": "936e89f782adab3703a1b526bccc05bfafad1a22.json",
+   "sha256": "a337698bd4328017371e1ef3ebe6007d1497677a9184fbf283f09ab446045d42",
+   "days": 154,
+   "first": "20260627",
+   "last": "20261130"
+  },
+  {
+   "title": "Shiba Inu (cryptocurrency)",
+   "file": "47dc1584d3b53798bb9a752f57565694a365b88a.json",
+   "sha256": "7805f562634e29a9008fb037050da15d9c5bfdf6378c3495af15be5e67d671ae",
+   "days": 2015,
+   "first": "20210526",
+   "last": "20261130"
+  },
+  {
+   "title": "Solana (blockchain platform)",
+   "file": "75859ddb32a21bd145843648318b98b7d99b1ef3.json",
+   "sha256": "72d6af44d5bce8e83b3e5fc2e97989544b55b865ff1314214478a4bcdae099a1",
+   "days": 1908,
+   "first": "20210910",
+   "last": "20261130"
+  },
+  {
+   "title": "Stellar (payment network)",
+   "file": "8365cf2884ccbb499c0f8d9bfcc4fe6c5e27aba2.json",
+   "sha256": "bdc4c803c971ac056b71b088c106a403360b15f8440b60c00df02ace894a670e",
+   "days": 3317,
+   "first": "20171101",
+   "last": "20261130"
+  },
+  {
+   "title": "Sui (blockchain platform)",
+   "file": "75e37f028bca6188f77d643811d07c96d6d9d412.json",
+   "sha256": "2c29308803fca7c5f4f1a86ac34a5cca76513362e4f90ab4b1284fae8839c1fe",
+   "days": 128,
+   "first": "20260726",
+   "last": "20261130"
+  },
+  {
+   "title": "TON (blockchain)",
+   "file": "b182a78701f60dd6c432ebff3abb7d9a2467b0c7.json",
+   "sha256": "81da5576688d6916bac457e8be4244c8e415c75d25044e959d7013a6bf7ce498",
+   "days": 660,
+   "first": "20250209",
+   "last": "20261130"
+  },
+  {
+   "title": "Terra (blockchain)",
+   "file": "6cb99f3773fe0421da0aa69978d6d7efb4d58aa1.json",
+   "sha256": "8bfed8126999878ab0c010c18fc6365e15b016a4818b8531af8e09234caae375",
+   "days": 1659,
+   "first": "20220517",
+   "last": "20261130"
+  },
+  {
+   "title": "Tezos",
+   "file": "b7ee27aaad353887cb8d38cfa3b2fe6bd2e3a5db.json",
+   "sha256": "501f8f01c2150189a2d7c72411e320fc45615aee584c64b5d51048db754d73d9",
+   "days": 3069,
+   "first": "20171203",
+   "last": "20261130"
+  },
+  {
+   "title": "The Graph",
+   "file": "3ced2819db2c93e1a1d726be8de0972f7004921b.json",
+   "sha256": "626ee196384ca6bdd6d98a9612a7c135a616662b54cb5109298c04cf310771ac",
+   "days": 1198,
+   "first": "20230821",
+   "last": "20261130"
+  },
+  {
+   "title": "Tron (blockchain)",
+   "file": "a3a91becdad5b2aa0f4a1f4246fd625c326b0bf0.json",
+   "sha256": "5f17afbc5aeb338c5f1b4ce9a1c24a461be004343152e23cf66fdbc8dc3b4fcf",
+   "days": 779,
+   "first": "20240317",
+   "last": "20261130"
+  },
+  {
+   "title": "Trust Wallet",
+   "file": "fa6df96e2039f46942f27057383a34356b262af9.json",
+   "sha256": "db93092f3422b72c74246998ddd6701d4ded6a62c7bab4251e711a3fffc7c8a7",
+   "days": 449,
+   "first": "20250908",
+   "last": "20261130"
+  },
+  {
+   "title": "Uniswap",
+   "file": "f825ce45a94da9b062a31294f44030f1bba0edd1.json",
+   "sha256": "86aa6379e9e354d1dbf149a6695b3b3b1d6ccbce861cb348cfb008455ca6f911",
+   "days": 2194,
+   "first": "20201128",
+   "last": "20261130"
+  },
+  {
+   "title": "Verge (cryptocurrency)",
+   "file": "6da402e76c0524564fea82661cbd6ccf3c8919c1.json",
+   "sha256": "f30fac75fb838cef804a684ee1c52569ac53c1f14e2aa8f40b2529639c5fa6e1",
+   "days": 3265,
+   "first": "20171223",
+   "last": "20261130"
+  },
+  {
+   "title": "Voyager Digital",
+   "file": "89bbf83235bf8bc34e520d8bf958fedefa68f31f.json",
+   "sha256": "8649b43523b34837edc8c9256ff987f1938cc60028a1311a6bb4975c5d4d7914",
+   "days": 1470,
+   "first": "20221122",
+   "last": "20261130"
+  },
+  {
+   "title": "WazirX",
+   "file": "1d56db61bcd3e2aeb0c9fba73e9283021874d21b.json",
+   "sha256": "15bbd01bb708dca0530e3d3f8cc3c4f0ff57ed2b4de8e8ef7ec7a7e25bcfdcca",
+   "days": 1655,
+   "first": "20210524",
+   "last": "20261130"
+  },
+  {
+   "title": "World (blockchain)",
+   "file": "91072180d6f042ca975f861d203204ebb8733a9a.json",
+   "sha256": "3fb31c29e2722f8e52eeb6af9bc421847f4024e5919dcbe259669ae60e9fd02b",
+   "days": 742,
+   "first": "20241119",
+   "last": "20261130"
+  },
+  {
+   "title": "World Liberty Financial",
+   "file": "00590d0bd2069fd7279d9113aabde02efd939969.json",
+   "sha256": "abcf899e082cad7f493bead2e63901a0feb34d2fdfae4f0e3e6476c0d94a3d17",
+   "days": 785,
+   "first": "20241007",
+   "last": "20261130"
+  },
+  {
+   "title": "XRP Ledger",
+   "file": "e97c107d70ba11288fe2dcf03b1ae9ef565457b6.json",
+   "sha256": "09f120ac42ef308341af7d55d1f5faa92fded14f75d1bad2bf1aeebb6b6bde74",
+   "days": 1731,
+   "first": "20180824",
+   "last": "20261130"
+  },
+  {
+   "title": "Zcash",
+   "file": "8768c7862f1170c034399860447046c71c6c4a25.json",
+   "sha256": "cd69afa95bf5e78430035b8a268ebe34a141dd56909a54823e46f800c1d208f6",
+   "days": 3317,
+   "first": "20171101",
+   "last": "20261130"
+  }
+ ]
+}
