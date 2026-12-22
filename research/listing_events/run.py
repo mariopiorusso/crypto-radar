@@ -36,14 +36,19 @@ DATA_END = dt.date(2026, 11, 30)
 LAST_MONTHLY = "2026-11"
 
 
+def lf(b: bytes) -> bytes:
+    """Hashes are of the LF-normalised file, so a CRLF checkout (core.autocrlf) still matches."""
+    return b.replace(b"\r\n", b"\n")
+
+
 def check_plan() -> tuple[dict, str]:
-    raw = PLAN.read_bytes()
+    raw = lf(PLAN.read_bytes())
     h = hashlib.sha256(raw).hexdigest()
     rec = PLAN_SHA.read_text().split()[0]
     if h != rec:
         raise SystemExit(f"plan hash mismatch {h} != {rec}")
     plan = json.loads(raw)
-    ev_h = hashlib.sha256(EVENTS_CSV.read_bytes()).hexdigest()
+    ev_h = hashlib.sha256(lf(EVENTS_CSV.read_bytes())).hexdigest()
     if ev_h != plan["events"]["events_csv_sha256"]:
         raise SystemExit("frozen event list changed")
     return plan, h

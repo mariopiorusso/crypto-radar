@@ -42,7 +42,8 @@ SPOT_RE = re.compile(r"^binance (will list|lists)\b", re.I)
 PAREN_RE = re.compile(r"\(([A-Z0-9]{2,15})\)")
 PAIR_RE = re.compile(r"\b([A-Z0-9]{2,15})/(?:USDT|BUSD|USDC|BTC|ETH|BNB|FDUSD|TUSD|U|USD1|TRY|EUR)\b")
 CONTRACT_RE = re.compile(r"\b([A-Z0-9]{2,20}?)(?:USDT|USDC|BUSD)\b")
-TICKER_LIST_RE = re.compile(r"^binance lists ([A-Z0-9 ,&]+)$", re.I)
+BARE_MARGIN_RE = re.compile(r"\badds (.+?) on (?:cross|isolated)", re.I)
+TICKER_LIST_RE =re.compile(r"^binance lists ([A-Z0-9 ,&]+)$", re.I)
 
 
 def strip_multiplier(base: str) -> str:
@@ -94,6 +95,8 @@ def coins_of(kind: str, title: str, text: str) -> list[str]:
         out += PAREN_RE.findall(title)
     elif kind == "MARGIN":
         out = PAREN_RE.findall(title) + PAIR_RE.findall(title)
+        if (m := BARE_MARGIN_RE.search(title)):  # "Binance Adds CELO, COTI on Cross Margin"
+            out += [w for w in re.findall(r"(?<![/\w])[A-Z][A-Z0-9]{1,14}(?![/\w])", m.group(1))]
         if not out:  # "Binance Margin Will Add New Pairs - <date>": pairs are in the body
             body = "\n".join(text.split("\n")[1:])
             out = PAIR_RE.findall(body)

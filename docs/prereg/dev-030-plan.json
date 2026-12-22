@@ -1,0 +1,50 @@
+{
+ "id": "PR-DEV030-v1",
+ "task": "DEV-030",
+ "title": "N3: exchange listing-announcement event study (can a few-minutes-late entry still profit?)",
+ "written_utc": "2026-12-22",
+ "status": "Pre-registered after the event list was frozen (docs/dev-030-events.csv, hashes below) and BEFORE any 1m/1h price of an event coin or control member was downloaded or any return computed. Only 1d candle DATES were read to decide 'already trades on Binance spot USDT'.",
+ "step1_access": "docs/dev-030-step1-access.md: only Binance (official Telegram channel public preview, t.me/s/binance_announcements) meets free + keyless + minute timestamps + >= 2 years + allowed. Binance bapi JSON is robots-disallowed; Upbit robots disallows all generic agents; Coinbase history needs X login or is day-precision.",
+ "events": {
+  "source": "https://t.me/s/binance_announcements (pages saved unmodified in gitignored data/dev030/telegram/)",
+  "t0": "Telegram post time (UTC, second precision)",
+  "study_window": "announcement date 2022-01-01..2026-11-30 inclusive",
+  "classification": "title (first line) only, research/listing_events/events.py: titles matching NEG_RE (delist, removal, suspend, close, terminate, collateral, tokenized, promotions...) are ignored; FUTURES = futures launch/list or 'perpetual contract'; MARGIN = margin will add/adds/new pairs, or 'Binance Will Add X on ... Margin'; SPOT_LISTING = 'Binance Will List' / 'Binance Lists'. Coins: futures contract tickers in the title (1000/1000000/1M multiplier stripped) plus '(TICKER)'; margin '(TICKER)' and 'BASE/QUOTE' pairs in the title, else pairs in the body; spot '(TICKER)'.",
+  "eligibility": "(1) first mention of that (coin, kind) in the whole channel history from 2017 (later repeats, e.g. new quote pairs, excluded); (2) not a stablecoin, fiat, leveraged token or tokenized equity (DEV-024 lists, research/slow_strategies/core.py); (3) <COIN>USDT has a Binance spot 1d candle on the UTC day before the announcement (already trades on Binance spot USDT); (4) same coin: an eligible event within 7 days after an earlier kept event is dropped.",
+  "data_exclusion": "an event without a 1m fill within 10 minutes of t0-60min (no pre-announcement price) is dropped from every analysis; for each leg, events without both fills or with fewer than 25 control members with prices are dropped from that leg only. Counts reported.",
+  "events_csv": "docs/dev-030-events.csv",
+  "events_csv_sha256": "94743b44fd69f67c19f799548eec0629e3672425afebf6fdd459e3413fe5d99e",
+  "freeze_file": "docs/dev-030-events-freeze.json",
+  "telegram_pages_combined_sha256": "5b809c03491a2e386062875f0980c15e9dc62f26eb3a424658aa91b25d9ccbc0",
+  "daily_archive_combined_sha256": "b8b762b194491edba155bcf5cfda4a6d27eb7e5d9713ee96424e3fc1e9933755",
+  "n_eligible_frozen": 171,
+  "hash_note": "SHA-256 of files with LF line endings (the runner normalises CRLF before hashing)"
+ },
+ "prices": {
+  "source": "Binance spot 1m daily klines and 1h monthly klines (daily 1h for 2026-12), data.binance.vision, keyless",
+  "fill_rule": "price at decision time T = OPEN of the first 1m candle of <COIN>USDT whose open time is >= T (ceil to the minute), if it opens within 10 minutes of T; else missing. Never uses a candle that opens before T.",
+  "entries": {"E5m": "t0 + 5 min", "E30m": "t0 + 30 min", "E2h": "t0 + 2 h"},
+  "exits": {"X24h": "t0 + 24 h", "X7d": "t0 + 7 days"},
+  "gross_return": "P(exit) / P(entry) - 1",
+  "costs_round_trip": {"primary": 0.005, "also_reported": [0.002, 0.010]},
+  "net_return": "gross - cost"
+ },
+ "control": {
+  "universe": "DEV-024 rule: top 50 Binance spot USDT pairs by median daily quote volume of the 30 days before the Monday 00:00 UTC on or before t0, requiring >= 90 days of history and a candle on the Sunday before (research/slow_strategies/core.py universe()), event coin removed",
+  "return": "same-hour equal-weight mean over members of Open_1h(floor_hour(exit time)) / Open_1h(floor_hour(entry time)) - 1; members without both prices are skipped; < 25 members -> missing",
+  "excess": "net event return - control return"
+ },
+ "primary_rule": {
+  "rule": "buy at announcement +30 min, sell at +24 h (E30m_X24h), 0.5% round trip",
+  "statistics": "mean net excess return over events (event-weighted); 95% CI = percentile cluster bootstrap resampling announcement posts (10,000 resamples, seed 30); chronological halves = events sorted by t0, first floor(n/2) vs rest",
+  "pass_fail_verbatim": "PASS if its net mean excess return > 0 with bootstrap 95% CI lower bound > 0, on at least 100 events, positive in both chronological halves.",
+  "else": "FAIL. If fewer than 100 events have complete data, the verdict is FAIL (insufficient events) and nothing is re-specified."
+ },
+ "descriptive_only": [
+  "all 6 entry x exit legs at 0.2%, 0.5%, 1.0% round trip, ALL and by kind (FUTURES, MARGIN, SPOT_LISTING); by exchange = Binance only (no other source passed step 1)",
+  "pre-run: t0-60min -> t0+5min excess (gross, cost 0)",
+  "7-day reversal: t0+24h -> t0+7d excess (gross, cost 0); negative mean = reversal (exit/avoid use)",
+  "scanner alerts (snapshot-002 alerts.csv, read-only): for eligible events inside the snapshot window, whether the scanner alerted the coin in the 24 h before t0"
+ ],
+ "no_changes_after_commit": "No rule, event, window, cost or statistic changes after this file is committed and its SHA-256 recorded in docs/prereg/dev-030-plan.sha256. The runner refuses to run on a hash mismatch."
+}

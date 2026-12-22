@@ -1,0 +1,905 @@
+post,time_utc,kind,coin,first_of_kind,exclusion,title
+5,2017-09-18T03:49:54Z,SPOT_LISTING,SNGLS,True,outside_study_window,Binance Lists SNGLS
+7,2017-09-20T10:18:23Z,SPOT_LISTING,BQX,True,outside_study_window,Binance Lists BQX
+11,2017-09-25T03:41:11Z,SPOT_LISTING,KNC,True,outside_study_window,Binance Lists KNC
+13,2017-09-26T11:22:03Z,SPOT_LISTING,FUN,True,outside_study_window,Binance Lists FUN
+14,2017-09-27T07:02:52Z,SPOT_LISTING,SNM,True,outside_study_window,Binance Lists SNM
+18,2017-09-28T08:34:23Z,SPOT_LISTING,LINK,True,outside_study_window,Binance Lists LINK
+21,2017-09-29T04:11:26Z,SPOT_LISTING,XVG,True,outside_study_window,Binance Lists XVG
+22,2017-09-29T11:25:23Z,SPOT_LISTING,CTR,True,outside_study_window,Binance Lists CTR
+23,2017-09-30T03:56:56Z,SPOT_LISTING,SALT,True,outside_study_window,Binance Lists SALT
+25,2017-09-30T09:09:32Z,SPOT_LISTING,IOTA,True,outside_study_window,Binance Lists IOTA
+30,2017-10-05T04:02:31Z,SPOT_LISTING,MDA,True,outside_study_window,Binance Lists MDA
+34,2017-10-09T08:11:11Z,SPOT_LISTING,MTL,True,outside_study_window,Binance Lists MTL
+37,2017-10-10T05:42:32Z,SPOT_LISTING,SUB,True,outside_study_window,Binance Lists SUB
+44,2017-10-12T09:36:03Z,SPOT_LISTING,ETC,True,outside_study_window,Binance Lists ETC
+45,2017-10-13T03:48:07Z,SPOT_LISTING,MTH,True,outside_study_window,Binance Lists MTH
+47,2017-10-13T05:50:57Z,SPOT_LISTING,ENG,True,outside_study_window,Binance Lists ENG
+59,2017-10-19T04:17:41Z,SPOT_LISTING,AST,True,outside_study_window,Binance Lists AST
+63,2017-10-20T04:08:00Z,SPOT_LISTING,DASH,True,outside_study_window,Binance Lists DASH
+72,2017-10-26T13:38:42Z,SPOT_LISTING,EVX,True,outside_study_window,Binance Lists EVX
+74,2017-10-27T02:36:37Z,SPOT_LISTING,REQ,True,outside_study_window,Binance Lists REQ
+79,2017-10-30T04:03:42Z,SPOT_LISTING,LRC,True,outside_study_window,Binance Lists LRC
+80,2017-10-30T08:01:13Z,SPOT_LISTING,VIB,True,outside_study_window,Binance Lists VIB
+83,2017-10-31T04:04:19Z,SPOT_LISTING,HSR,True,outside_study_window,Binance Lists HSR and TRX
+83,2017-10-31T04:04:19Z,SPOT_LISTING,TRX,True,outside_study_window,Binance Lists HSR and TRX
+86,2017-11-01T03:42:20Z,SPOT_LISTING,POWR,True,outside_study_window,Binance Lists POWR
+89,2017-11-01T09:21:58Z,SPOT_LISTING,ARK,True,outside_study_window,Binance Lists ARK
+90,2017-11-02T03:41:03Z,SPOT_LISTING,YOYO,True,outside_study_window,Binance Lists YOYO
+91,2017-11-02T07:59:46Z,SPOT_LISTING,XRP,True,outside_study_window,Binance Lists XRP
+92,2017-11-03T02:37:14Z,SPOT_LISTING,MOD,True,outside_study_window,Binance Lists MOD
+93,2017-11-03T03:41:43Z,SPOT_LISTING,ENJ,True,outside_study_window,Binance Lists ENJ
+94,2017-11-03T09:27:17Z,SPOT_LISTING,STORJ,True,outside_study_window,Binance Lists STORJ
+105,2017-11-07T08:40:27Z,SPOT_LISTING,KMD,True,outside_study_window,Binance Lists KMD
+107,2017-11-08T03:17:20Z,SPOT_LISTING,NULS,True,outside_study_window,Binance Lists NULS
+108,2017-11-08T05:12:40Z,SPOT_LISTING,RCN,True,outside_study_window,Binance Lists RCN
+112,2017-11-09T11:17:49Z,SPOT_LISTING,RDN,True,outside_study_window,Binance Lists RDN
+113,2017-11-10T06:12:05Z,SPOT_LISTING,XMR,True,outside_study_window,Binance Lists XMR
+114,2017-11-10T08:03:08Z,SPOT_LISTING,DLT,True,outside_study_window,Binance Lists DLT
+117,2017-11-10T16:13:27Z,SPOT_LISTING,AMB,True,outside_study_window,Binance Lists AMB
+120,2017-11-13T11:11:37Z,SPOT_LISTING,BAT,True,outside_study_window,Binance Lists BAT
+121,2017-11-14T03:50:19Z,SPOT_LISTING,ZEC,True,outside_study_window,Binance Lists ZEC
+125,2017-11-14T11:28:47Z,SPOT_LISTING,BCPT,True,outside_study_window,Binance Lists BCPT
+126,2017-11-15T02:51:07Z,SPOT_LISTING,ARN,True,outside_study_window,Binance Lists ARN
+131,2017-11-16T09:53:04Z,SPOT_LISTING,GVT,True,outside_study_window,Binance Lists GVT
+132,2017-11-16T11:53:53Z,SPOT_LISTING,CDT,True,outside_study_window,Binance Lists CDT
+133,2017-11-17T03:04:35Z,SPOT_LISTING,GXS,True,outside_study_window,Binance Lists GXS
+140,2017-11-20T10:27:49Z,SPOT_LISTING,POE,True,outside_study_window,Binance Lists POE
+142,2017-11-21T02:16:31Z,SPOT_LISTING,QSP,True,outside_study_window,Binance Lists QSP
+143,2017-11-21T06:49:42Z,SPOT_LISTING,BTS,True,outside_study_window,Binance Lists BTS
+146,2017-11-22T06:06:27Z,SPOT_LISTING,XZC,True,outside_study_window,Binance Lists XZC
+148,2017-11-22T09:44:07Z,SPOT_LISTING,LSK,True,outside_study_window,Binance Lists LSK
+149,2017-11-22T10:13:44Z,SPOT_LISTING,TNT,True,outside_study_window,Binance Lists TNT
+151,2017-11-23T08:40:02Z,SPOT_LISTING,FUEL,True,outside_study_window,Binance Lists FUEL
+154,2017-11-24T02:32:55Z,SPOT_LISTING,MANA,True,outside_study_window,Binance Lists MANA
+162,2017-11-27T05:55:52Z,SPOT_LISTING,DGD,True,outside_study_window,Binance Lists DGD
+168,2017-11-29T03:11:20Z,SPOT_LISTING,ADX,True,outside_study_window,Binance Lists ADX
+176,2017-11-30T12:29:24Z,SPOT_LISTING,ADA,True,outside_study_window,Binance Lists ADA
+177,2017-12-01T03:45:13Z,SPOT_LISTING,PPT,True,outside_study_window,Binance Lists PPT
+182,2017-12-05T11:15:25Z,SPOT_LISTING,CMT,True,outside_study_window,Binance Lists CMT
+184,2017-12-08T06:01:32Z,SPOT_LISTING,XLM,True,outside_study_window,Binance Lists XLM
+188,2017-12-11T03:00:37Z,SPOT_LISTING,CND,True,outside_study_window,Binance Lists Cindicator (CND)
+191,2017-12-12T08:48:48Z,SPOT_LISTING,LEND,True,outside_study_window,Binance Lists December Community Coin - ETHLend (LEND)
+192,2017-12-12T13:04:47Z,SPOT_LISTING,WABI,True,outside_study_window,Binance Lists Wabi (WABI)
+199,2017-12-15T06:29:07Z,SPOT_LISTING,TNB,True,outside_study_window,Binance Lists Time New Bank (TNB)
+204,2017-12-15T12:28:56Z,SPOT_LISTING,WAVES,True,outside_study_window,Binance Lists Waves (WAVES)
+207,2017-12-18T05:02:35Z,SPOT_LISTING,ICX,True,outside_study_window,Binance Lists ICON (ICX)
+214,2017-12-19T05:59:29Z,SPOT_LISTING,OST,True,outside_study_window,Binance Lists Simple Token (OST)
+221,2017-12-21T03:52:17Z,SPOT_LISTING,ELF,True,outside_study_window,Binance Lists ælf (ELF)
+222,2017-12-21T08:49:44Z,SPOT_LISTING,AION,True,outside_study_window,Binance Lists Aion (AION)
+224,2017-12-22T06:37:53Z,SPOT_LISTING,NEBL,True,outside_study_window,Binance Lists Neblio (NEBL)
+227,2017-12-25T06:46:43Z,SPOT_LISTING,EDO,True,outside_study_window,Binance Lists Eidoo (EDO)
+229,2017-12-26T03:25:12Z,SPOT_LISTING,WINGS,True,outside_study_window,Binance Lists Wings (WINGS)
+232,2017-12-27T08:50:18Z,SPOT_LISTING,NAV,True,outside_study_window,Binance Lists NAV Coin (NAV)
+233,2017-12-28T07:00:53Z,SPOT_LISTING,LUN,True,outside_study_window,Binance Lists Lunyr (LUN)
+234,2017-12-29T05:56:52Z,SPOT_LISTING,TRIG,True,outside_study_window,Binance Lists Triggers (TRIG)
+246,2018-01-05T16:03:56Z,SPOT_LISTING,APPC,True,outside_study_window,Binance Lists AppCoins (APPC)
+251,2018-01-10T06:23:21Z,SPOT_LISTING,VIBE,True,outside_study_window,Binance Lists VIBE (VIBE)
+253,2018-01-12T05:57:41Z,SPOT_LISTING,RLC,True,outside_study_window,Binance Lists iExec RLC (RLC)
+254,2018-01-15T06:35:48Z,SPOT_LISTING,INS,True,outside_study_window,Binance Lists INS Ecosystem (INS)
+256,2018-01-23T03:15:56Z,SPOT_LISTING,PIVX,True,outside_study_window,Binance Lists PIVX (PIVX)
+257,2018-01-24T05:50:45Z,SPOT_LISTING,IOST,True,outside_study_window,Binance Lists IOStoken (IOST)
+258,2018-01-31T10:26:32Z,SPOT_LISTING,CHAT,True,outside_study_window,Binance Lists ChatCoin (CHAT)
+260,2018-02-01T09:31:35Z,SPOT_LISTING,STEEM,True,outside_study_window,Binance Lists Steem (STEEM)
+261,2018-02-02T13:48:53Z,SPOT_LISTING,NANO,True,outside_study_window,Binance Lists Nano (NANO)
+262,2018-02-05T07:36:25Z,SPOT_LISTING,VIA,True,outside_study_window,Binance Lists Viacoin (VIA)
+266,2018-02-06T10:32:10Z,SPOT_LISTING,BLZ,True,outside_study_window,Binance Lists Bluzelle (BLZ)
+267,2018-02-07T11:45:52Z,SPOT_LISTING,AE,True,outside_study_window,Binance Lists Aeternity (AE)
+284,2018-02-12T03:07:37Z,SPOT_LISTING,RPX,True,outside_study_window,Binance Lists Red Pulse (RPX)
+292,2018-02-26T08:50:27Z,SPOT_LISTING,NCASH,True,outside_study_window,Binance Lists Nucleus Vision (NCASH)
+295,2018-02-28T06:48:20Z,SPOT_LISTING,POA,True,outside_study_window,Binance Lists POA Network (POA)
+301,2018-03-05T05:56:26Z,SPOT_LISTING,ZIL,True,outside_study_window,Binance Lists Round 6 Community Coin Winner - Zilliqa (ZIL)
+304,2018-03-08T05:31:07Z,SPOT_LISTING,ONT,True,outside_study_window,Binance Lists Ontology (ONT)
+308,2018-03-12T05:49:22Z,SPOT_LISTING,STORM,True,outside_study_window,Binance Lists Storm (STORM)
+315,2018-03-20T06:02:29Z,SPOT_LISTING,XEM,True,outside_study_window,Binance Lists NEM (XEM)
+317,2018-03-23T03:55:33Z,SPOT_LISTING,WAN,True,outside_study_window,Binance Lists Wancoin (WAN)
+319,2018-03-26T08:40:01Z,SPOT_LISTING,QLC,True,outside_study_window,Binance Lists Qlink (QLC)
+322,2018-03-28T08:08:32Z,SPOT_LISTING,SYS,True,outside_study_window,Binance Lists Syscoin (SYS)
+324,2018-03-29T06:07:37Z,SPOT_LISTING,WPR,True,outside_study_window,Binance Lists WePower (WPR)
+328,2018-04-04T09:06:38Z,SPOT_LISTING,GRS,True,outside_study_window,Binance Lists Groestlcoin (GRS)
+336,2018-04-18T06:22:05Z,SPOT_LISTING,CLOAK,True,outside_study_window,Binance Lists CloakCoin (CLOAK)
+337,2018-04-27T06:39:16Z,SPOT_LISTING,GNT,True,outside_study_window,Binance Lists Golem (GNT)
+338,2018-05-02T06:25:21Z,SPOT_LISTING,LOOM,True,outside_study_window,Binance Lists Loom Network (LOOM)
+342,2018-05-08T02:52:35Z,SPOT_LISTING,BCN,True,outside_study_window,Binance Lists Bytecoin (BCN)
+345,2018-05-11T06:59:41Z,SPOT_LISTING,REP,True,outside_study_window,Binance Lists Augur (REP)
+347,2018-05-16T07:36:24Z,SPOT_LISTING,TUSD,True,outside_study_window,Binance Will List TrueUSD (TUSD) on 2018/05/18
+351,2018-05-23T02:32:32Z,SPOT_LISTING,ZEN,True,outside_study_window,Binance Lists ZenCash (ZEN)
+355,2018-05-23T09:57:56Z,SPOT_LISTING,SKY,True,outside_study_window,Binance Will List Skycoin (SKY) on 2018/05/24
+360,2018-05-28T08:24:39Z,SPOT_LISTING,CVC,True,outside_study_window,Binance Lists Civic (CVC)
+361,2018-05-29T06:47:43Z,SPOT_LISTING,THETA,True,outside_study_window,Binance Lists Theta Token (THETA)
+365,2018-06-01T03:44:24Z,SPOT_LISTING,IOTX,True,outside_study_window,Binance Lists IoTeX (IOTX)
+369,2018-06-04T05:59:55Z,SPOT_LISTING,QKC,True,outside_study_window,Binance Lists QuarkChain (QKC)
+372,2018-06-05T07:16:36Z,SPOT_LISTING,AGI,True,outside_study_window,Binance Lists SingularityNET (AGI)
+375,2018-06-06T02:52:54Z,SPOT_LISTING,NXS,True,outside_study_window,Binance Lists Nexus (NXS)
+378,2018-06-08T03:26:06Z,SPOT_LISTING,DATA,True,outside_study_window,Binance Lists Streamr (DATA)
+387,2018-06-14T02:41:37Z,SPOT_LISTING,SC,True,outside_study_window,Binance Lists Siacoin (SC)
+392,2018-06-20T03:46:59Z,SPOT_LISTING,NPXS,True,outside_study_window,Binance Lists Community Coin Round 7 Winner - Pundi X (NPXS)
+402,2018-06-27T02:29:15Z,SPOT_LISTING,KEY,True,outside_study_window,Binance Lists SelfKey (KEY)
+404,2018-06-27T07:31:09Z,SPOT_LISTING,NAS,True,outside_study_window,Binance Will List Nebulas (NAS) on 2018/06/28
+421,2018-07-05T04:09:20Z,SPOT_LISTING,MFT,True,outside_study_window,Binance Lists Mainframe (MFT)
+425,2018-07-06T03:21:24Z,SPOT_LISTING,DENT,True,outside_study_window,Binance Lists Dent (DENT)
+436,2018-07-18T06:01:45Z,SPOT_LISTING,ARDR,True,outside_study_window,Binance Lists Ardor (ARDR)
+442,2018-07-23T07:56:53Z,SPOT_LISTING,HOT,True,outside_study_window,Binance Will List Holo (HOT) on 2018/07/24
+449,2018-07-30T03:09:42Z,SPOT_LISTING,DOCK,True,outside_study_window,Binance Lists Dock (DOCK)
+450,2018-07-31T03:08:47Z,SPOT_LISTING,POLY,True,outside_study_window,Binance Lists Community Coin Round 8 Winner - Polymath (POLY)
+477,2018-09-11T08:03:52Z,SPOT_LISTING,GO,True,outside_study_window,Binance Will List GoChain (GO) on 2018/09/12
+481,2018-09-21T05:38:28Z,SPOT_LISTING,PAX,True,outside_study_window,Binance Will List Paxos Standard Token (PAX) and Opens Deposits
+491,2018-10-11T10:02:04Z,SPOT_LISTING,RVN,True,outside_study_window,Binance Will List Ravencoin (RVN) on 2018/10/12
+501,2018-10-23T03:18:10Z,SPOT_LISTING,DCR,True,outside_study_window,Binance Will List Decred (DCR) on 2018/10/24
+514,2018-11-15T08:05:01Z,SPOT_LISTING,MITH,True,outside_study_window,Binance Lists Mithril (MITH)
+523,2018-12-06T02:40:08Z,SPOT_LISTING,REN,True,outside_study_window,Binance Lists Republic Protocol (REN)
+557,2019-02-01T10:03:41Z,SPOT_LISTING,USDS,True,outside_study_window,Binance Will List StableUSD (USDS) on 2019/02/06
+565,2019-02-15T09:33:05Z,SPOT_LISTING,ONG,True,outside_study_window,Binance Will List Ontology Gas (ONG)
+575,2019-02-27T10:23:15Z,SPOT_LISTING,FET,True,outside_study_window,Binance Lists Fetch.AI (FET) and Completes Distribution for Successful Launchpad Participants
+608,2019-03-23T07:17:47Z,SPOT_LISTING,CELR,True,outside_study_window,Binance Lists Celer Token (CELR) and Completes Distribution of CELR
+645,2019-04-28T08:44:37Z,SPOT_LISTING,ATOM,True,outside_study_window,Binance Will List Cosmos (ATOM)
+666,2019-05-24T03:03:03Z,SPOT_LISTING,TFUEL,True,outside_study_window,Binance Will List Theta Fuel (TFUEL)
+677,2019-06-10T09:46:48Z,SPOT_LISTING,FTM,True,outside_study_window,Binance Will List Fantom (FTM)
+683,2019-06-18T06:16:02Z,SPOT_LISTING,BTCB,True,outside_study_window,Binance Will List Bitcoin BEP2 (BTCB)
+690,2019-06-21T02:41:04Z,SPOT_LISTING,ALGO,True,outside_study_window,Binance Will List Algorand (ALGO)
+716,2019-07-22T07:22:10Z,SPOT_LISTING,DUSK,True,outside_study_window,Binance Will List Dusk Network (DUSK)
+718,2019-07-22T11:42:01Z,SPOT_LISTING,BGBP,True,outside_study_window,Binance Will List Binance GBP Stable Coin (BGBP)
+720,2019-07-23T11:46:55Z,SPOT_LISTING,ANKR,True,outside_study_window,Binance Lists First BEP2 Community Listing Project - Ankr (ANKR)
+733,2019-08-02T07:50:30Z,SPOT_LISTING,COS,True,outside_study_window,Binance Will List Contentos (COS)
+738,2019-08-08T02:52:15Z,SPOT_LISTING,TUSDB,True,outside_study_window,Binance Will List BEP2 TrueUSD (TUSDB)
+757,2019-08-20T11:23:55Z,SPOT_LISTING,COCOS,True,outside_study_window,Binance Will List Cocos-BCX (COCOS)
+764,2019-08-23T13:43:17Z,SPOT_LISTING,TOMO,True,outside_study_window,Binance Lists Second BEP2 Community Listing Project - TomoChain (TOMO)
+787,2019-09-05T03:49:20Z,SPOT_LISTING,CHZ,True,outside_study_window,Binance Lists Chiliz (CHZ)
+817,2019-09-20T04:25:10Z,SPOT_LISTING,BEAM,True,outside_study_window,Binance Lists Beam (BEAM)
+826,2019-09-23T11:03:08Z,SPOT_LISTING,XTZ,True,outside_study_window,Binance Lists Tezos (XTZ)
+839,2019-09-27T12:40:02Z,SPOT_LISTING,HBAR,True,outside_study_window,Binance Lists Hedera Hashgraph (HBAR)
+885,2019-10-23T15:03:02Z,SPOT_LISTING,STX,True,outside_study_window,Binance Lists Blockstack (STX)
+887,2019-10-24T09:53:09Z,SPOT_LISTING,NGN,True,outside_study_window,"Binance Lists NGN, Offers Zero Fee Promo for Deposits"
+887,2019-10-24T09:53:09Z,SPOT_LISTING,OFFERS,True,outside_study_window,"Binance Lists NGN, Offers Zero Fee Promo for Deposits"
+887,2019-10-24T09:53:09Z,SPOT_LISTING,ZERO,True,outside_study_window,"Binance Lists NGN, Offers Zero Fee Promo for Deposits"
+887,2019-10-24T09:53:09Z,SPOT_LISTING,FEE,True,outside_study_window,"Binance Lists NGN, Offers Zero Fee Promo for Deposits"
+887,2019-10-24T09:53:09Z,SPOT_LISTING,PROMO,True,outside_study_window,"Binance Lists NGN, Offers Zero Fee Promo for Deposits"
+887,2019-10-24T09:53:09Z,SPOT_LISTING,FOR,True,outside_study_window,"Binance Lists NGN, Offers Zero Fee Promo for Deposits"
+887,2019-10-24T09:53:09Z,SPOT_LISTING,DEPOSITS,True,outside_study_window,"Binance Lists NGN, Offers Zero Fee Promo for Deposits"
+909,2019-11-05T07:03:44Z,MARGIN,XRP,True,outside_study_window,Binance Adds Margin Trading for XRP/ETH
+914,2019-11-07T07:38:35Z,MARGIN,BNB,True,outside_study_window,Binance Margin Trading Adds BNB/ETH to Available Trading Pairs
+1023,2020-01-07T03:24:01Z,SPOT_LISTING,OGN,True,outside_study_window,Binance Lists Origin Protocol (OGN)
+1211,2020-03-31T01:19:23Z,SPOT_LISTING,BKRW,True,outside_study_window,Binance Lists Binance KRW Stable Coin (BKRW)
+1245,2020-04-16T06:15:52Z,SPOT_LISTING,IDRT,True,outside_study_window,Binance Will List Rupiah Token (IDRT)
+1268,2020-04-27T04:01:34Z,SPOT_LISTING,HIVE,True,outside_study_window,Binance Will List Hive (HIVE)
+1325,2020-06-01T03:43:14Z,SPOT_LISTING,BIDR,True,outside_study_window,Binance Lists Binance IDR Stable Coin (BIDR)
+1371,2020-06-18T07:01:02Z,SPOT_LISTING,IQ,True,outside_study_window,Binance Will List Everipedia (IQ)
+1384,2020-06-22T11:00:44Z,SPOT_LISTING,DGB,True,outside_study_window,Binance Lists DigiByte (DGB)
+1395,2020-06-25T04:01:53Z,SPOT_LISTING,COMP,True,outside_study_window,Binance Lists Compound (COMP)
+1405,2020-06-30T04:03:53Z,SPOT_LISTING,BIDR,False,outside_study_window,Binance Lists Binance IDR Stable Coin (BIDR)
+1430,2020-07-09T08:55:46Z,SPOT_LISTING,SNX,True,outside_study_window,Binance Lists Synthetix (SNX)
+1464,2020-07-17T08:59:45Z,SPOT_LISTING,VTHO,True,outside_study_window,Binance Lists VeThor Token (VTHO)
+1476,2020-07-21T09:36:44Z,SPOT_LISTING,IRIS,True,outside_study_window,Binance Lists IRISnet (IRIS)
+1487,2020-07-23T11:04:30Z,SPOT_LISTING,MKR,True,outside_study_window,Binance Lists Maker (MKR) & Dai (DAI)
+1487,2020-07-23T11:04:30Z,SPOT_LISTING,DAI,True,outside_study_window,Binance Lists Maker (MKR) & Dai (DAI)
+1489,2020-07-24T08:36:39Z,SPOT_LISTING,RUNE,True,outside_study_window,Binance Lists THORChain (RUNE)
+1511,2020-07-31T05:58:56Z,SPOT_LISTING,FIO,True,outside_study_window,Binance Lists FIO Protocol (FIO)
+1525,2020-08-05T12:15:49Z,SPOT_LISTING,AVA,True,outside_study_window,Binance Lists Travala (AVA)
+1528,2020-08-06T11:25:10Z,SPOT_LISTING,BAL,True,outside_study_window,Binance Lists Balancer (BAL)
+1532,2020-08-10T09:28:49Z,SPOT_LISTING,YFI,True,outside_study_window,Binance Lists yearn.finance (YFI)
+1535,2020-08-11T04:29:17Z,SPOT_LISTING,JST,True,outside_study_window,Binance Lists JUST (JST)
+1540,2020-08-11T12:00:30Z,SPOT_LISTING,SRM,True,outside_study_window,Binance Lists Serum (SRM)
+1545,2020-08-13T00:47:48Z,SPOT_LISTING,ANT,True,outside_study_window,Binance Lists Aragon (ANT)
+1551,2020-08-14T02:32:15Z,SPOT_LISTING,CRV,True,outside_study_window,"Binance Will List Curve (CRV), Deposits Now Open"
+1559,2020-08-17T05:00:28Z,SPOT_LISTING,OCEAN,True,outside_study_window,Binance Lists Ocean Protocol (OCEAN)
+1561,2020-08-17T09:04:22Z,SPOT_LISTING,NMR,True,outside_study_window,Binance Lists Numeraire (NMR)
+1567,2020-08-18T13:31:45Z,SPOT_LISTING,DOT,True,outside_study_window,Binance Will List Polkadot (DOT) & Support 1:100 Redenomination Plan
+1568,2020-08-19T05:02:35Z,SPOT_LISTING,LUNA,True,outside_study_window,Binance Lists Terra (LUNA)
+1582,2020-08-22T04:05:48Z,SPOT_LISTING,IDEX,True,outside_study_window,Binance Lists IDEX (IDEX)
+1587,2020-08-25T04:00:34Z,SPOT_LISTING,RSR,True,outside_study_window,Binance Lists Reserve Rights (RSR)
+1592,2020-08-25T12:27:37Z,SPOT_LISTING,PAXG,True,outside_study_window,Binance Lists PAX Gold (PAXG)
+1594,2020-08-26T04:05:53Z,SPOT_LISTING,WNXM,True,outside_study_window,Binance Lists Wrapped NXM (WNXM)
+1599,2020-08-27T04:00:25Z,SPOT_LISTING,TRB,True,outside_study_window,Binance Lists Tellor (TRB)
+1606,2020-08-29T04:00:50Z,SPOT_LISTING,BZRX,True,outside_study_window,Binance Lists bZx Protocol (BZRX)
+1608,2020-08-31T04:12:17Z,SPOT_LISTING,WBTC,True,outside_study_window,Binance Lists Wrapped BTC (WBTC)
+1617,2020-09-01T09:10:44Z,SPOT_LISTING,SUSHI,True,outside_study_window,Binance Lists Sushi (SUSHI) and DFI.Money (YFII)
+1617,2020-09-01T09:10:44Z,SPOT_LISTING,YFII,True,outside_study_window,Binance Lists Sushi (SUSHI) and DFI.Money (YFII)
+1620,2020-09-02T05:07:43Z,SPOT_LISTING,KSM,True,outside_study_window,Binance Lists Kusama (KSM)
+1623,2020-09-02T09:56:35Z,SPOT_LISTING,DIA,True,outside_study_window,Binance Lists DIA (DIA)
+1655,2020-09-09T05:38:49Z,SPOT_LISTING,UMA,True,outside_study_window,Binance Lists UMA (UMA)
+1676,2020-09-15T03:02:09Z,SPOT_LISTING,SWRV,True,outside_study_window,Binance Lists Swerve (SWRV)
+1688,2020-09-16T10:38:39Z,SPOT_LISTING,CREAM,True,outside_study_window,Binance Lists Cream Finance (CREAM)
+1690,2020-09-17T01:45:31Z,SPOT_LISTING,UNI,True,outside_study_window,Binance Lists Uniswap (UNI)
+1708,2020-09-21T04:20:40Z,SPOT_LISTING,OXT,True,outside_study_window,Binance Lists Orchid (OXT)
+1714,2020-09-22T05:36:54Z,SPOT_LISTING,AVAX,True,outside_study_window,Binance Lists Avalanche (AVAX)
+1727,2020-09-24T04:37:23Z,SPOT_LISTING,HNT,True,outside_study_window,Binance Lists Helium (HNT)
+1757,2020-09-30T03:00:21Z,SPOT_LISTING,ORN,True,outside_study_window,Binance Lists Orion Protocol (ORN)
+1766,2020-10-02T03:01:10Z,SPOT_LISTING,UTK,True,outside_study_window,Binance Lists UTRUST (UTK)
+1781,2020-10-09T09:39:00Z,SPOT_LISTING,VIDT,True,outside_study_window,Binance Lists VIDT Datalink (VIDT) in the Innovation Zone
+1799,2020-10-14T03:26:56Z,SPOT_LISTING,NEAR,True,outside_study_window,"Binance Lists NEAR Protocol (NEAR), Deposits Are Now Open"
+1814,2020-10-15T11:14:07Z,SPOT_LISTING,FIL,True,outside_study_window,"Binance Will List Filecoin (FIL) - Deposit FIL to Share a $100,000 Prize Pool"
+1843,2020-10-21T07:00:19Z,SPOT_LISTING,AERGO,True,outside_study_window,Binance Lists Aergo (AERGO)
+1855,2020-10-23T06:08:32Z,SPOT_LISTING,EASY,True,outside_study_window,Binance Will List EasyFi (EASY) in the Innovation Zone
+1861,2020-10-23T16:00:49Z,SPOT_LISTING,AUDIO,True,outside_study_window,"Binance Lists Audius (AUDIO), Deposits Are Now Open"
+1878,2020-10-29T04:39:43Z,SPOT_LISTING,BOT,True,outside_study_window,Binance Will List Bounce (BOT) in the Innovation Zone
+1891,2020-11-02T03:33:44Z,SPOT_LISTING,AKRO,True,outside_study_window,Binance Will List Akropolis (AKRO) in the Innovation Zone
+1896,2020-11-03T04:26:06Z,FUTURES,BN,True,outside_study_window,Binance Futures Will Launch BNBUSD and DOTUSD Quarterly 1225 & 0326 Coin-Margined Contracts With Up to 75x Leverage
+1901,2020-11-03T09:13:07Z,SPOT_LISTING,KP3R,True,outside_study_window,Binance Will List Keep3rV1 (KP3R) in the Innovation Zone
+1920,2020-11-09T10:00:20Z,SPOT_LISTING,RENBTC,True,outside_study_window,Binance Lists renBTC (RENBTC)
+1925,2020-11-10T06:00:18Z,SPOT_LISTING,SLP,True,outside_study_window,Binance Will List Axie Infinity's Small Love Potion (SLP) in the Innovation Zone
+1945,2020-11-16T03:08:07Z,SPOT_LISTING,CVP,True,outside_study_window,Binance Will List PowerPool (CVP) in the Innovation Zone
+1956,2020-11-17T09:23:14Z,SPOT_LISTING,FOR,False,outside_study_window,Binance Will List The Force Protocol (FOR) in the Innovation Zone
+1960,2020-11-18T05:00:44Z,SPOT_LISTING,FRONT,True,outside_study_window,Binance Will List Frontier (FRONT) in the Innovation Zone
+1966,2020-11-19T05:46:26Z,SPOT_LISTING,ROSE,True,outside_study_window,"Binance Lists Oasis Network (ROSE), Deposits Are Now Open"
+1985,2020-11-25T02:38:56Z,FUTURES,BCH,True,outside_study_window,"Binance Futures Will Relaunch BCHUSD Coin-Margined Perpetual Contracts With Up to 75x Leverage, and Will Adjust the Maximum Leverage for the BCHUSDT Perpetual Contract to 75x"
+1989,2020-11-25T06:30:16Z,SPOT_LISTING,HEGIC,True,outside_study_window,Binance Will List Hegic (HEGIC) in the Innovation Zone
+1995,2020-11-26T04:00:20Z,SPOT_LISTING,PROM,True,outside_study_window,Binance Will List Prometeus (PROM) in the Innovation Zone
+2011,2020-11-30T09:00:21Z,SPOT_LISTING,SKL,True,outside_study_window,Binance Will List SKALE Network (SKL)
+2031,2020-12-04T08:00:17Z,SPOT_LISTING,SUSD,True,outside_study_window,Binance Will List sUSD (SUSD) in the Innovation Zone
+2036,2020-12-05T02:00:21Z,SPOT_LISTING,COVER,True,outside_study_window,Binance Will List COVER Protocol (COVER) in the Innovation Zone
+2042,2020-12-08T02:40:49Z,SPOT_LISTING,GHST,True,outside_study_window,Binance Will List Aavegotchi (GHST) in the Innovation Zone
+2056,2020-12-11T06:56:27Z,SPOT_LISTING,DF,True,outside_study_window,Binance Will List dForce (DF) in the Innovation Zone
+2077,2020-12-17T17:48:50Z,SPOT_LISTING,GRT,True,outside_study_window,"Binance Will List The Graph (GRT), Deposits Are Now Open"
+2113,2020-12-25T03:17:59Z,SPOT_LISTING,1INCH,True,outside_study_window,"Binance Will List 1inch (1INCH) in the Innovation Zone, Deposits Are Now Open"
+2151,2021-01-05T03:36:43Z,SPOT_LISTING,CELO,True,outside_study_window,Binance Will List Celo (CELO)
+2152,2021-01-05T05:56:37Z,FUTURES,BTC,True,outside_study_window,Binance Futures Will Launch BTCBUSD Monthly and Bi-Monthly Delivery Contracts with Up to 125X Leverage
+2162,2021-01-07T05:00:25Z,SPOT_LISTING,RIF,True,outside_study_window,Binance Will List RSK Infrastructure Framework (RIF)
+2174,2021-01-11T04:59:05Z,FUTURES,BTC,False,outside_study_window,Binance Futures Launches BTCBUSD Perpetual Contracts
+2193,2021-01-19T04:00:49Z,SPOT_LISTING,TRU,True,outside_study_window,Binance Will List TrueFi (TRU) in the Innovation Zone
+2207,2021-01-21T06:00:35Z,SPOT_LISTING,DEXE,True,outside_study_window,Binance Will List DeXe (DEXE) in the Innovation Zone
+2223,2021-01-26T07:00:35Z,SPOT_LISTING,CKB,True,outside_study_window,Binance Will List Nervos Network (CKB)
+2231,2021-01-27T05:00:28Z,SPOT_LISTING,TWT,True,outside_study_window,Binance Will List Trust Wallet Token (TWT) in the Innovation Zone
+2267,2021-02-03T05:00:24Z,SPOT_LISTING,PROS,True,outside_study_window,Binance Will List Prosper (PROS) in the Innovation Zone
+2275,2021-02-04T03:49:05Z,SPOT_LISTING,VAI,True,outside_study_window,Binance Will List Vai (VAI) in the Innovation Zone
+2323,2021-02-18T05:50:30Z,SPOT_LISTING,FXS,True,outside_study_window,Binance Will List Frax Share (FXS) in the Innovation Zone
+2346,2021-02-23T05:30:28Z,SPOT_LISTING,UFT,True,outside_study_window,Binance Will List UniLend (UFT) in the Innovation Zone
+2354,2021-02-24T04:01:34Z,SPOT_LISTING,ACM,True,outside_study_window,Binance Will List AC Milan Fan Token (ACM). Purchase ACM Tokens with BNB at a 25% Discount Prior to Trading Using the Launchpad Subscription Format!
+2364,2021-02-25T05:30:35Z,SPOT_LISTING,PHA,True,outside_study_window,Binance Will List Phala Network (PHA) in the Innovation Zone
+2368,2021-02-26T05:27:11Z,SPOT_LISTING,TVK,True,outside_study_window,Binance Will List Terra Virtua (TVK) in the Innovation Zone
+2383,2021-03-02T05:00:29Z,SPOT_LISTING,BADGER,True,outside_study_window,Binance Will List Badger DAO (BADGER) in the Innovation Zone
+2389,2021-03-03T05:00:24Z,SPOT_LISTING,FIS,True,outside_study_window,Binance Will List Stafi (FIS) in the Innovation Zone
+2406,2021-03-08T06:00:36Z,SPOT_LISTING,OM,True,outside_study_window,Binance Will List MANTRA DAO (OM) in the Innovation Zone
+2409,2021-03-09T05:00:27Z,SPOT_LISTING,POND,True,outside_study_window,Binance Will List Marlin (POND) in the Innovation Zone
+2414,2021-03-10T04:00:30Z,SPOT_LISTING,DEGO,True,outside_study_window,Binance Will List Dego Finance (DEGO) in the Innovation Zone. Purchase DEGO Tokens with BNB at a 40% Discount Prior to Trading Using the Launchpad Subscription Format!
+2444,2021-03-16T05:30:35Z,SPOT_LISTING,BIFI,True,outside_study_window,Binance Will List Beefy.Finance (BIFI) in the Innovation Zone
+2453,2021-03-18T04:00:26Z,SPOT_LISTING,LINA,True,outside_study_window,Binance Will List Linear (LINA) in the Innovation Zone. Purchase LINA Tokens with BNB at a 30% Discount Prior to Trading Using the Launchpad Subscription Format!
+2464,2021-03-19T04:54:25Z,SPOT_LISTING,PERP,True,outside_study_window,Binance Will List Perpetual Protocol (PERP) in the Innovation Zone
+2473,2021-03-22T05:56:41Z,SPOT_LISTING,RAMP,True,outside_study_window,Binance Will List RAMP (RAMP) in the Innovation Zone
+2489,2021-03-25T07:24:10Z,SPOT_LISTING,SUPER,True,outside_study_window,Binance Will List SuperFarm (SUPER) in the Innovation Zone
+2498,2021-03-29T06:54:20Z,SPOT_LISTING,CFX,True,outside_study_window,Binance Will List Conflux Network (CFX)
+2528,2021-04-02T05:00:53Z,SPOT_LISTING,EPS,True,outside_study_window,Binance Will List Ellipsis (EPS) and Auto (AUTO) in the Innovation Zone
+2528,2021-04-02T05:00:53Z,SPOT_LISTING,AUTO,True,outside_study_window,Binance Will List Ellipsis (EPS) and Auto (AUTO) in the Innovation Zone
+2597,2021-04-19T08:42:24Z,SPOT_LISTING,MIR,True,outside_study_window,Binance Will List Mirror Protocol (MIR) in the Innovation Zone
+2606,2021-04-21T04:00:34Z,SPOT_LISTING,BAR,True,outside_study_window,Binance Will List FC Barcelona Fan Token (BAR) in the Innovation Zone. Purchase BAR Tokens with BNB at a 30% Discount Prior to Trading Using the Launchpad Subscription Format!
+2622,2021-04-23T06:05:08Z,SPOT_LISTING,FORTH,True,outside_study_window,Binance Will List Ampleforth Governance Token (FORTH)
+2682,2021-05-10T07:45:02Z,SPOT_LISTING,SHIB,True,outside_study_window,Binance Will List SHIBA INU (SHIB) in the Innovation Zone
+2688,2021-05-10T13:53:26Z,SPOT_LISTING,ICP,True,outside_study_window,Binance Will List Internet Computer (ICP)
+2714,2021-05-14T04:37:23Z,SPOT_LISTING,AR,True,outside_study_window,Binance Will List Arweave (AR)
+2730,2021-05-19T03:58:23Z,SPOT_LISTING,POLS,True,outside_study_window,Binance Will List Polkastarter (POLS) in the Innovation Zone
+2748,2021-05-24T05:55:20Z,SPOT_LISTING,MDX,True,outside_study_window,Binance Will List Mdex (MDX) in the Innovation Zone
+2750,2021-05-25T03:10:36Z,SPOT_LISTING,MASK,True,outside_study_window,Binance Will List Mask Network (MASK)
+2766,2021-05-28T02:13:19Z,SPOT_LISTING,LPT,True,outside_study_window,Binance Will List Livepeer (LPT)
+2798,2021-06-04T02:27:36Z,SPOT_LISTING,NU,True,outside_study_window,Binance Will List NuCypher (NU)
+2807,2021-06-07T06:22:12Z,FUTURES,BTC,False,outside_study_window,Trading Fee Discount for USDⓈ-M BTCBUSD Perpetual Contracts
+2822,2021-06-10T06:36:02Z,SPOT_LISTING,GTC,True,outside_study_window,Binance Will List Gitcoin (GTC)
+2831,2021-06-11T02:32:32Z,SPOT_LISTING,TORN,True,outside_study_window,Binance Will List Tornado Cash (TORN)
+2839,2021-06-15T02:46:56Z,FUTURES,ETH,True,outside_study_window,Binance Futures Will Launch ETHBUSD Perpetual Contracts with Up to 50X Leverage
+2850,2021-06-17T02:35:48Z,SPOT_LISTING,KEEP,True,outside_study_window,Binance Will List Keep Network (KEEP)
+2866,2021-06-22T02:38:43Z,SPOT_LISTING,ERN,True,outside_study_window,Binance Will List Ethernity Chain (ERN) in the Innovation Zone
+2881,2021-06-24T03:43:06Z,SPOT_LISTING,KLAY,True,outside_study_window,Binance Will List Klaytn (KLAY)
+2914,2021-07-05T02:10:13Z,SPOT_LISTING,BOND,True,outside_study_window,Binance Will List BarnBridge (BOND) and Enzyme (MLN)
+2914,2021-07-05T02:10:13Z,SPOT_LISTING,MLN,True,outside_study_window,Binance Will List BarnBridge (BOND) and Enzyme (MLN)
+2974,2021-07-23T04:01:59Z,SPOT_LISTING,QUICK,True,outside_study_window,Binance Will List QuickSwap (QUICK) in the Innovation Zone
+3006,2021-07-29T02:03:20Z,SPOT_LISTING,CLV,True,outside_study_window,Binance Will List Clover Finance (CLV) and Quant (QNT)
+3006,2021-07-29T02:03:20Z,SPOT_LISTING,QNT,True,outside_study_window,Binance Will List Clover Finance (CLV) and Quant (QNT)
+3014,2021-07-30T07:02:22Z,SPOT_LISTING,FLOW,True,outside_study_window,Binance Will List Flow (FLOW)
+3044,2021-08-10T01:57:05Z,SPOT_LISTING,MINA,True,outside_study_window,Binance Will List Mina (MINA) and Raydium (RAY) in the Innovation Zone
+3044,2021-08-10T01:57:05Z,SPOT_LISTING,RAY,True,outside_study_window,Binance Will List Mina (MINA) and Raydium (RAY) in the Innovation Zone
+3048,2021-08-11T03:32:20Z,SPOT_LISTING,ALPACA,True,outside_study_window,Binance Will List Alpaca Finance (ALPACA) and Harvest Finance (FARM) in the Innovation Zone
+3048,2021-08-11T03:32:20Z,SPOT_LISTING,FARM,True,outside_study_window,Binance Will List Alpaca Finance (ALPACA) and Harvest Finance (FARM) in the Innovation Zone
+3087,2021-08-19T03:00:32Z,SPOT_LISTING,MBOX,True,outside_study_window,Binance Will List MOBOX (MBOX)
+3102,2021-08-20T11:05:26Z,MARGIN,ALPACA,True,outside_study_window,"Binance Adds ALPACA, MINA, QUICK & RAY on Isolated Margin, Trade to Win Interest Free Vouchers and Special Merch"
+3102,2021-08-20T11:05:26Z,MARGIN,MINA,True,outside_study_window,"Binance Adds ALPACA, MINA, QUICK & RAY on Isolated Margin, Trade to Win Interest Free Vouchers and Special Merch"
+3102,2021-08-20T11:05:26Z,MARGIN,QUICK,True,outside_study_window,"Binance Adds ALPACA, MINA, QUICK & RAY on Isolated Margin, Trade to Win Interest Free Vouchers and Special Merch"
+3102,2021-08-20T11:05:26Z,MARGIN,RAY,True,outside_study_window,"Binance Adds ALPACA, MINA, QUICK & RAY on Isolated Margin, Trade to Win Interest Free Vouchers and Special Merch"
+3104,2021-08-23T02:31:39Z,SPOT_LISTING,WAXP,True,outside_study_window,Binance Will List WAX (WAXP)
+3111,2021-08-24T02:00:15Z,SPOT_LISTING,TRIBE,True,outside_study_window,Binance Will List Tribe (TRIBE)
+3132,2021-08-30T02:03:52Z,SPOT_LISTING,GNO,True,outside_study_window,Binance Will List Gnosis (GNO)
+3152,2021-09-02T09:21:04Z,MARGIN,FARM,True,outside_study_window,"Binance Adds FARM, MBOX & TRIBE on Isolated Margin"
+3152,2021-09-02T09:21:04Z,MARGIN,MBOX,True,outside_study_window,"Binance Adds FARM, MBOX & TRIBE on Isolated Margin"
+3152,2021-09-02T09:21:04Z,MARGIN,TRIBE,True,outside_study_window,"Binance Adds FARM, MBOX & TRIBE on Isolated Margin"
+3177,2021-09-08T15:00:59Z,SPOT_LISTING,DYDX,True,outside_study_window,Binance Will List dYdX (DYDX) in the Innovation Zone
+3192,2021-09-13T02:01:39Z,SPOT_LISTING,GALA,True,outside_study_window,Binance Will List Gala (GALA)
+3215,2021-09-17T09:54:10Z,MARGIN,GALA,True,outside_study_window,"Binance Adds GALA & XEC on Isolated Margin, BUSD Annual Interest Rate Starts at 6.20%!"
+3215,2021-09-17T09:54:10Z,MARGIN,XEC,True,outside_study_window,"Binance Adds GALA & XEC on Isolated Margin, BUSD Annual Interest Rate Starts at 6.20%!"
+3224,2021-09-22T03:28:25Z,SPOT_LISTING,ILV,True,outside_study_window,Binance Will List Illuvium (ILV)
+3233,2021-09-24T01:59:37Z,SPOT_LISTING,YGG,True,outside_study_window,Binance Will List Yield Guild Games (YGG)
+3247,2021-09-28T06:23:19Z,MARGIN,ILV,True,outside_study_window,"Binance Adds ILV & YGG on Isolated Margin, BUSD Annual Interest Rate Starts at 6.20%!"
+3247,2021-09-28T06:23:19Z,MARGIN,YGG,True,outside_study_window,"Binance Adds ILV & YGG on Isolated Margin, BUSD Annual Interest Rate Starts at 6.20%!"
+3257,2021-09-30T02:33:04Z,SPOT_LISTING,FIDA,True,outside_study_window,Binance Will List Bonfida (FIDA)
+3270,2021-10-05T02:39:36Z,SPOT_LISTING,AGLD,True,outside_study_window,Binance Will List Adventure Gold (AGLD) in the Innovation Zone
+3276,2021-10-07T03:25:47Z,SPOT_LISTING,RAD,True,outside_study_window,Binance Will List Radicle (RAD)
+3283,2021-10-11T02:05:29Z,SPOT_LISTING,RARE,True,outside_study_window,Binance Will List SuperRare (RARE)
+3297,2021-10-13T09:28:30Z,MARGIN,AGLD,True,outside_study_window,"Binance Adds AGLD & IDEX on Isolated Margin, BUSD Annual Interest Rate Starts at 6.20%!"
+3297,2021-10-13T09:28:30Z,MARGIN,IDEX,True,outside_study_window,"Binance Adds AGLD & IDEX on Isolated Margin, BUSD Annual Interest Rate Starts at 6.20%!"
+3324,2021-10-20T09:07:03Z,MARGIN,RAD,True,outside_study_window,"Binance Adds RAD & RARE on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3324,2021-10-20T09:07:03Z,MARGIN,RARE,True,outside_study_window,"Binance Adds RAD & RARE on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3336,2021-10-22T02:45:03Z,SPOT_LISTING,CHESS,True,outside_study_window,Binance Will List Tranchess (CHESS) in the Innovation Zone
+3361,2021-10-28T07:30:48Z,MARGIN,CHESS,True,outside_study_window,"Binance Adds CHESS on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3392,2021-11-04T06:57:04Z,SPOT_LISTING,BNX,True,outside_study_window,Binance Will List BinaryX (BNX) in the Innovation Zone
+3398,2021-11-04T11:59:52Z,MARGIN,DOGE,True,outside_study_window,"Binance Adds DOGE/BUSD Cross Margin & SHIB/DOGE Isolated Margin Pairs, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3399,2021-11-05T02:10:39Z,SPOT_LISTING,RGT,True,outside_study_window,Binance Will List Rari Governance Token (RGT)
+3407,2021-11-05T11:08:23Z,MARGIN,BETA,True,outside_study_window,"Binance Adds BETA & BNX on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3407,2021-11-05T11:08:23Z,MARGIN,BNX,True,outside_study_window,"Binance Adds BETA & BNX on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3408,2021-11-08T02:00:27Z,SPOT_LISTING,MOVR,True,outside_study_window,Binance Will List Moonriver (MOVR)
+3420,2021-11-10T02:04:11Z,SPOT_LISTING,CITY,True,outside_study_window,Binance Will List Manchester City Fan Token (CITY)
+3421,2021-11-10T03:13:16Z,SPOT_LISTING,ENS,True,outside_study_window,Binance Will List Ethereum Name Service (ENS)
+3435,2021-11-11T08:01:32Z,MARGIN,AXS,True,outside_study_window,"Binance Adds AXS, LRC, LUNA, MANA, SAND on Cross Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3435,2021-11-11T08:01:32Z,MARGIN,LRC,True,outside_study_window,"Binance Adds AXS, LRC, LUNA, MANA, SAND on Cross Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3435,2021-11-11T08:01:32Z,MARGIN,LUNA,True,outside_study_window,"Binance Adds AXS, LRC, LUNA, MANA, SAND on Cross Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3435,2021-11-11T08:01:32Z,MARGIN,MANA,True,outside_study_window,"Binance Adds AXS, LRC, LUNA, MANA, SAND on Cross Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3435,2021-11-11T08:01:32Z,MARGIN,SAND,True,outside_study_window,"Binance Adds AXS, LRC, LUNA, MANA, SAND on Cross Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3446,2021-11-15T02:00:14Z,SPOT_LISTING,QI,True,outside_study_window,Binance Will List BENQI (QI)
+3476,2021-11-22T08:02:51Z,SPOT_LISTING,JASMY,True,outside_study_window,Binance Will List JasmyCoin (JASMY)
+3483,2021-11-23T02:00:24Z,SPOT_LISTING,AMP,True,outside_study_window,Binance Will List Amp (AMP) and PlayDapp (PLA)
+3483,2021-11-23T02:00:24Z,SPOT_LISTING,PLA,True,outside_study_window,Binance Will List Amp (AMP) and PlayDapp (PLA)
+3491,2021-11-24T07:59:23Z,MARGIN,ALICE,True,outside_study_window,"Binance Adds ALICE, BAKE, CHESS, C98, FLOW, GALA, ICP, TLM on Cross Margin and MOVR, QI, RGT on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3491,2021-11-24T07:59:23Z,MARGIN,BAKE,True,outside_study_window,"Binance Adds ALICE, BAKE, CHESS, C98, FLOW, GALA, ICP, TLM on Cross Margin and MOVR, QI, RGT on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3491,2021-11-24T07:59:23Z,MARGIN,CHESS,False,outside_study_window,"Binance Adds ALICE, BAKE, CHESS, C98, FLOW, GALA, ICP, TLM on Cross Margin and MOVR, QI, RGT on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3491,2021-11-24T07:59:23Z,MARGIN,C98,True,outside_study_window,"Binance Adds ALICE, BAKE, CHESS, C98, FLOW, GALA, ICP, TLM on Cross Margin and MOVR, QI, RGT on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3491,2021-11-24T07:59:23Z,MARGIN,FLOW,True,outside_study_window,"Binance Adds ALICE, BAKE, CHESS, C98, FLOW, GALA, ICP, TLM on Cross Margin and MOVR, QI, RGT on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3491,2021-11-24T07:59:23Z,MARGIN,GALA,False,outside_study_window,"Binance Adds ALICE, BAKE, CHESS, C98, FLOW, GALA, ICP, TLM on Cross Margin and MOVR, QI, RGT on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3491,2021-11-24T07:59:23Z,MARGIN,ICP,True,outside_study_window,"Binance Adds ALICE, BAKE, CHESS, C98, FLOW, GALA, ICP, TLM on Cross Margin and MOVR, QI, RGT on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3491,2021-11-24T07:59:23Z,MARGIN,TLM,True,outside_study_window,"Binance Adds ALICE, BAKE, CHESS, C98, FLOW, GALA, ICP, TLM on Cross Margin and MOVR, QI, RGT on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3497,2021-11-26T03:46:11Z,SPOT_LISTING,PYR,True,outside_study_window,Binance Will List Vulcan Forged PYR (PYR)
+3504,2021-11-27T06:23:06Z,SPOT_LISTING,RNDR,True,outside_study_window,Binance Will List Render (RNDR)
+3510,2021-11-30T02:00:19Z,SPOT_LISTING,ALCX,True,outside_study_window,Binance Will List Alchemix (ALCX)
+3520,2021-12-02T04:05:30Z,SPOT_LISTING,MC,True,outside_study_window,Binance Will List Merit Circle (MC)
+3533,2021-12-03T07:09:55Z,MARGIN,ANKR,True,outside_study_window,"Binance Adds ANKR, DAR, ENJ, HIVE, ROSE, STPT on Cross Margin and AMP, DAR, RNDR on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3533,2021-12-03T07:09:55Z,MARGIN,DAR,True,outside_study_window,"Binance Adds ANKR, DAR, ENJ, HIVE, ROSE, STPT on Cross Margin and AMP, DAR, RNDR on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3533,2021-12-03T07:09:55Z,MARGIN,ENJ,True,outside_study_window,"Binance Adds ANKR, DAR, ENJ, HIVE, ROSE, STPT on Cross Margin and AMP, DAR, RNDR on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3533,2021-12-03T07:09:55Z,MARGIN,HIVE,True,outside_study_window,"Binance Adds ANKR, DAR, ENJ, HIVE, ROSE, STPT on Cross Margin and AMP, DAR, RNDR on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3533,2021-12-03T07:09:55Z,MARGIN,ROSE,True,outside_study_window,"Binance Adds ANKR, DAR, ENJ, HIVE, ROSE, STPT on Cross Margin and AMP, DAR, RNDR on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3533,2021-12-03T07:09:55Z,MARGIN,STPT,True,outside_study_window,"Binance Adds ANKR, DAR, ENJ, HIVE, ROSE, STPT on Cross Margin and AMP, DAR, RNDR on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3535,2021-12-04T02:03:05Z,SPOT_LISTING,ANY,True,outside_study_window,Binance Will List Anyswap (ANY)
+3551,2021-12-09T01:57:47Z,SPOT_LISTING,BICO,True,outside_study_window,Binance Will List Biconomy (BICO)
+3556,2021-12-09T08:34:29Z,MARGIN,CHR,True,outside_study_window,"Binance Adds CHR, IDEX, MBOX, ONE, POLS, SUPER on Cross Margin and ANY, JASMY, KP3R, PLA, POWR, PYR, VGX on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3556,2021-12-09T08:34:29Z,MARGIN,IDEX,False,outside_study_window,"Binance Adds CHR, IDEX, MBOX, ONE, POLS, SUPER on Cross Margin and ANY, JASMY, KP3R, PLA, POWR, PYR, VGX on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3556,2021-12-09T08:34:29Z,MARGIN,MBOX,False,outside_study_window,"Binance Adds CHR, IDEX, MBOX, ONE, POLS, SUPER on Cross Margin and ANY, JASMY, KP3R, PLA, POWR, PYR, VGX on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3556,2021-12-09T08:34:29Z,MARGIN,ONE,True,outside_study_window,"Binance Adds CHR, IDEX, MBOX, ONE, POLS, SUPER on Cross Margin and ANY, JASMY, KP3R, PLA, POWR, PYR, VGX on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3556,2021-12-09T08:34:29Z,MARGIN,POLS,True,outside_study_window,"Binance Adds CHR, IDEX, MBOX, ONE, POLS, SUPER on Cross Margin and ANY, JASMY, KP3R, PLA, POWR, PYR, VGX on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3556,2021-12-09T08:34:29Z,MARGIN,SUPER,True,outside_study_window,"Binance Adds CHR, IDEX, MBOX, ONE, POLS, SUPER on Cross Margin and ANY, JASMY, KP3R, PLA, POWR, PYR, VGX on Isolated Margin, Stablecoins Annual Interest Rate Starts at 6.20%!"
+3558,2021-12-10T02:00:58Z,SPOT_LISTING,FLUX,True,outside_study_window,Binance Will List Flux (FLUX)
+3589,2021-12-17T01:58:56Z,SPOT_LISTING,HIGH,True,outside_study_window,Binance Will List Highstreet (HIGH)
+3600,2021-12-20T03:42:00Z,MARGIN,ANT,True,outside_study_window,"Binance Adds ANT, CLV, MDT, MIR, NEAR & WAXP on Cross Margin and ALCX, BICO & ELF on Isolated Margin"
+3600,2021-12-20T03:42:00Z,MARGIN,CLV,True,outside_study_window,"Binance Adds ANT, CLV, MDT, MIR, NEAR & WAXP on Cross Margin and ALCX, BICO & ELF on Isolated Margin"
+3600,2021-12-20T03:42:00Z,MARGIN,MDT,True,outside_study_window,"Binance Adds ANT, CLV, MDT, MIR, NEAR & WAXP on Cross Margin and ALCX, BICO & ELF on Isolated Margin"
+3600,2021-12-20T03:42:00Z,MARGIN,MIR,True,outside_study_window,"Binance Adds ANT, CLV, MDT, MIR, NEAR & WAXP on Cross Margin and ALCX, BICO & ELF on Isolated Margin"
+3600,2021-12-20T03:42:00Z,MARGIN,NEAR,True,outside_study_window,"Binance Adds ANT, CLV, MDT, MIR, NEAR & WAXP on Cross Margin and ALCX, BICO & ELF on Isolated Margin"
+3600,2021-12-20T03:42:00Z,MARGIN,WAXP,True,outside_study_window,"Binance Adds ANT, CLV, MDT, MIR, NEAR & WAXP on Cross Margin and ALCX, BICO & ELF on Isolated Margin"
+3618,2021-12-23T02:06:20Z,SPOT_LISTING,CVX,True,outside_study_window,Binance Will List Convex Finance (CVX) and ConstitutionDAO (PEOPLE) in the Innovation Zone
+3618,2021-12-23T02:06:20Z,SPOT_LISTING,PEOPLE,True,outside_study_window,Binance Will List Convex Finance (CVX) and ConstitutionDAO (PEOPLE) in the Innovation Zone
+3626,2021-12-24T02:01:27Z,SPOT_LISTING,SPELL,True,outside_study_window,Binance Will List Spell Token (SPELL) and TerraUSD (UST)
+3626,2021-12-24T02:01:27Z,SPOT_LISTING,UST,True,outside_study_window,Binance Will List Spell Token (SPELL) and TerraUSD (UST)
+3633,2021-12-24T09:56:37Z,MARGIN,BNX,False,outside_study_window,"Binance Adds BNX, KEEP, KLAY, MINA, TRIBE on Cross Margin and FLUX, PEOPLE, REQ, SUN, VOXEL on Isolated Margin"
+3633,2021-12-24T09:56:37Z,MARGIN,KEEP,True,outside_study_window,"Binance Adds BNX, KEEP, KLAY, MINA, TRIBE on Cross Margin and FLUX, PEOPLE, REQ, SUN, VOXEL on Isolated Margin"
+3633,2021-12-24T09:56:37Z,MARGIN,KLAY,True,outside_study_window,"Binance Adds BNX, KEEP, KLAY, MINA, TRIBE on Cross Margin and FLUX, PEOPLE, REQ, SUN, VOXEL on Isolated Margin"
+3633,2021-12-24T09:56:37Z,MARGIN,MINA,False,outside_study_window,"Binance Adds BNX, KEEP, KLAY, MINA, TRIBE on Cross Margin and FLUX, PEOPLE, REQ, SUN, VOXEL on Isolated Margin"
+3633,2021-12-24T09:56:37Z,MARGIN,TRIBE,False,outside_study_window,"Binance Adds BNX, KEEP, KLAY, MINA, TRIBE on Cross Margin and FLUX, PEOPLE, REQ, SUN, VOXEL on Isolated Margin"
+3639,2021-12-28T05:00:23Z,SPOT_LISTING,JOE,True,outside_study_window,Binance Will List JOE (JOE)
+3653,2021-12-31T09:14:01Z,MARGIN,AGLD,False,outside_study_window,"Binance Adds AGLD, AUDIO, BICO, GTC, JASMY, LPT, QUICK, RNDR on Cross Margin and HIGH, MC, OOKI, SPELL on Isolated Margin"
+3653,2021-12-31T09:14:01Z,MARGIN,AUDIO,True,outside_study_window,"Binance Adds AGLD, AUDIO, BICO, GTC, JASMY, LPT, QUICK, RNDR on Cross Margin and HIGH, MC, OOKI, SPELL on Isolated Margin"
+3653,2021-12-31T09:14:01Z,MARGIN,BICO,True,outside_study_window,"Binance Adds AGLD, AUDIO, BICO, GTC, JASMY, LPT, QUICK, RNDR on Cross Margin and HIGH, MC, OOKI, SPELL on Isolated Margin"
+3653,2021-12-31T09:14:01Z,MARGIN,GTC,True,outside_study_window,"Binance Adds AGLD, AUDIO, BICO, GTC, JASMY, LPT, QUICK, RNDR on Cross Margin and HIGH, MC, OOKI, SPELL on Isolated Margin"
+3653,2021-12-31T09:14:01Z,MARGIN,JASMY,True,outside_study_window,"Binance Adds AGLD, AUDIO, BICO, GTC, JASMY, LPT, QUICK, RNDR on Cross Margin and HIGH, MC, OOKI, SPELL on Isolated Margin"
+3653,2021-12-31T09:14:01Z,MARGIN,LPT,True,outside_study_window,"Binance Adds AGLD, AUDIO, BICO, GTC, JASMY, LPT, QUICK, RNDR on Cross Margin and HIGH, MC, OOKI, SPELL on Isolated Margin"
+3653,2021-12-31T09:14:01Z,MARGIN,QUICK,False,outside_study_window,"Binance Adds AGLD, AUDIO, BICO, GTC, JASMY, LPT, QUICK, RNDR on Cross Margin and HIGH, MC, OOKI, SPELL on Isolated Margin"
+3653,2021-12-31T09:14:01Z,MARGIN,RNDR,True,outside_study_window,"Binance Adds AGLD, AUDIO, BICO, GTC, JASMY, LPT, QUICK, RNDR on Cross Margin and HIGH, MC, OOKI, SPELL on Isolated Margin"
+3671,2022-01-07T11:37:33Z,MARGIN,CTXC,True,,"Binance Adds CTXC, DUSK, GXS, HOT, LINA, SFP on Cross Margin and AUTO, CTXC, CVP, CVX, LSK, VIDT on Isolated Margin"
+3671,2022-01-07T11:37:33Z,MARGIN,DUSK,True,,"Binance Adds CTXC, DUSK, GXS, HOT, LINA, SFP on Cross Margin and AUTO, CTXC, CVP, CVX, LSK, VIDT on Isolated Margin"
+3671,2022-01-07T11:37:33Z,MARGIN,GXS,True,,"Binance Adds CTXC, DUSK, GXS, HOT, LINA, SFP on Cross Margin and AUTO, CTXC, CVP, CVX, LSK, VIDT on Isolated Margin"
+3671,2022-01-07T11:37:33Z,MARGIN,HOT,True,,"Binance Adds CTXC, DUSK, GXS, HOT, LINA, SFP on Cross Margin and AUTO, CTXC, CVP, CVX, LSK, VIDT on Isolated Margin"
+3671,2022-01-07T11:37:33Z,MARGIN,LINA,True,,"Binance Adds CTXC, DUSK, GXS, HOT, LINA, SFP on Cross Margin and AUTO, CTXC, CVP, CVX, LSK, VIDT on Isolated Margin"
+3671,2022-01-07T11:37:33Z,MARGIN,SFP,True,,"Binance Adds CTXC, DUSK, GXS, HOT, LINA, SFP on Cross Margin and AUTO, CTXC, CVP, CVX, LSK, VIDT on Isolated Margin"
+3673,2022-01-10T06:00:13Z,SPOT_LISTING,ACH,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Alchemy Pay (ACH) and Immutable X (IMX)
+3673,2022-01-10T06:00:13Z,SPOT_LISTING,IMX,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Alchemy Pay (ACH) and Immutable X (IMX)
+3676,2022-01-11T06:45:15Z,SPOT_LISTING,GLMR,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Glimmer (GLMR)
+3719,2022-01-21T04:07:07Z,MARGIN,BTC,True,,"Binance Adds CELO, COTI, FLUX, HBAR, ICX, POND, YGG on Cross Margin and BTC/USDC, CELO/BUSD, ETH/USDC, FTM/ETH, LINK/ETH, LUNA/ETH, POWR/ETH, SAND/ETH, SOL/ETH, SYS/USDT, XMR/ETH on Isolated Margin"
+3719,2022-01-21T04:07:07Z,MARGIN,CELO,True,,"Binance Adds CELO, COTI, FLUX, HBAR, ICX, POND, YGG on Cross Margin and BTC/USDC, CELO/BUSD, ETH/USDC, FTM/ETH, LINK/ETH, LUNA/ETH, POWR/ETH, SAND/ETH, SOL/ETH, SYS/USDT, XMR/ETH on Isolated Margin"
+3719,2022-01-21T04:07:07Z,MARGIN,ETH,True,,"Binance Adds CELO, COTI, FLUX, HBAR, ICX, POND, YGG on Cross Margin and BTC/USDC, CELO/BUSD, ETH/USDC, FTM/ETH, LINK/ETH, LUNA/ETH, POWR/ETH, SAND/ETH, SOL/ETH, SYS/USDT, XMR/ETH on Isolated Margin"
+3719,2022-01-21T04:07:07Z,MARGIN,FTM,True,,"Binance Adds CELO, COTI, FLUX, HBAR, ICX, POND, YGG on Cross Margin and BTC/USDC, CELO/BUSD, ETH/USDC, FTM/ETH, LINK/ETH, LUNA/ETH, POWR/ETH, SAND/ETH, SOL/ETH, SYS/USDT, XMR/ETH on Isolated Margin"
+3719,2022-01-21T04:07:07Z,MARGIN,LINK,True,,"Binance Adds CELO, COTI, FLUX, HBAR, ICX, POND, YGG on Cross Margin and BTC/USDC, CELO/BUSD, ETH/USDC, FTM/ETH, LINK/ETH, LUNA/ETH, POWR/ETH, SAND/ETH, SOL/ETH, SYS/USDT, XMR/ETH on Isolated Margin"
+3719,2022-01-21T04:07:07Z,MARGIN,LUNA,False,repeat_mention_of_kind,"Binance Adds CELO, COTI, FLUX, HBAR, ICX, POND, YGG on Cross Margin and BTC/USDC, CELO/BUSD, ETH/USDC, FTM/ETH, LINK/ETH, LUNA/ETH, POWR/ETH, SAND/ETH, SOL/ETH, SYS/USDT, XMR/ETH on Isolated Margin"
+3719,2022-01-21T04:07:07Z,MARGIN,POWR,True,,"Binance Adds CELO, COTI, FLUX, HBAR, ICX, POND, YGG on Cross Margin and BTC/USDC, CELO/BUSD, ETH/USDC, FTM/ETH, LINK/ETH, LUNA/ETH, POWR/ETH, SAND/ETH, SOL/ETH, SYS/USDT, XMR/ETH on Isolated Margin"
+3719,2022-01-21T04:07:07Z,MARGIN,SAND,False,repeat_mention_of_kind,"Binance Adds CELO, COTI, FLUX, HBAR, ICX, POND, YGG on Cross Margin and BTC/USDC, CELO/BUSD, ETH/USDC, FTM/ETH, LINK/ETH, LUNA/ETH, POWR/ETH, SAND/ETH, SOL/ETH, SYS/USDT, XMR/ETH on Isolated Margin"
+3719,2022-01-21T04:07:07Z,MARGIN,SOL,True,,"Binance Adds CELO, COTI, FLUX, HBAR, ICX, POND, YGG on Cross Margin and BTC/USDC, CELO/BUSD, ETH/USDC, FTM/ETH, LINK/ETH, LUNA/ETH, POWR/ETH, SAND/ETH, SOL/ETH, SYS/USDT, XMR/ETH on Isolated Margin"
+3719,2022-01-21T04:07:07Z,MARGIN,SYS,True,,"Binance Adds CELO, COTI, FLUX, HBAR, ICX, POND, YGG on Cross Margin and BTC/USDC, CELO/BUSD, ETH/USDC, FTM/ETH, LINK/ETH, LUNA/ETH, POWR/ETH, SAND/ETH, SOL/ETH, SYS/USDT, XMR/ETH on Isolated Margin"
+3719,2022-01-21T04:07:07Z,MARGIN,XMR,True,,"Binance Adds CELO, COTI, FLUX, HBAR, ICX, POND, YGG on Cross Margin and BTC/USDC, CELO/BUSD, ETH/USDC, FTM/ETH, LINK/ETH, LUNA/ETH, POWR/ETH, SAND/ETH, SOL/ETH, SYS/USDT, XMR/ETH on Isolated Margin"
+3719,2022-01-21T04:07:07Z,MARGIN,COTI,True,,"Binance Adds CELO, COTI, FLUX, HBAR, ICX, POND, YGG on Cross Margin and BTC/USDC, CELO/BUSD, ETH/USDC, FTM/ETH, LINK/ETH, LUNA/ETH, POWR/ETH, SAND/ETH, SOL/ETH, SYS/USDT, XMR/ETH on Isolated Margin"
+3719,2022-01-21T04:07:07Z,MARGIN,FLUX,True,,"Binance Adds CELO, COTI, FLUX, HBAR, ICX, POND, YGG on Cross Margin and BTC/USDC, CELO/BUSD, ETH/USDC, FTM/ETH, LINK/ETH, LUNA/ETH, POWR/ETH, SAND/ETH, SOL/ETH, SYS/USDT, XMR/ETH on Isolated Margin"
+3719,2022-01-21T04:07:07Z,MARGIN,HBAR,True,,"Binance Adds CELO, COTI, FLUX, HBAR, ICX, POND, YGG on Cross Margin and BTC/USDC, CELO/BUSD, ETH/USDC, FTM/ETH, LINK/ETH, LUNA/ETH, POWR/ETH, SAND/ETH, SOL/ETH, SYS/USDT, XMR/ETH on Isolated Margin"
+3719,2022-01-21T04:07:07Z,MARGIN,ICX,True,,"Binance Adds CELO, COTI, FLUX, HBAR, ICX, POND, YGG on Cross Margin and BTC/USDC, CELO/BUSD, ETH/USDC, FTM/ETH, LINK/ETH, LUNA/ETH, POWR/ETH, SAND/ETH, SOL/ETH, SYS/USDT, XMR/ETH on Isolated Margin"
+3719,2022-01-21T04:07:07Z,MARGIN,POND,True,,"Binance Adds CELO, COTI, FLUX, HBAR, ICX, POND, YGG on Cross Margin and BTC/USDC, CELO/BUSD, ETH/USDC, FTM/ETH, LINK/ETH, LUNA/ETH, POWR/ETH, SAND/ETH, SOL/ETH, SYS/USDT, XMR/ETH on Isolated Margin"
+3719,2022-01-21T04:07:07Z,MARGIN,YGG,False,repeat_mention_of_kind,"Binance Adds CELO, COTI, FLUX, HBAR, ICX, POND, YGG on Cross Margin and BTC/USDC, CELO/BUSD, ETH/USDC, FTM/ETH, LINK/ETH, LUNA/ETH, POWR/ETH, SAND/ETH, SOL/ETH, SYS/USDT, XMR/ETH on Isolated Margin"
+3721,2022-01-21T06:30:17Z,SPOT_LISTING,API3,True,not_on_binance_spot_usdt_before_announcement,Binance Will List API3 (API3)
+3726,2022-01-25T02:05:48Z,SPOT_LISTING,ACA,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Acala (ACA)
+3729,2022-01-25T04:55:06Z,SPOT_LISTING,ANC,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Anchor Protocol (ANC)
+3749,2022-01-28T02:24:06Z,MARGIN,GLMR,True,,"Binance Adds GLMR & SCRT on Isolated Margin, and BETA, DENT, POND, REEF, SLP & VOXEL on Cross Margin"
+3749,2022-01-28T02:24:06Z,MARGIN,SCRT,True,,"Binance Adds GLMR & SCRT on Isolated Margin, and BETA, DENT, POND, REEF, SLP & VOXEL on Cross Margin"
+3764,2022-02-08T02:22:30Z,SPOT_LISTING,WOO,True,not_on_binance_spot_usdt_before_announcement,Binance Will List WOO Network (WOO)
+3785,2022-02-11T05:16:57Z,MARGIN,BLZ,True,,"Binance Adds BLZ, FET, MTL, PEOPLE on Cross Margin and ACA, IMX on Isolated Margin"
+3785,2022-02-11T05:16:57Z,MARGIN,FET,True,,"Binance Adds BLZ, FET, MTL, PEOPLE on Cross Margin and ACA, IMX on Isolated Margin"
+3785,2022-02-11T05:16:57Z,MARGIN,MTL,True,,"Binance Adds BLZ, FET, MTL, PEOPLE on Cross Margin and ACA, IMX on Isolated Margin"
+3785,2022-02-11T05:16:57Z,MARGIN,PEOPLE,True,,"Binance Adds BLZ, FET, MTL, PEOPLE on Cross Margin and ACA, IMX on Isolated Margin"
+3819,2022-02-17T09:04:26Z,MARGIN,PYR,True,,"Binance Adds PYR, QNT, SUN on Cross Margin and BTTC, LOKA on Isolated Margin"
+3819,2022-02-17T09:04:26Z,MARGIN,QNT,True,,"Binance Adds PYR, QNT, SUN on Cross Margin and BTTC, LOKA on Isolated Margin"
+3819,2022-02-17T09:04:26Z,MARGIN,SUN,True,,"Binance Adds PYR, QNT, SUN on Cross Margin and BTTC, LOKA on Isolated Margin"
+3847,2022-02-28T07:26:37Z,SPOT_LISTING,ASTR,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Astar (ASTR) in the Innovation Zone
+3858,2022-03-02T05:48:53Z,MARGIN,HNT,True,,"Binance Adds HNT, KEY, PAXG, RARE, SKL, WAN on Cross Margin and ANC, API3, JOE, WOO on Isolated Margin"
+3858,2022-03-02T05:48:53Z,MARGIN,KEY,True,,"Binance Adds HNT, KEY, PAXG, RARE, SKL, WAN on Cross Margin and ANC, API3, JOE, WOO on Isolated Margin"
+3858,2022-03-02T05:48:53Z,MARGIN,PAXG,True,stablecoin,"Binance Adds HNT, KEY, PAXG, RARE, SKL, WAN on Cross Margin and ANC, API3, JOE, WOO on Isolated Margin"
+3858,2022-03-02T05:48:53Z,MARGIN,RARE,False,repeat_mention_of_kind,"Binance Adds HNT, KEY, PAXG, RARE, SKL, WAN on Cross Margin and ANC, API3, JOE, WOO on Isolated Margin"
+3858,2022-03-02T05:48:53Z,MARGIN,SKL,True,,"Binance Adds HNT, KEY, PAXG, RARE, SKL, WAN on Cross Margin and ANC, API3, JOE, WOO on Isolated Margin"
+3858,2022-03-02T05:48:53Z,MARGIN,WAN,True,,"Binance Adds HNT, KEY, PAXG, RARE, SKL, WAN on Cross Margin and ANC, API3, JOE, WOO on Isolated Margin"
+3894,2022-03-11T05:19:38Z,SPOT_LISTING,KDA,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Kadena (KDA)
+3905,2022-03-15T03:16:29Z,MARGIN,CVC,True,,"Binance Adds CVC, FRONT, QI, RAD, TWT on Cross Margin and BIDR, T on Isolated Margin"
+3905,2022-03-15T03:16:29Z,MARGIN,FRONT,True,,"Binance Adds CVC, FRONT, QI, RAD, TWT on Cross Margin and BIDR, T on Isolated Margin"
+3905,2022-03-15T03:16:29Z,MARGIN,QI,True,,"Binance Adds CVC, FRONT, QI, RAD, TWT on Cross Margin and BIDR, T on Isolated Margin"
+3905,2022-03-15T03:16:29Z,MARGIN,RAD,False,repeat_mention_of_kind,"Binance Adds CVC, FRONT, QI, RAD, TWT on Cross Margin and BIDR, T on Isolated Margin"
+3905,2022-03-15T03:16:29Z,MARGIN,TWT,True,,"Binance Adds CVC, FRONT, QI, RAD, TWT on Cross Margin and BIDR, T on Isolated Margin"
+3918,2022-03-17T07:05:06Z,SPOT_LISTING,APE,True,not_on_binance_spot_usdt_before_announcement,Binance Will List ApeCoin (APE)
+3926,2022-03-21T07:00:44Z,MARGIN,RUNE,True,,"Binance Adds RUNE, GMT, APE on Cross Margin and GMT, APE on Isolated Margin"
+3926,2022-03-21T07:00:44Z,MARGIN,GMT,True,,"Binance Adds RUNE, GMT, APE on Cross Margin and GMT, APE on Isolated Margin"
+3926,2022-03-21T07:00:44Z,MARGIN,APE,True,,"Binance Adds RUNE, GMT, APE on Cross Margin and GMT, APE on Isolated Margin"
+3930,2022-03-21T09:38:46Z,SPOT_LISTING,BSW,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Biswap (BSW) in the Innovation Zone
+4061,2022-04-22T02:00:25Z,MARGIN,KNC,True,,Binance Adds KNC on Cross Margin and ASTR on Isolated Margin
+4091,2022-04-29T06:01:02Z,SPOT_LISTING,MOB,True,not_on_binance_spot_usdt_before_announcement,Binance Will List MobileCoin (MOB) and Nexo (NEXO)
+4091,2022-04-29T06:01:02Z,SPOT_LISTING,NEXO,True,not_on_binance_spot_usdt_before_announcement,Binance Will List MobileCoin (MOB) and Nexo (NEXO)
+4101,2022-05-04T02:00:37Z,MARGIN,APE,False,repeat_mention_of_kind,"Binance Adds API3, ASTR, CTK on Cross Margin and APE/BTC, APE/ETH Pairs on Isolated Margin"
+4101,2022-05-04T02:00:37Z,MARGIN,API3,True,,"Binance Adds API3, ASTR, CTK on Cross Margin and APE/BTC, APE/ETH Pairs on Isolated Margin"
+4101,2022-05-04T02:00:37Z,MARGIN,ASTR,True,,"Binance Adds API3, ASTR, CTK on Cross Margin and APE/BTC, APE/ETH Pairs on Isolated Margin"
+4101,2022-05-04T02:00:37Z,MARGIN,CTK,True,,"Binance Adds API3, ASTR, CTK on Cross Margin and APE/BTC, APE/ETH Pairs on Isolated Margin"
+4118,2022-05-06T10:58:30Z,MARGIN,GAL,True,,"Binance Adds GAL, MOB, NEXO, SRM, STX, WOO on Cross Margin and GAL, MOB, NEXO on Isolated Margin"
+4118,2022-05-06T10:58:30Z,MARGIN,MOB,True,,"Binance Adds GAL, MOB, NEXO, SRM, STX, WOO on Cross Margin and GAL, MOB, NEXO on Isolated Margin"
+4118,2022-05-06T10:58:30Z,MARGIN,NEXO,True,,"Binance Adds GAL, MOB, NEXO, SRM, STX, WOO on Cross Margin and GAL, MOB, NEXO on Isolated Margin"
+4118,2022-05-06T10:58:30Z,MARGIN,SRM,True,,"Binance Adds GAL, MOB, NEXO, SRM, STX, WOO on Cross Margin and GAL, MOB, NEXO on Isolated Margin"
+4118,2022-05-06T10:58:30Z,MARGIN,STX,True,,"Binance Adds GAL, MOB, NEXO, SRM, STX, WOO on Cross Margin and GAL, MOB, NEXO on Isolated Margin"
+4118,2022-05-06T10:58:30Z,MARGIN,WOO,True,,"Binance Adds GAL, MOB, NEXO, SRM, STX, WOO on Cross Margin and GAL, MOB, NEXO on Isolated Margin"
+4124,2022-05-09T07:00:32Z,SPOT_LISTING,LDO,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Lido DAO (LDO)
+4206,2022-05-28T15:17:54Z,SPOT_LISTING,LUNA,False,repeat_mention_of_kind,Binance Will List Terra 2.0 (LUNA) in the Innovation Zone
+4216,2022-06-01T01:06:20Z,SPOT_LISTING,OP,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Optimism (OP)
+4238,2022-06-07T04:00:25Z,MARGIN,ANC,True,,"Binance Adds ANC, MBL, OP on Cross Margin and AKRO, ANC, EPX, LUNA, LUNC, MBL, OP on Isolated Margin"
+4238,2022-06-07T04:00:25Z,MARGIN,MBL,True,,"Binance Adds ANC, MBL, OP on Cross Margin and AKRO, ANC, EPX, LUNA, LUNC, MBL, OP on Isolated Margin"
+4238,2022-06-07T04:00:25Z,MARGIN,OP,True,,"Binance Adds ANC, MBL, OP on Cross Margin and AKRO, ANC, EPX, LUNA, LUNC, MBL, OP on Isolated Margin"
+4271,2022-06-20T05:01:00Z,MARGIN,HNT,False,repeat_mention_of_kind,"Binance Adds HNT, PAXG Cross Margin Pairs and FIRO, PAXG on Isolated Margin"
+4271,2022-06-20T05:01:00Z,MARGIN,PAXG,False,repeat_mention_of_kind,"Binance Adds HNT, PAXG Cross Margin Pairs and FIRO, PAXG on Isolated Margin"
+4271,2022-06-20T05:01:00Z,MARGIN,FIRO,True,,"Binance Adds HNT, PAXG Cross Margin Pairs and FIRO, PAXG on Isolated Margin"
+4370,2022-07-19T02:10:23Z,MARGIN,LEVER,True,,"Binance Adds LEVER, OGN, TVK on Cross Margin and LEVER on Isolated Margin"
+4370,2022-07-19T02:10:23Z,MARGIN,OGN,True,,"Binance Adds LEVER, OGN, TVK on Cross Margin and LEVER on Isolated Margin"
+4370,2022-07-19T02:10:23Z,MARGIN,TVK,True,,"Binance Adds LEVER, OGN, TVK on Cross Margin and LEVER on Isolated Margin"
+4391,2022-07-25T02:10:29Z,MARGIN,FIDA,True,,"Binance Adds FIDA, LDO on Cross Margin and Isolated Margin, Lists New FLM, KMD Cross Margin Pairs"
+4391,2022-07-25T02:10:29Z,MARGIN,LDO,True,,"Binance Adds FIDA, LDO on Cross Margin and Isolated Margin, Lists New FLM, KMD Cross Margin Pairs"
+4406,2022-07-29T08:00:36Z,MARGIN,BURGER,True,,"Binance Adds BURGER/BUSD, BURGER/USDT Pairs on Cross Margin and ACH on Isolated Margin"
+4425,2022-08-05T06:00:28Z,MARGIN,BOND,True,,Binance Adds BOND on Cross Margin
+4445,2022-08-12T06:13:25Z,MARGIN,PUNDIX,True,,"Binance Adds AUCTION, PUNDIX on Cross Margin and PUNDIX/BUSD pair on Isolated Margin"
+4445,2022-08-12T06:13:25Z,MARGIN,AUCTION,True,,"Binance Adds AUCTION, PUNDIX on Cross Margin and PUNDIX/BUSD pair on Isolated Margin"
+4465,2022-08-19T06:17:13Z,SPOT_LISTING,STG,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Stargate (STG) in the Innovation Zone
+4467,2022-08-19T08:59:15Z,MARGIN,FIO,True,,"Binance Adds FIO, IMX & SPELL on Cross Margin"
+4467,2022-08-19T08:59:15Z,MARGIN,IMX,True,,"Binance Adds FIO, IMX & SPELL on Cross Margin"
+4467,2022-08-19T08:59:15Z,MARGIN,SPELL,True,,"Binance Adds FIO, IMX & SPELL on Cross Margin"
+4469,2022-08-22T03:05:28Z,MARGIN,STG,True,,Binance Adds STG on Cross Margin and Isolated Margin
+4487,2022-08-26T08:30:41Z,MARGIN,BEL,True,,"Binance Adds BEL, TRB & WING on Cross Margin"
+4487,2022-08-26T08:30:41Z,MARGIN,TRB,True,,"Binance Adds BEL, TRB & WING on Cross Margin"
+4487,2022-08-26T08:30:41Z,MARGIN,WING,True,,"Binance Adds BEL, TRB & WING on Cross Margin"
+4508,2022-09-02T10:35:28Z,MARGIN,AVA,True,,Binance Adds AVA on Cross Margin & Isolated Margin
+4535,2022-09-09T08:55:33Z,MARGIN,DEXE,True,,Binance Adds DEXE and LOKA on Cross Margin
+4535,2022-09-09T08:55:33Z,MARGIN,LOKA,True,,Binance Adds DEXE and LOKA on Cross Margin
+4538,2022-09-09T12:01:12Z,MARGIN,LUNC,True,not_on_binance_spot_usdt_before_announcement,Binance Adds LUNC on Cross Margin
+4545,2022-09-13T07:40:25Z,MARGIN,LOOM,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds LOOM, LUNA, PHB on Cross Margin, and LOOM, PHB on Isolated Margin"
+4545,2022-09-13T07:40:25Z,MARGIN,LUNA,False,repeat_mention_of_kind,"Binance Adds LOOM, LUNA, PHB on Cross Margin, and LOOM, PHB on Isolated Margin"
+4545,2022-09-13T07:40:25Z,MARGIN,PHB,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds LOOM, LUNA, PHB on Cross Margin, and LOOM, PHB on Isolated Margin"
+4557,2022-09-16T03:20:35Z,MARGIN,AMB,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds AMB, SANTOS on Cross Margin and Isolated Margin"
+4557,2022-09-16T03:20:35Z,MARGIN,SANTOS,True,,"Binance Adds AMB, SANTOS on Cross Margin and Isolated Margin"
+4587,2022-09-28T09:05:28Z,MARGIN,USTC,True,stablecoin,Binance Adds USTC & More Pairs on Cross Margin and Isolated Margin
+4605,2022-10-05T06:04:41Z,SPOT_LISTING,GMX,True,not_on_binance_spot_usdt_before_announcement,Binance Will List GMX (GMX) in the Innovation Zone
+4606,2022-10-06T02:00:33Z,MARGIN,GMX,True,,"Binance Adds GMX, SNM & More Pairs on Cross Margin and Isolated Margin"
+4606,2022-10-06T02:00:33Z,MARGIN,SNM,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds GMX, SNM & More Pairs on Cross Margin and Isolated Margin"
+4610,2022-10-07T08:00:30Z,MARGIN,LAZIO,True,,"Binance Adds LAZIO, PORTO & More Pairs on Cross Margin and Isolated Margin"
+4610,2022-10-07T08:00:30Z,MARGIN,PORTO,True,,"Binance Adds LAZIO, PORTO & More Pairs on Cross Margin and Isolated Margin"
+4624,2022-10-12T08:01:16Z,MARGIN,PROS,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds PROS on Isolated Margin, With New FORTH, KP3R, STRAX, TROY Margin Pairs"
+4640,2022-10-18T01:07:02Z,SPOT_LISTING,APT,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Aptos (APT)
+4657,2022-10-21T07:05:30Z,MARGIN,POLYX,True,,Binance Adds POLYX & More Pairs on Cross Margin & Isolated Margin
+4677,2022-10-28T04:04:34Z,SPOT_LISTING,OSMO,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Osmosis (OSMO) in the Innovation Zone
+4819,2022-12-12T04:13:11Z,SPOT_LISTING,MAGIC,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Magic (MAGIC) in the Innovation Zone
+4899,2023-01-18T04:00:56Z,SPOT_LISTING,RPL,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Rocket Pool (RPL) in the Innovation Zone
+4901,2023-01-18T07:00:32Z,MARGIN,HIFI,True,,Binance Adds HIFI on Isolated Margin
+4923,2023-01-30T08:05:57Z,MARGIN,MAGIC,True,,Binance Adds MAGIC on Cross Margin
+4924,2023-02-01T03:10:30Z,MARGIN,HOOK,True,,Binance Adds HOOK on Cross Margin & Isolated Margin
+4931,2023-02-02T08:00:45Z,MARGIN,AGIX,True,not_on_binance_spot_usdt_before_announcement,Binance Adds AGIX on Cross Margin & Isolated Margin
+4959,2023-02-10T11:02:04Z,MARGIN,HFT,True,,"Binance Adds HFT, OCEAN on Cross Margin and HFT on Isolated Margin"
+4959,2023-02-10T11:02:04Z,MARGIN,OCEAN,True,,"Binance Adds HFT, OCEAN on Cross Margin and HFT on Isolated Margin"
+4977,2023-02-17T04:40:23Z,MARGIN,CELR,True,,Binance Adds CELR & FET on Cross Margin
+4977,2023-02-17T04:40:23Z,MARGIN,FET,False,repeat_mention_of_kind,Binance Adds CELR & FET on Cross Margin
+4979,2023-02-17T07:34:57Z,SPOT_LISTING,GNS,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Gains Network (GNS) in the Innovation Zone
+4993,2023-02-22T06:31:35Z,SPOT_LISTING,SYN,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Synapse (SYN) in the Innovation Zone
+5001,2023-02-24T03:05:32Z,MARGIN,COCOS,True,,Binance Adds COCOS & KEY on Cross Margin & Isolated Margin
+5001,2023-02-24T03:05:32Z,MARGIN,KEY,False,repeat_mention_of_kind,Binance Adds COCOS & KEY on Cross Margin & Isolated Margin
+5009,2023-02-28T07:16:21Z,SPOT_LISTING,LQTY,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Liquity (LQTY) in the Innovation Zone
+5016,2023-03-01T06:00:28Z,MARGIN,BNX,False,repeat_mention_of_kind,"Binance Adds BNX, YFI & More Pairs on Cross Margin & Isolated Margin"
+5016,2023-03-01T06:00:28Z,MARGIN,YFI,True,,"Binance Adds BNX, YFI & More Pairs on Cross Margin & Isolated Margin"
+5027,2023-03-03T08:38:33Z,MARGIN,LQTY,True,,"Binance Adds LQTY, MDT, QUICK & More Pairs on Cross Margin & Isolated Margin"
+5027,2023-03-03T08:38:33Z,MARGIN,MDT,False,repeat_mention_of_kind,"Binance Adds LQTY, MDT, QUICK & More Pairs on Cross Margin & Isolated Margin"
+5027,2023-03-03T08:38:33Z,MARGIN,QUICK,False,repeat_mention_of_kind,"Binance Adds LQTY, MDT, QUICK & More Pairs on Cross Margin & Isolated Margin"
+5030,2023-03-07T04:08:57Z,MARGIN,ALCX,True,,"Binance Adds ALCX, DF & More Tokens on Cross Margin and DF on Isolated Margin"
+5030,2023-03-07T04:08:57Z,MARGIN,DF,True,,"Binance Adds ALCX, DF & More Tokens on Cross Margin and DF on Isolated Margin"
+5046,2023-03-10T09:01:51Z,MARGIN,TRU,True,,Binance Adds TRU & More Pairs on Cross Margin
+5081,2023-03-20T03:05:42Z,MARGIN,GNS,True,,Binance Adds GNS and More Pairs on Cross Margin & Isolated Margin
+5083,2023-03-20T10:03:23Z,SPOT_LISTING,ARB,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Arbitrum (ARB)
+5097,2023-03-23T04:10:28Z,MARGIN,JOE,True,,"Binance Adds JOE, RIF, RLC, SYN & More Pairs on Cross Margin & Isolated Margin"
+5097,2023-03-23T04:10:28Z,MARGIN,RIF,True,,"Binance Adds JOE, RIF, RLC, SYN & More Pairs on Cross Margin & Isolated Margin"
+5097,2023-03-23T04:10:28Z,MARGIN,RLC,True,,"Binance Adds JOE, RIF, RLC, SYN & More Pairs on Cross Margin & Isolated Margin"
+5097,2023-03-23T04:10:28Z,MARGIN,SYN,True,,"Binance Adds JOE, RIF, RLC, SYN & More Pairs on Cross Margin & Isolated Margin"
+5106,2023-03-24T07:05:21Z,MARGIN,ARB,True,,"Binance Adds ARB, ID & More Pairs on Cross Margin & Isolated Margin"
+5106,2023-03-24T07:05:21Z,MARGIN,ID,True,,"Binance Adds ARB, ID & More Pairs on Cross Margin & Isolated Margin"
+5117,2023-03-29T04:35:30Z,MARGIN,ARB,False,repeat_mention_of_kind,Binance Adds New ARB & BNB Trading Pairs on Cross Margin & Isolated Margin
+5117,2023-03-29T04:35:30Z,MARGIN,BNB,False,repeat_mention_of_kind,Binance Adds New ARB & BNB Trading Pairs on Cross Margin & Isolated Margin
+5121,2023-03-30T03:22:38Z,SPOT_LISTING,RDNT,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Radiant Capital (RDNT) in the Innovation Zone
+5130,2023-03-31T07:10:30Z,MARGIN,OAX,True,,Binance Adds OAX & RDNT on Cross Margin & Isolated Margin
+5130,2023-03-31T07:10:30Z,MARGIN,RDNT,True,,Binance Adds OAX & RDNT on Cross Margin & Isolated Margin
+5146,2023-04-05T04:00:34Z,MARGIN,NKN,True,,"Binance Adds NKN, ZRX & More Pairs on Cross Margin"
+5146,2023-04-05T04:00:34Z,MARGIN,ZRX,True,,"Binance Adds NKN, ZRX & More Pairs on Cross Margin"
+5165,2023-04-11T08:01:36Z,MARGIN,ERN,True,,Binance Adds ERN & STPT on Cross Margin and OG on Isolated Margin
+5165,2023-04-11T08:01:36Z,MARGIN,STPT,False,repeat_mention_of_kind,Binance Adds ERN & STPT on Cross Margin and OG on Isolated Margin
+5186,2023-04-17T08:01:08Z,MARGIN,MC,True,,Binance Adds MC & XVS on Cross Margin
+5186,2023-04-17T08:01:08Z,MARGIN,XVS,True,,Binance Adds MC & XVS on Cross Margin
+5199,2023-04-20T06:10:38Z,MARGIN,CTSI,True,,Binance Adds CTSI on Cross Margin and USDP on Isolated Margin
+5218,2023-04-28T04:15:27Z,MARGIN,TOMO,True,,Binance Adds TOMO on Cross Margin
+5236,2023-05-04T02:00:51Z,MARGIN,EDU,True,,Binance Adds EDU & SUI on Cross Margin & Isolated Margin
+5236,2023-05-04T02:00:51Z,MARGIN,SUI,True,,Binance Adds EDU & SUI on Cross Margin & Isolated Margin
+5243,2023-05-05T11:29:36Z,SPOT_LISTING,FLOKI,True,not_on_binance_spot_usdt_before_announcement,Binance Will List FLOKI (FLOKI) and Pepe (PEPE) in the Innovation Zone
+5243,2023-05-05T11:29:36Z,SPOT_LISTING,PEPE,True,not_on_binance_spot_usdt_before_announcement,Binance Will List FLOKI (FLOKI) and Pepe (PEPE) in the Innovation Zone
+5252,2023-05-09T05:55:56Z,MARGIN,FLOKI,True,,Binance Adds FLOKI & PEPE on Cross Margin
+5252,2023-05-09T05:55:56Z,MARGIN,PEPE,True,,Binance Adds FLOKI & PEPE on Cross Margin
+5274,2023-05-15T11:01:46Z,MARGIN,UMA,True,,"Binance Adds UMA on Cross Margin, PEPE & SUI Pairs on Isolated Margin"
+5335,2023-06-07T02:45:26Z,MARGIN,COMBO,True,,Binance Adds COMBO & More Pairs on Cross Margin & Isolated Margin
+5403,2023-07-03T03:30:23Z,MARGIN,MAV,True,,Binance Adds MAV on Cross Margin & Isolated Margin
+5405,2023-07-03T06:22:52Z,SPOT_LISTING,PENDLE,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Pendle (PENDLE) in the Innovation Zone
+5420,2023-07-06T03:00:37Z,MARGIN,XVG,True,,Binance Adds XVG on Isolated Margin
+5441,2023-07-11T03:15:37Z,MARGIN,PENDLE,True,,"Binance Adds PENDLE, STORJ, XEC & XVG on Cross Margin"
+5441,2023-07-11T03:15:37Z,MARGIN,STORJ,True,,"Binance Adds PENDLE, STORJ, XEC & XVG on Cross Margin"
+5441,2023-07-11T03:15:37Z,MARGIN,XEC,False,repeat_mention_of_kind,"Binance Adds PENDLE, STORJ, XEC & XVG on Cross Margin"
+5441,2023-07-11T03:15:37Z,MARGIN,XVG,False,repeat_mention_of_kind,"Binance Adds PENDLE, STORJ, XEC & XVG on Cross Margin"
+5476,2023-07-20T02:11:52Z,MARGIN,ARKM,True,,Binance Adds ARKM on Cross Margin & Isolated Margin
+5485,2023-07-24T07:02:58Z,SPOT_LISTING,WLD,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Worldcoin (WLD)
+5498,2023-07-26T06:55:54Z,MARGIN,QUICK,False,repeat_mention_of_kind,"Binance Adds QUICK, WLD on Cross Margin and QUICK on Isolated Margin"
+5498,2023-07-26T06:55:54Z,MARGIN,WLD,True,,"Binance Adds QUICK, WLD on Cross Margin and QUICK on Isolated Margin"
+5513,2023-07-31T09:16:50Z,MARGIN,AGLD,False,repeat_mention_of_kind,"Binance Adds AGLD, T on Cross Margin & New ARKM, AUCTION Isolated Margin Pairs"
+5528,2023-08-04T04:01:11Z,MARGIN,XEM,True,,Binance Adds XEM on Cross Margin
+5537,2023-08-09T02:04:00Z,MARGIN,FDUSD,True,stablecoin,Binance Adds FDUSD & More Pairs on Cross Margin and Isolated Margin
+5550,2023-08-15T03:05:30Z,MARGIN,BNT,True,,"Binance Adds BNT, FRONT, OXT, RPL on Cross Margin and New FRONT Isolated Margin Pair"
+5550,2023-08-15T03:05:30Z,MARGIN,FRONT,False,repeat_mention_of_kind,"Binance Adds BNT, FRONT, OXT, RPL on Cross Margin and New FRONT Isolated Margin Pair"
+5550,2023-08-15T03:05:30Z,MARGIN,OXT,True,,"Binance Adds BNT, FRONT, OXT, RPL on Cross Margin and New FRONT Isolated Margin Pair"
+5550,2023-08-15T03:05:30Z,MARGIN,RPL,True,,"Binance Adds BNT, FRONT, OXT, RPL on Cross Margin and New FRONT Isolated Margin Pair"
+5560,2023-08-17T04:10:33Z,MARGIN,ATA,True,,"Binance Adds ATA, SEI on Cross Margin and SEI on Isolated Margin"
+5560,2023-08-17T04:10:33Z,MARGIN,SEI,True,,"Binance Adds ATA, SEI on Cross Margin and SEI on Isolated Margin"
+5569,2023-08-23T02:05:56Z,MARGIN,CYBER,True,,Binance Adds CYBER & New SEI Pairs on Cross Margin & Isolated Margin
+5569,2023-08-23T02:05:56Z,MARGIN,SEI,False,repeat_mention_of_kind,Binance Adds CYBER & New SEI Pairs on Cross Margin & Isolated Margin
+5614,2023-09-08T06:50:59Z,MARGIN,BAND,True,,"Binance Adds BAND, FLM, STMX on Cross Margin & New ADX, PROM, PROS Isolated Margin Pairs"
+5614,2023-09-08T06:50:59Z,MARGIN,FLM,True,,"Binance Adds BAND, FLM, STMX on Cross Margin & New ADX, PROM, PROS Isolated Margin Pairs"
+5614,2023-09-08T06:50:59Z,MARGIN,STMX,True,,"Binance Adds BAND, FLM, STMX on Cross Margin & New ADX, PROM, PROS Isolated Margin Pairs"
+5651,2023-09-26T02:05:57Z,MARGIN,VTHO,True,,Binance Adds VTHO/USDT Cross Margin Pair
+5675,2023-10-09T04:50:28Z,MARGIN,WBETH,True,,Binance Adds WBETH & More Pairs on Cross Margin & Isolated Margin
+5681,2023-10-10T07:46:19Z,SPOT_LISTING,NTRN,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Neutron (NTRN) with Seed Tag Applied
+5685,2023-10-11T02:15:55Z,MARGIN,SEI,False,repeat_mention_of_kind,Binance Adds New SEI & WBETH Pairs on Cross Margin
+5685,2023-10-11T02:15:55Z,MARGIN,WBETH,False,repeat_mention_of_kind,Binance Adds New SEI & WBETH Pairs on Cross Margin
+5710,2023-10-19T04:00:40Z,MARGIN,ARK,True,,"Binance Adds ARK, OMG & More Pairs on Cross Margin & Isolated Margin"
+5710,2023-10-19T04:00:40Z,MARGIN,OMG,True,,"Binance Adds ARK, OMG & More Pairs on Cross Margin & Isolated Margin"
+5741,2023-10-30T04:00:48Z,MARGIN,ACA,True,,"Binance Adds ACA, GHST, VIDT and More Pairs on Cross Margin & Isolated Margin"
+5741,2023-10-30T04:00:48Z,MARGIN,GHST,True,,"Binance Adds ACA, GHST, VIDT and More Pairs on Cross Margin & Isolated Margin"
+5741,2023-10-30T04:00:48Z,MARGIN,VIDT,True,,"Binance Adds ACA, GHST, VIDT and More Pairs on Cross Margin & Isolated Margin"
+5743,2023-10-30T13:21:39Z,SPOT_LISTING,TIA,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Celestia (TIA) with Seed Tag Applied
+5756,2023-11-02T09:45:37Z,MARGIN,TIA,True,,"Binance Adds TIA, SNT, STEEM and More Pairs on Cross Margin & Isolated Margin"
+5756,2023-11-02T09:45:37Z,MARGIN,SNT,True,,"Binance Adds TIA, SNT, STEEM and More Pairs on Cross Margin & Isolated Margin"
+5756,2023-11-02T09:45:37Z,MARGIN,STEEM,True,,"Binance Adds TIA, SNT, STEEM and More Pairs on Cross Margin & Isolated Margin"
+5765,2023-11-07T06:46:57Z,SPOT_LISTING,ORDI,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Ordinals (ORDI) with Seed Tag Applied
+5766,2023-11-07T08:45:41Z,MARGIN,MEME,True,,"Binance Adds MEME, MULTI, UFT and More Pairs on Cross Margin & Isolated Margin"
+5766,2023-11-07T08:45:41Z,MARGIN,MULTI,True,,"Binance Adds MEME, MULTI, UFT and More Pairs on Cross Margin & Isolated Margin"
+5766,2023-11-07T08:45:41Z,MARGIN,UFT,True,,"Binance Adds MEME, MULTI, UFT and More Pairs on Cross Margin & Isolated Margin"
+5782,2023-11-09T03:07:25Z,MARGIN,AST,True,,"Binance Adds AST, GNO, ORDI and More Pairs on Cross Margin & Isolated Margin"
+5782,2023-11-09T03:07:25Z,MARGIN,GNO,True,,"Binance Adds AST, GNO, ORDI and More Pairs on Cross Margin & Isolated Margin"
+5782,2023-11-09T03:07:25Z,MARGIN,ORDI,True,,"Binance Adds AST, GNO, ORDI and More Pairs on Cross Margin & Isolated Margin"
+5791,2023-11-14T03:50:35Z,MARGIN,FIS,True,,Binance Adds FIS and More Pairs on Cross Margin
+5800,2023-11-16T03:10:45Z,MARGIN,BEAMX,True,,Binance Adds BEAMX and More Pairs on Cross Margin and Isolated Margin
+5803,2023-11-17T02:15:53Z,MARGIN,ACA,False,repeat_mention_of_kind,"Binance Adds ACA, AMP, GHST & More Pairs on Cross Margin and Isolated Margin"
+5803,2023-11-17T02:15:53Z,MARGIN,AMP,True,,"Binance Adds ACA, AMP, GHST & More Pairs on Cross Margin and Isolated Margin"
+5803,2023-11-17T02:15:53Z,MARGIN,GHST,False,repeat_mention_of_kind,"Binance Adds ACA, AMP, GHST & More Pairs on Cross Margin and Isolated Margin"
+5810,2023-11-21T02:05:32Z,MARGIN,CVC,False,repeat_mention_of_kind,"Binance Adds CVC, ELF, FARM & More Pairs on Cross Margin and Isolated Margin"
+5810,2023-11-21T02:05:32Z,MARGIN,ELF,True,,"Binance Adds CVC, ELF, FARM & More Pairs on Cross Margin and Isolated Margin"
+5810,2023-11-21T02:05:32Z,MARGIN,FARM,False,repeat_mention_of_kind,"Binance Adds CVC, ELF, FARM & More Pairs on Cross Margin and Isolated Margin"
+5822,2023-11-24T06:18:42Z,SPOT_LISTING,BLUR,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Blur (BLUR) with Seed Tag Applied
+5830,2023-11-28T02:05:31Z,MARGIN,BLUR,True,,"Binance Adds BLUR, VIC & More Pairs on Cross Margin and Isolated Margin"
+5830,2023-11-28T02:05:31Z,MARGIN,VIC,True,,"Binance Adds BLUR, VIC & More Pairs on Cross Margin and Isolated Margin"
+5844,2023-12-01T04:10:27Z,MARGIN,GFT,True,,Binance Adds GFT & More Pairs on Cross Margin and Isolated Margin
+5870,2023-12-07T11:59:56Z,SPOT_LISTING,JTO,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Jito (JTO) with Seed Tag Applied
+5874,2023-12-08T04:15:43Z,MARGIN,PIVX,True,,Binance Adds PIVX & More Pairs on Cross Margin and Isolated Margin
+5883,2023-12-12T06:13:22Z,SPOT_LISTING,1000SATS,True,not_on_binance_spot_usdt_before_announcement,Binance Will List BRC-20 Sats (1000SATS) with Seed Tag Applied
+5892,2023-12-13T10:15:30Z,MARGIN,AEUR,True,stablecoin,"Binance Adds AEUR, 1000SATS & More Pairs on Cross Margin and Isolated Margin"
+5896,2023-12-15T04:00:16Z,SPOT_LISTING,BONK,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Bonk (BONK) with Seed Tag Applied
+5962,2024-01-09T11:00:38Z,MARGIN,XAI,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Xai (XAI) on Earn, Convert, Margin, Futures & Auto-Invest"
+5990,2024-01-18T11:10:51Z,MARGIN,MANTA,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Manta (MANTA) on Earn, Convert, Margin & Futures"
+6005,2024-01-25T11:10:40Z,MARGIN,ALT,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds AltLayer (ALT) on Earn, Convert, Margin & Futures"
+6018,2024-01-31T07:08:54Z,SPOT_LISTING,JUP,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Jupiter (JUP) with Seed Tag Applied
+6021,2024-01-31T16:40:55Z,MARGIN,JUP,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Jupiter (JUP) on Earn, Convert, Margin & Futures"
+6030,2024-02-02T07:51:57Z,SPOT_LISTING,PYTH,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Pyth Network (PYTH) with Seed Tag Applied
+6032,2024-02-02T13:20:41Z,MARGIN,PYTH,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Pyth Network (PYTH) on Earn, Convert & Margin"
+6034,2024-02-05T09:12:42Z,SPOT_LISTING,RONIN,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Ronin (RONIN) with Seed Tag Applied
+6036,2024-02-05T14:32:38Z,MARGIN,RONIN,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Ronin (RONIN) on Earn, Convert, Margin & Futures"
+6044,2024-02-06T09:29:09Z,SPOT_LISTING,DYM,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Dymension (DYM) with Seed Tag Applied
+6050,2024-02-07T06:05:40Z,MARGIN,DYM,True,,Binance Adds Dymension (DYM) on Margin & Futures
+6065,2024-02-19T11:00:49Z,MARGIN,PIXEL,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Pixels (PIXEL) on Earn, Convert, Margin & Futures"
+6069,2024-02-20T02:30:12Z,SPOT_LISTING,STRK,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Starknet (STRK) with Seed Tag Applied
+6073,2024-02-20T13:54:49Z,MARGIN,STRK,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Starknet (STRK) on Earn, Convert, Margin & Futures"
+6102,2024-02-29T11:00:01Z,MARGIN,PORTAL,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Portal (PORTAL) on Earn, Convert, Margin & Futures"
+6107,2024-03-01T07:20:28Z,SPOT_LISTING,AXL,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Axelar (AXL) with Seed Tag Applied
+6108,2024-03-01T12:29:32Z,MARGIN,AXL,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Axelar (AXL) on Earn, Convert, Margin & Futures"
+6118,2024-03-05T10:03:53Z,SPOT_LISTING,WIF,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Dogwifhat (WIF)  with Seed Tag Applied
+6119,2024-03-05T15:20:35Z,MARGIN,WIF,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Dogwifhat (WIF) on Earn, Convert & Margin"
+6137,2024-03-11T08:00:42Z,SPOT_LISTING,METIS,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Metis (METIS) with Seed Tag Applied
+6138,2024-03-11T13:01:10Z,MARGIN,METIS,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Metis (METIS) on Earn, Convert & Margin"
+6152,2024-03-13T10:55:58Z,MARGIN,AEVO,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds AEVO (AEVO) on Earn, Convert, Margin & Futures"
+6157,2024-03-16T09:32:27Z,SPOT_LISTING,BOME,True,not_on_binance_spot_usdt_before_announcement,Binance Will List BOOK OF MEME (BOME) with Seed Tag Applied
+6158,2024-03-17T04:42:50Z,MARGIN,BOME,True,,"Binance Adds BOOK OF MEME (BOME) on Earn, Convert & Margin"
+6161,2024-03-18T12:50:48Z,MARGIN,ETHFI,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds ether.fi (ETHFI) on Earn, Convert, Margin & Futures"
+6196,2024-04-02T08:55:49Z,MARGIN,ENA,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Ethena (ENA) on Earn, Convert, Margin & Futures"
+6219,2024-04-08T11:45:39Z,SPOT_LISTING,TNSR,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Tensor (TNSR) with Seed Tag Applied
+6221,2024-04-08T16:20:39Z,MARGIN,TNSR,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Tensor (TNSR) on Earn, Convert, Margin & Futures"
+6224,2024-04-09T08:45:39Z,MARGIN,SAGA,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Saga (SAGA) on Earn, Convert, Margin & Futures"
+6233,2024-04-11T06:48:21Z,SPOT_LISTING,TAO,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Bittensor (TAO) with Seed Tag Applied
+6234,2024-04-11T13:01:37Z,MARGIN,TAO,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Bittensor (TAO) on Earn, Convert, Margin & Futures"
+6251,2024-04-17T12:40:43Z,MARGIN,OMNI,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Omni Network (OMNI) on Earn, Buy Crypto, Convert, Margin & Futures"
+6290,2024-04-30T12:35:06Z,MARGIN,REZ,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Renzo (REZ) on Earn, Buy Crypto, Convert, Margin & Futures"
+6310,2024-05-13T10:51:59Z,MARGIN,BB,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds BounceBit (BB) on Earn, Buy Crypto, Convert, Margin & Futures"
+6329,2024-05-16T12:32:19Z,MARGIN,NOT,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Notcoin (NOT) on Earn, Buy Crypto, Convert, Margin & Futures"
+6393,2024-06-11T12:31:57Z,MARGIN,IO,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds IO.NET (IO) on Earn, Buy Crypto, Convert, Margin & Futures"
+6407,2024-06-17T02:15:54Z,SPOT_LISTING,ZK,True,not_on_binance_spot_usdt_before_announcement,Binance Will List ZKsync (ZK) with ZK Token Distribution Program
+6409,2024-06-17T10:34:03Z,MARGIN,ZK,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds ZKsync (ZK) on Earn, Margin & Futures"
+6424,2024-06-20T06:26:17Z,SPOT_LISTING,ZRO,True,not_on_binance_spot_usdt_before_announcement,Binance Will List LayerZero (ZRO) with Seed Tag Applied
+6427,2024-06-20T10:31:54Z,MARGIN,LISTA,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Lista (LISTA) on Earn, Buy Crypto, Convert, Margin & Futures"
+6431,2024-06-20T13:31:39Z,MARGIN,ZRO,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds LayerZero (ZRO) on Earn, Buy Crypto, Convert, Margin & Futures"
+6505,2024-07-20T09:37:54Z,MARGIN,BANANA,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Banana Gun (BANANA) on Earn, Buy Crypto, Convert & Margin"
+6516,2024-07-26T08:33:19Z,MARGIN,RENDER,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Render (RENDER) on Earn, Buy Crypto, Convert, Margin & Futures"
+6534,2024-08-08T05:51:59Z,SPOT_LISTING,TON,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Toncoin (TON) with Seed Tag Applied
+6535,2024-08-08T10:32:06Z,MARGIN,TON,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Toncoin (TON) on Earn, Buy Crypto, Convert & Margin"
+6573,2024-08-26T12:42:36Z,MARGIN,DOGS,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Dogs (DOGS) on Earn, Buy Crypto, Convert & Margin"
+6593,2024-08-30T08:53:32Z,MARGIN,SLF,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Self Chain (SLF) on Earn, Buy Crypto, Convert & Margin"
+6623,2024-09-13T09:32:01Z,MARGIN,POL,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Polygon (POL) on Earn, Buy Crypto, Convert, Margin & Futures"
+6628,2024-09-16T05:57:11Z,SPOT_LISTING,NEIRO,True,not_on_binance_spot_usdt_before_announcement,"Binance Will List First Neiro on Ethereum (NEIRO), Turbo (TURBO) and Baby Doge Coin (1MBABYDOGE) with Seed Tag Applied"
+6628,2024-09-16T05:57:11Z,SPOT_LISTING,TURBO,True,not_on_binance_spot_usdt_before_announcement,"Binance Will List First Neiro on Ethereum (NEIRO), Turbo (TURBO) and Baby Doge Coin (1MBABYDOGE) with Seed Tag Applied"
+6628,2024-09-16T05:57:11Z,SPOT_LISTING,1MBABYDOGE,True,not_on_binance_spot_usdt_before_announcement,"Binance Will List First Neiro on Ethereum (NEIRO), Turbo (TURBO) and Baby Doge Coin (1MBABYDOGE) with Seed Tag Applied"
+6630,2024-09-16T09:48:27Z,MARGIN,NEIRO,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add First Neiro on Ethereum (NEIRO), Turbo (TURBO) and Baby Doge Coin (1MBABYDOGE) on Earn, Buy Crypto, Convert & Margin"
+6630,2024-09-16T09:48:27Z,MARGIN,TURBO,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add First Neiro on Ethereum (NEIRO), Turbo (TURBO) and Baby Doge Coin (1MBABYDOGE) on Earn, Buy Crypto, Convert & Margin"
+6630,2024-09-16T09:48:27Z,MARGIN,1MBABYDOGE,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add First Neiro on Ethereum (NEIRO), Turbo (TURBO) and Baby Doge Coin (1MBABYDOGE) on Earn, Buy Crypto, Convert & Margin"
+6646,2024-09-20T09:02:54Z,MARGIN,CATI,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Catizen (CATI) on Earn, Buy Crypto, Convert & Margin"
+6663,2024-09-30T08:28:21Z,SPOT_LISTING,EIGEN,True,not_on_binance_spot_usdt_before_announcement,Binance Will List EigenLayer (EIGEN) with Seed Tag Applied
+6666,2024-10-01T04:03:07Z,MARGIN,EIGEN,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add EigenLayer (EIGEN) on Earn, Buy Crypto, Convert, Margin & Futures"
+6697,2024-10-10T07:31:41Z,MARGIN,BNSOL,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Binance Staked SOL (BNSOL) on Earn, Convert & Margin"
+6713,2024-10-18T08:32:17Z,MARGIN,LUMIA,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Lumia (LUMIA) on Earn, Buy Crypto, Convert & Margin"
+6722,2024-10-22T08:32:09Z,MARGIN,SCR,True,,"Binance Will Add Scroll (SCR) on Earn, Buy Crypto, Convert, Margin & Futures"
+6745,2024-10-31T07:33:18Z,MARGIN,KAIA,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Kaia (KAIA) on Earn, Buy Crypto, Convert, and Margin"
+6752,2024-11-06T05:18:04Z,SPOT_LISTING,COW,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Cow Protocol (COW) and Cetus Protocol (CETUS) with Seed Tag Applied
+6752,2024-11-06T05:18:04Z,SPOT_LISTING,CETUS,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Cow Protocol (COW) and Cetus Protocol (CETUS) with Seed Tag Applied
+6756,2024-11-06T11:32:31Z,MARGIN,COW,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Cow Protocol (COW) and Cetus Protocol (CETUS) on Earn, Buy Crypto, Convert, Margin & Futures"
+6756,2024-11-06T11:32:31Z,MARGIN,CETUS,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Cow Protocol (COW) and Cetus Protocol (CETUS) on Earn, Buy Crypto, Convert, Margin & Futures"
+6765,2024-11-11T05:48:39Z,SPOT_LISTING,ACT,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Act I : The AI Prophecy (ACT) and Peanut the Squirrel (PNUT) with Seed Tag Applied
+6765,2024-11-11T05:48:39Z,SPOT_LISTING,PNUT,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Act I : The AI Prophecy (ACT) and Peanut the Squirrel (PNUT) with Seed Tag Applied
+6766,2024-11-11T09:33:00Z,MARGIN,ACT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Act I : The AI Prophecy (ACT) and Peanut the Squirrel (PNUT) on Earn, Buy Crypto, Convert, Margin & Futures"
+6766,2024-11-11T09:33:00Z,MARGIN,PNUT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Act I : The AI Prophecy (ACT) and Peanut the Squirrel (PNUT) on Earn, Buy Crypto, Convert, Margin & Futures"
+6799,2024-11-27T09:32:50Z,MARGIN,THE,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Thena (THE) on Earn, Buy Crypto, Convert, Margin & Futures"
+6821,2024-12-06T09:17:28Z,SPOT_LISTING,ACX,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Across Protocol (ACX) and Orca (ORCA) with Seed Tag Applied
+6821,2024-12-06T09:17:28Z,SPOT_LISTING,ORCA,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Across Protocol (ACX) and Orca (ORCA) with Seed Tag Applied
+6823,2024-12-06T12:42:43Z,MARGIN,ACX,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Across Protocol (ACX) and Orca (ORCA) on Earn, Buy Crypto, Convert, Margin & Futures"
+6823,2024-12-06T12:42:43Z,MARGIN,ORCA,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Across Protocol (ACX) and Orca (ORCA) on Earn, Buy Crypto, Convert, Margin & Futures"
+6828,2024-12-09T12:10:46Z,MARGIN,MOVE,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Movement (MOVE) on Earn, Buy Crypto, Convert, Margin & Futures"
+6835,2024-12-10T07:36:15Z,SPOT_LISTING,ME,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Magic Eden (ME) with Seed Tag Applied
+6839,2024-12-10T14:39:13Z,MARGIN,ME,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Magic Eden (ME) on Earn, Buy Crypto, Convert, Margin & Futures"
+6854,2024-12-13T08:12:26Z,SPOT_LISTING,VELODROME,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Velodrome Finance (VELODROME) with Seed Tag Applied
+6856,2024-12-13T13:32:27Z,MARGIN,VELODROME,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Velodrome Finance (VELODROME) on Earn, Buy Crypto, Convert, Margin & Futures"
+6861,2024-12-16T11:02:19Z,MARGIN,VANA,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Vana (VANA) on Earn, Buy Crypto, Convert, Margin & Futures"
+6865,2024-12-17T08:31:57Z,MARGIN,1000CAT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Simon's Cat (1000CAT) and Pudgy Penguins (PENGU) on Earn, Buy Crypto, Convert, Margin & Futures"
+6865,2024-12-17T08:31:57Z,MARGIN,PENGU,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Simon's Cat (1000CAT) and Pudgy Penguins (PENGU) on Earn, Buy Crypto, Convert, Margin & Futures"
+6875,2024-12-18T10:32:06Z,MARGIN,USUAL,True,,"Binance Will Add Usual (USUAL) on Earn, Buy Crypto, Convert, Margin & Futures"
+6907,2025-01-03T09:33:57Z,MARGIN,BIO,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add BIO Protocol (BIO) on Earn, Buy Crypto, Convert, Margin & Futures"
+6923,2025-01-10T09:13:11Z,SPOT_LISTING,AIXBT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will List aixbt by Virtuals (AIXBT), ChainGPT(CGPT), Cookie DAO (COOKIE) with Seed Tag Applied"
+6923,2025-01-10T09:13:11Z,SPOT_LISTING,CGPT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will List aixbt by Virtuals (AIXBT), ChainGPT(CGPT), Cookie DAO (COOKIE) with Seed Tag Applied"
+6923,2025-01-10T09:13:11Z,SPOT_LISTING,COOKIE,True,not_on_binance_spot_usdt_before_announcement,"Binance Will List aixbt by Virtuals (AIXBT), ChainGPT(CGPT), Cookie DAO (COOKIE) with Seed Tag Applied"
+6924,2025-01-10T12:31:53Z,MARGIN,AIXBT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add aixbt by Virtuals (AIXBT), ChainGPT (CGPT) and Cookie DAO (COOKIE) on Earn, Buy Crypto, Convert & Margin"
+6924,2025-01-10T12:31:53Z,MARGIN,CGPT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add aixbt by Virtuals (AIXBT), ChainGPT (CGPT) and Cookie DAO (COOKIE) on Earn, Buy Crypto, Convert & Margin"
+6924,2025-01-10T12:31:53Z,MARGIN,COOKIE,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add aixbt by Virtuals (AIXBT), ChainGPT (CGPT) and Cookie DAO (COOKIE) on Earn, Buy Crypto, Convert & Margin"
+6939,2025-01-17T09:33:13Z,MARGIN,SOLV,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Solv Protocol (SOLV) on Earn, Buy Crypto, Convert, Margin & Futures"
+6941,2025-01-19T07:37:26Z,SPOT_LISTING,TRUMP,True,not_on_binance_spot_usdt_before_announcement,Binance Will List OFFICIAL TRUMP (TRUMP) with Seed Tag Applied
+6942,2025-01-19T08:17:34Z,MARGIN,TRUMP,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add OFFICIAL TRUMP (TRUMP) on Earn, Buy Crypto, Convert & Margin"
+6957,2025-01-23T14:32:11Z,MARGIN,ANIME,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Animecoin (ANIME) on Earn, Buy Crypto, Convert, Margin & Futures"
+6971,2025-02-06T12:37:23Z,MARGIN,BERA,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Berachain (BERA) on Earn, Buy Crypto, Convert, Margin & Futures"
+6973,2025-02-09T07:17:03Z,SPOT_LISTING,1000CHEEMS,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Cheems (1000CHEEMS) and Test (TST) with Seed Tag Applied
+6973,2025-02-09T07:17:03Z,SPOT_LISTING,TST,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Cheems (1000CHEEMS) and Test (TST) with Seed Tag Applied
+6974,2025-02-09T10:33:00Z,MARGIN,1000CHEEMS,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Cheems (1000CHEEMS) and Test (TST) on Earn, Buy Crypto, Convert, Margin & Futures"
+6974,2025-02-09T10:33:00Z,MARGIN,TST,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Cheems (1000CHEEMS) and Test (TST) on Earn, Buy Crypto, Convert, Margin & Futures"
+6979,2025-02-11T13:33:40Z,MARGIN,LAYER,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Solayer (LAYER) on Earn, Buy Crypto, Convert, Margin & Futures"
+6987,2025-02-13T07:31:58Z,MARGIN,HEI,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Heima (HEI) on Earn, Buy Crypto, Convert, Margin & Futures"
+7009,2025-02-20T12:33:08Z,MARGIN,KAITO,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add KAITO (KAITO) on Earn, Buy Crypto, Convert, Margin & Futures"
+7027,2025-02-27T12:32:25Z,MARGIN,SHELL,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add MyShell (SHELL) on Earn, Buy Crypto, Convert & Margin"
+7045,2025-03-04T12:32:29Z,MARGIN,GPS,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add GoPlus Security (GPS) on Earn, Buy Crypto, Convert & Margin"
+7061,2025-03-06T15:32:17Z,MARGIN,RED,True,,"Binance Will Add RedStone (RED) on Earn, Buy Crypto, Convert, Margin & Futures"
+7083,2025-03-13T07:31:26Z,MARGIN,EPIC,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Epic Chain (EPIC) on Earn, Buy Crypto, Convert, Margin & Futures"
+7096,2025-03-18T14:32:55Z,MARGIN,BMT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Bubblemaps (BMT) on Earn, Buy Crypto, Convert & Margin"
+7102,2025-03-19T07:33:40Z,MARGIN,XUSD,True,stablecoin,"Binance Will Add StraitsX USD (XUSD) and Four (FORM) on Earn, Buy Crypto, Margin, Convert & Futures"
+7102,2025-03-19T07:33:40Z,MARGIN,FORM,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add StraitsX USD (XUSD) and Four (FORM) on Earn, Buy Crypto, Margin, Convert & Futures"
+7121,2025-03-24T12:32:41Z,MARGIN,NIL,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Nillion (NIL) on Earn, Buy Crypto, Convert, Margin & Futures"
+7127,2025-03-25T12:31:08Z,MARGIN,PARTI,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Particle Network (PARTI) on Earn, Buy Crypto, Convert, Margin & Futures"
+7134,2025-03-28T03:30:46Z,MARGIN,MUBARAK,True,,"Binance Adds Mubarak (MUBARAK), CZ'S Dog (BROCCOLI714), Tutorial (TUT), and Banana For Scale (BANANAS31) on Earn, Buy Crypto, Convert & Margin"
+7134,2025-03-28T03:30:46Z,MARGIN,BROCCOLI714,True,,"Binance Adds Mubarak (MUBARAK), CZ'S Dog (BROCCOLI714), Tutorial (TUT), and Banana For Scale (BANANAS31) on Earn, Buy Crypto, Convert & Margin"
+7134,2025-03-28T03:30:46Z,MARGIN,TUT,True,,"Binance Adds Mubarak (MUBARAK), CZ'S Dog (BROCCOLI714), Tutorial (TUT), and Banana For Scale (BANANAS31) on Earn, Buy Crypto, Convert & Margin"
+7134,2025-03-28T03:30:46Z,MARGIN,BANANAS31,True,,"Binance Adds Mubarak (MUBARAK), CZ'S Dog (BROCCOLI714), Tutorial (TUT), and Banana For Scale (BANANAS31) on Earn, Buy Crypto, Convert & Margin"
+7138,2025-03-31T12:31:20Z,MARGIN,GUN,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add GUNZ (GUN) on Earn, Buy Crypto, Convert, Margin & Futures"
+7175,2025-04-10T10:31:09Z,MARGIN,BABY,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Babylon (BABY) on Earn, Buy Crypto, Convert, Margin & Futures"
+7179,2025-04-11T13:31:16Z,MARGIN,ONDO,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Ondo (ONDO), Big Time (BIGTIME), and Virtuals Protocol (VIRTUAL) on Earn, Buy Crypto, Convert & Margin"
+7179,2025-04-11T13:31:16Z,MARGIN,BIGTIME,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Ondo (ONDO), Big Time (BIGTIME), and Virtuals Protocol (VIRTUAL) on Earn, Buy Crypto, Convert & Margin"
+7179,2025-04-11T13:31:16Z,MARGIN,VIRTUAL,True,not_on_binance_spot_usdt_before_announcement,"Binance Adds Ondo (ONDO), Big Time (BIGTIME), and Virtuals Protocol (VIRTUAL) on Earn, Buy Crypto, Convert & Margin"
+7183,2025-04-14T11:32:10Z,MARGIN,KERNEL,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add KernelDAO (KERNEL) on Earn, Buy Crypto, Convert, Margin & Futures"
+7188,2025-04-15T10:32:31Z,MARGIN,WCT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add WalletConnect (WCT) on Earn, Buy Crypto, Convert, Margin & Futures"
+7200,2025-04-22T12:32:05Z,MARGIN,HYPER,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Hyperlane (HYPER) on Earn, Buy Crypto, Convert, Margin & Futures"
+7206,2025-04-24T10:31:54Z,MARGIN,INIT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Initia (INIT) on Earn, Buy Crypto, Convert, Margin & Futures"
+7217,2025-04-28T10:31:12Z,MARGIN,SIGN,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Sign (SIGN) on Earn, Buy Crypto, Convert, Margin & Futures"
+7230,2025-05-02T15:31:31Z,MARGIN,STO,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add StakeStone (STO) on Earn, Buy Crypto, Convert & Margin"
+7234,2025-05-06T11:44:15Z,SPOT_LISTING,SYRUP,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Maple Finance (SYRUP) and Kamino Finance (KMNO) with Seed Tag Applied
+7234,2025-05-06T11:44:15Z,SPOT_LISTING,KMNO,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Maple Finance (SYRUP) and Kamino Finance (KMNO) with Seed Tag Applied
+7235,2025-05-06T14:45:57Z,MARGIN,SYRUP,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Maple Finance (SYRUP) and Kamino Finance (KMNO) on Earn, Buy Crypto, Convert, Margin & Futures"
+7235,2025-05-06T14:45:57Z,MARGIN,KMNO,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Maple Finance (SYRUP) and Kamino Finance (KMNO) on Earn, Buy Crypto, Convert, Margin & Futures"
+7244,2025-05-08T12:30:54Z,MARGIN,SXT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Space and Time (SXT) on Earn, Buy Crypto, Convert, Margin & Futures"
+7260,2025-05-15T07:00:54Z,MARGIN,NXPC,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Nexpace (NXPC) on Earn, Buy Crypto, Convert & Margin"
+7274,2025-05-21T07:30:47Z,MARGIN,AWE,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add AWE Network (AWE) on Earn, Buy Crypto, Convert, Margin & Futures"
+7277,2025-05-21T14:41:32Z,MARGIN,HAEDAL,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Haedal Protocol (HAEDAL) on Earn, Buy Crypto, Convert & Margin."
+7279,2025-05-22T03:30:43Z,SPOT_LISTING,USD1,True,stablecoin,Binance Will List World Liberty Financial USD (USD1)
+7282,2025-05-22T11:31:25Z,MARGIN,USD1,True,stablecoin,"Binance Will Add World Liberty Financial USD (USD1) on Earn, Buy Crypto, Convert & Margin"
+7287,2025-05-26T12:30:38Z,MARGIN,HUMA,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Huma Finance (HUMA) on Earn, Buy Crypto, Convert, Margin & Futures"
+7298,2025-05-28T12:31:11Z,MARGIN,SOPH,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Sophon (SOPH) on Earn, Buy Crypto, Convert & Margin"
+7331,2025-06-11T14:01:41Z,MARGIN,RESOLV,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Resolv (RESOLV) on Earn, Buy Crypto, Convert & Margin"
+7336,2025-06-12T14:31:47Z,MARGIN,HOME,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Defi App (HOME) on Earn, Buy Crypto, Convert & Margin"
+7345,2025-06-17T08:31:19Z,MARGIN,SPK,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Spark (SPK) on Earn, Buy Crypto, Convert, Margin & Futures"
+7367,2025-06-24T13:31:12Z,MARGIN,NEWT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Newton Protocol (NEWT) on Earn, Buy Crypto, Convert, Margin & Futures"
+7379,2025-06-26T11:31:07Z,MARGIN,SAHARA,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Sahara AI (SAHARA) on Earn, Buy Crypto, Convert, Margin & Futures"
+7416,2025-07-09T15:31:10Z,MARGIN,LA,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Lagrange (LA) on Earn, Buy Crypto, Convert & Margin"
+7443,2025-07-17T15:12:11Z,MARGIN,ERA,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Caldera (ERA) on Earn, Buy Crypto, Convert, Margin & Futures"
+7480,2025-07-29T13:30:51Z,MARGIN,TREE,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Treehouse (TREE) on Earn, Buy Crypto, Convert, Margin & Futures"
+7485,2025-07-30T07:31:02Z,MARGIN,A2Z,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Arena-Z (A2Z) on Earn, Buy Crypto, Convert, Margin & Futures"
+7512,2025-08-05T14:01:19Z,MARGIN,TOWNS,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Towns (TOWNS) and Succinct (PROVE) on Earn, Buy Crypto, Convert, Margin & Futures"
+7512,2025-08-05T14:01:19Z,MARGIN,PROVE,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Towns (TOWNS) and Succinct (PROVE) on Earn, Buy Crypto, Convert, Margin & Futures"
+7560,2025-08-18T14:31:09Z,MARGIN,PLUME,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Plume (PLUME) on Earn, Buy Crypto, Convert & Margin"
+7590,2025-08-27T15:30:46Z,MARGIN,DOLO,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Dolomite (DOLO) on Earn, Buy Crypto, Convert & Margin"
+7599,2025-08-29T15:01:35Z,MARGIN,MITO,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Mitosis (MITO) on Earn, Buy Crypto, Convert & Margin"
+7603,2025-09-01T01:55:51Z,SPOT_LISTING,WLFI,True,not_on_binance_spot_usdt_before_announcement,Binance Will List World Liberty Financial (WLFI) with Seed Tag Applied
+7612,2025-09-01T12:31:06Z,MARGIN,WLFI,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add World Liberty Financial (WLFI) on Earn, Buy Crypto, Convert, Margin & Futures"
+7617,2025-09-02T14:00:45Z,MARGIN,SOMI,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Somnia (SOMI) on Earn, Buy Crypto, Convert, Margin & Futures"
+7635,2025-09-08T12:32:44Z,MARGIN,OPEN,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add OpenLedger (OPEN) on Earn, Buy Crypto, Convert, Margin & Futures"
+7645,2025-09-09T11:31:34Z,MARGIN,USDE,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add USDe (USDE) on Buy Crypto, Convert & Margin"
+7655,2025-09-10T15:31:16Z,MARGIN,LINEA,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Linea (LINEA) on Earn, Buy Crypto, Convert, Margin & Futures"
+7657,2025-09-11T11:30:49Z,MARGIN,HOLO,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Holoworld AI (HOLO) on Earn, Buy Crypto, Convert, Margin & Futures"
+7658,2025-09-11T11:41:57Z,SPOT_LISTING,PUMP,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Pump.fun (PUMP) with Seed Tag Applied
+7659,2025-09-11T12:16:09Z,MARGIN,PUMP,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Pump.fun (PUMP) on Earn, Buy Crypto, Convert & Margin"
+7668,2025-09-15T04:10:06Z,SPOT_LISTING,AVNT,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Avantis (AVNT) with Seed Tag Applied
+7669,2025-09-15T04:31:48Z,MARGIN,AVNT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Avantis (AVNT) on Earn, Buy Crypto, Convert & Margin"
+7674,2025-09-15T13:30:58Z,MARGIN,ZKC,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Boundless (ZKC) on Earn, Buy Crypto, Convert, Margin & Futures"
+7682,2025-09-17T07:30:45Z,MARGIN,SKY,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Sky (SKY) on Earn, Buy Crypto, Convert & Margin"
+7699,2025-09-18T10:31:07Z,MARGIN,BARD,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Lombard (BARD) on Earn, Buy Crypto, Convert, Margin & Futures"
+7710,2025-09-22T09:31:05Z,MARGIN,0G,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add 0G (0G) on Earn, Buy Crypto, Convert, Margin & Futures"
+7719,2025-09-23T11:31:06Z,MARGIN,HEMI,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Hemi (HEMI) on Earn, Buy Crypto, Convert & Margin"
+7734,2025-09-25T12:31:40Z,MARGIN,XPL,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Plasma (XPL) on Earn, Buy Crypto, Convert, Margin & Futures"
+7740,2025-09-26T11:31:17Z,MARGIN,MIRA,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Mira (MIRA) on Earn, Buy Crypto, Convert, Margin & Futures"
+7746,2025-09-29T12:32:02Z,MARGIN,FF,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Falcon Finance (FF) on Earn, Buy Crypto, Convert, Margin & Futures"
+7751,2025-09-30T10:30:59Z,MARGIN,EDEN,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add OpenEden (EDEN) on Earn, Buy Crypto, Convert, Margin & Futures"
+7755,2025-10-01T07:31:13Z,MARGIN,NOM,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Nomina (NOM) on Earn, Buy Crypto, Convert, Margin & Futures"
+7763,2025-10-02T12:31:20Z,MARGIN,2Z,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add DoubleZero (2Z) on Earn, Buy Crypto, Convert & Margin"
+7767,2025-10-03T14:30:59Z,MARGIN,MORPHO,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Morpho (MORPHO) on Earn, Buy Crypto, Convert & Margin"
+7771,2025-10-06T07:54:28Z,SPOT_LISTING,ASTER,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Aster (ASTER) with Seed Tag Applied
+7775,2025-10-06T11:31:23Z,MARGIN,ASTER,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Aster (ASTER) on Earn, Buy Crypto, Convert & Margin"
+7791,2025-10-10T07:02:42Z,MARGIN,WAL,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Walrus (WAL) on Earn, Buy Crypto, Convert & Margin"
+7803,2025-10-13T14:01:00Z,MARGIN,EUL,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Euler (EUL) on Earn, Buy Crypto, Convert, Margin & Futures"
+7807,2025-10-14T08:31:07Z,MARGIN,ENSO,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Enso (ENSO) on Earn, Buy Crypto, Convert, Margin & Futures"
+7814,2025-10-15T10:47:41Z,MARGIN,YB,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Yield Basis (YB) on Earn, Buy Crypto, Convert, Margin & Futures"
+7819,2025-10-17T12:31:41Z,MARGIN,ZBT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add ZEROBASE (ZBT) on Earn, Buy Crypto, Convert & Margin"
+7828,2025-10-22T14:33:05Z,MARGIN,TURTLE,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Turtle (TURTLE) on Earn, Buy Crypto, Convert, Margin & Futures"
+7837,2025-10-25T03:07:19Z,SPOT_LISTING,GIGGLE,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Giggle Fund (GIGGLE) and SynFutures (F) with Seed Tag Applied
+7838,2025-10-25T05:31:15Z,MARGIN,GIGGLE,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Giggle Fund (GIGGLE) and SynFutures (F) on Earn, Buy Crypto, Convert & Margin"
+7880,2025-11-03T12:31:20Z,MARGIN,KITE,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Kite (KITE) on Earn, Buy Crypto, Convert, Margin & Futures"
+7887,2025-11-04T11:31:46Z,MARGIN,MMT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Momentum (MMT) on Earn, Buy Crypto, Convert, Margin & Futures"
+7900,2025-11-06T09:30:58Z,MARGIN,SAPIEN,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Sapien (SAPIEN) on Earn, Buy Crypto, Convert & Margin"
+7912,2025-11-11T13:31:50Z,MARGIN,ALLO,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Allora (ALLO) on Earn, Buy Crypto, Convert, Margin & Futures"
+7926,2025-11-13T10:05:10Z,SPOT_LISTING,BANK,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Lorenzo Protocol (BANK) and Meteora (MET) with Seed Tag Applied
+7926,2025-11-13T10:05:10Z,SPOT_LISTING,MET,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Lorenzo Protocol (BANK) and Meteora (MET) with Seed Tag Applied
+7927,2025-11-13T13:30:56Z,MARGIN,BANK,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Lorenzo Protocol (BANK) and Meteora (MET) on Earn, Buy Crypto, Convert & Margin"
+7927,2025-11-13T13:30:56Z,MARGIN,MET,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Lorenzo Protocol (BANK) and Meteora (MET) on Earn, Buy Crypto, Convert & Margin"
+7974,2025-11-27T13:31:30Z,MARGIN,AT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add APRO (AT) on Earn, Buy Crypto, Convert & Margin"
+8089,2026-01-06T13:31:46Z,MARGIN,BREV,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Brevis (BREV) on Earn, Buy Crypto, Convert, Margin & Futures"
+8092,2026-01-07T10:48:18Z,SPOT_LISTING,ZKP,True,not_on_binance_spot_usdt_before_announcement,Binance Will List 币安人生 (币安人生) and zkPass (ZKP) with Seed Tag Applied
+8094,2026-01-07T13:31:41Z,MARGIN,ZKP,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add 币安人生 (币安人生) and zkPass (ZKP) on Earn, Buy Crypto, Convert & Margin"
+8110,2026-01-12T12:54:48Z,SPOT_LISTING,FOGO,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Fogo (FOGO) with Seed Tag Applied
+8121,2026-01-15T07:31:50Z,MARGIN,FRAX,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Frax (FRAX) on Earn, Buy Crypto, Convert, Margin & Futures"
+8126,2026-01-15T13:43:39Z,MARGIN,FOGO,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Fogo (FOGO) on Earn, Buy Crypto, Convert, Margin & Futures"
+8138,2026-01-20T03:01:39Z,MARGIN,BTC,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-01-20
+8138,2026-01-20T03:01:39Z,MARGIN,LTC,True,,Binance Margin Will Add New Pairs - 2026-01-20
+8150,2026-01-22T05:31:02Z,SPOT_LISTING,SENT,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Sentient (SENT) with Seed Tag Applied
+8152,2026-01-22T07:32:04Z,MARGIN,RLUSD,True,stablecoin,"Binance Will Add Ripple USD (RLUSD) on Earn, Buy Crypto, Convert, Margin & VIP Loan"
+8158,2026-01-22T12:31:29Z,MARGIN,SENT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Sentient (SENT) on Earn, Buy Crypto, Convert, VIP Loan, Margin & Futures"
+8170,2026-01-27T03:01:33Z,MARGIN,BNB,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-01-27
+8170,2026-01-27T03:01:33Z,MARGIN,ETH,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-01-27
+8170,2026-01-27T03:01:33Z,MARGIN,SOL,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-01-27
+8170,2026-01-27T03:01:33Z,MARGIN,TRX,True,,Binance Margin Will Add New Pairs - 2026-01-27
+8170,2026-01-27T03:01:33Z,MARGIN,USD1,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-01-27
+8181,2026-02-02T04:34:27Z,SPOT_LISTING,ZAMA,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Zama (ZAMA) with Seed Tag Applied
+8185,2026-02-02T12:31:33Z,MARGIN,ZAMA,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Zama (ZAMA) on Earn, Buy Crypto, Convert, VIP Loan, Margin & Futures"
+8203,2026-02-10T04:01:12Z,MARGIN,PAXG,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-02-10
+8203,2026-02-10T04:01:12Z,MARGIN,ASTER,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-02-10
+8203,2026-02-10T04:01:12Z,MARGIN,SUI,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-02-10
+8203,2026-02-10T04:01:12Z,MARGIN,XRP,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-02-10
+8212,2026-02-12T07:31:56Z,SPOT_LISTING,ESP,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Espresso (ESP) with Seed Tag Applied
+8214,2026-02-12T12:32:57Z,MARGIN,ESP,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Espresso (ESP) on Earn, Buy Crypto, Convert, VIP Loan, Margin & Futures"
+8229,2026-02-25T04:01:56Z,MARGIN,TAO,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-02-25
+8229,2026-02-25T04:01:56Z,MARGIN,ADA,True,,Binance Margin Will Add New Pairs - 2026-02-25
+8229,2026-02-25T04:01:56Z,MARGIN,DOGE,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-02-25
+8229,2026-02-25T04:01:56Z,MARGIN,PEPE,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-02-25
+8259,2026-03-04T06:02:01Z,MARGIN,AVAX,True,,Binance Margin Will Add New Pairs - 2026-03-05
+8259,2026-03-04T06:02:01Z,MARGIN,LINK,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-03-05
+8259,2026-03-04T06:02:01Z,MARGIN,LTC,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-03-05
+8259,2026-03-04T06:02:01Z,MARGIN,PAXG,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-03-05
+8259,2026-03-04T06:02:01Z,MARGIN,ZEC,True,,Binance Margin Will Add New Pairs - 2026-03-05
+8261,2026-03-04T07:33:37Z,MARGIN,MANTRA,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add MANTRA (MANTRA) on Earn, Buy Crypto, Convert, VIP Loan, Margin & Futures"
+8266,2026-03-04T13:16:26Z,SPOT_LISTING,ROBO,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Fabric Protocol (ROBO) with Seed Tag Applied
+8268,2026-03-04T16:02:59Z,MARGIN,ROBO,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Fabric Protocol (ROBO) on Earn, Buy Crypto, Convert, VIP Loan & Margin"
+8273,2026-03-05T12:32:50Z,MARGIN,OPN,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Opinion (OPN) on Earn, Buy Crypto, Convert, VIP Loan, Margin & Futures"
+8282,2026-03-10T04:01:40Z,MARGIN,NEAR,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-03-10
+8282,2026-03-10T04:01:40Z,MARGIN,BCH,True,,Binance Margin Will Add New Pairs - 2026-03-10
+8282,2026-03-10T04:01:40Z,MARGIN,TRX,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-03-10
+8289,2026-03-11T15:00:53Z,MARGIN,NIGHT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Midnight (NIGHT) on Earn, Buy Crypto, Convert, VIP Loan & Margin"
+8296,2026-03-13T01:50:42Z,SPOT_LISTING,KAT,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Katana (KAT) with Seed Tag Applied
+8305,2026-03-16T10:31:06Z,SPOT_LISTING,CFG,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Centrifuge (CFG) with Seed Tag Applied
+8306,2026-03-16T12:34:35Z,MARGIN,CFG,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Centrifuge (CFG) on Earn, Buy Crypto, Convert, VIP Loan, Margin & Futures"
+8307,2026-03-17T03:01:58Z,MARGIN,AAVE,True,,Binance Margin Will Add New Pairs - 2026-03-17
+8307,2026-03-17T03:01:58Z,MARGIN,TAO,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-03-17
+8307,2026-03-17T03:01:58Z,MARGIN,UNI,True,,Binance Margin Will Add New Pairs - 2026-03-17
+8307,2026-03-17T03:01:58Z,MARGIN,WLFI,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-03-17
+8316,2026-03-18T12:40:13Z,MARGIN,KAT,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Katana (KAT) on Earn, Buy Crypto, Convert, VIP Loan, Margin & Futures"
+8350,2026-03-31T04:01:17Z,MARGIN,APT,True,,Binance Margin Will Add New Pairs - 2026-03-31
+8350,2026-03-31T04:01:17Z,MARGIN,ENA,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-03-31
+8350,2026-03-31T04:01:17Z,MARGIN,FET,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-03-31
+8350,2026-03-31T04:01:17Z,MARGIN,NIGHT,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-03-31
+8350,2026-03-31T04:01:17Z,MARGIN,TRUMP,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-03-31
+8350,2026-03-31T04:01:17Z,MARGIN,WLD,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-03-31
+8378,2026-04-09T07:32:31Z,MARGIN,USDS,True,stablecoin,"Binance Will Add USDS (USDS) on Earn, Buy Crypto, Convert, VIP Loan & Margin"
+8411,2026-04-21T03:02:06Z,MARGIN,ENJ,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-04-21
+8411,2026-04-21T03:02:06Z,MARGIN,GIGGLE,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-04-21
+8411,2026-04-21T03:02:06Z,MARGIN,ORDI,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-04-21
+8415,2026-04-21T12:05:00Z,SPOT_LISTING,CHIP,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Chip (CHIP) with Seed Tag Applied
+8416,2026-04-21T13:02:12Z,MARGIN,CHIP,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Chip (CHIP) on Earn, Buy Crypto, Convert, VIP Loan, Margin & Futures"
+8429,2026-04-28T04:01:59Z,MARGIN,AVNT,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-04-28
+8429,2026-04-28T04:01:59Z,MARGIN,BIO,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-04-28
+8429,2026-04-28T04:01:59Z,MARGIN,CHIP,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-04-28
+8429,2026-04-28T04:01:59Z,MARGIN,KAT,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-04-28
+8429,2026-04-28T04:01:59Z,MARGIN,XAUT,True,stablecoin,Binance Margin Will Add New Pairs - 2026-04-28
+8446,2026-04-30T09:10:35Z,SPOT_LISTING,MEGA,True,not_on_binance_spot_usdt_before_announcement,Binance Will List MegaETH (MEGA) with Seed Tag Applied
+8449,2026-04-30T10:50:04Z,MARGIN,MEGA,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add MegaETH (MEGA) on Earn, Buy Crypto, Convert, VIP Loan, Margin & Futures"
+8470,2026-05-12T03:32:10Z,MARGIN,MEGA,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-05-12
+8470,2026-05-12T03:32:10Z,MARGIN,TON,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-05-12
+8485,2026-05-14T10:02:05Z,SPOT_LISTING,AIGENSYN,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Gensyn (AIGENSYN) with Seed Tag Applied
+8489,2026-05-14T17:08:16Z,MARGIN,AIGENSYN,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Gensyn (AIGENSYN) on Earn, Buy Crypto, Convert, VIP Loan & Margin"
+8509,2026-05-22T07:26:30Z,SPOT_LISTING,GENIUS,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Genius Terminal (GENIUS) and OpenGradient (OPG) with Seed Tag Applied
+8509,2026-05-22T07:26:30Z,SPOT_LISTING,OPG,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Genius Terminal (GENIUS) and OpenGradient (OPG) with Seed Tag Applied
+8514,2026-05-22T11:46:43Z,MARGIN,GENIUS,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Genius Terminal (GENIUS) and OpenGradient (OPG) on Earn, Buy Crypto, Convert, VIP Loan & Margin"
+8514,2026-05-22T11:46:43Z,MARGIN,OPG,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Genius Terminal (GENIUS) and OpenGradient (OPG) on Earn, Buy Crypto, Convert, VIP Loan & Margin"
+8620,2026-06-18T09:54:53Z,SPOT_LISTING,RE,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Re (RE) with Seed Tag Applied
+8623,2026-06-18T13:47:04Z,MARGIN,RE,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Re (RE) on Earn, Buy Crypto, Convert, VIP Loan, Margin & Futures"
+8632,2026-06-23T07:01:25Z,MARGIN,XLM,True,,Binance Margin Will Add New Pairs - 2026-06-23
+8654,2026-06-30T04:32:18Z,MARGIN,RE,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-06-30
+8654,2026-06-30T04:32:18Z,MARGIN,XPL,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-06-30
+8672,2026-07-02T07:47:43Z,MARGIN,GRAM,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Gram (GRAM) on Earn, Buy Crypto, Convert, VIP Loan, Margin & Futures"
+8739,2026-07-17T07:35:47Z,SPOT_LISTING,AERO,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Aerodrome (AERO) with Seed Tag Applied
+8746,2026-07-17T15:49:39Z,MARGIN,AERO,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Aerodrome (AERO) on Earn, Buy Crypto, Convert, VIP Loan & Margin"
+8905,2026-09-04T10:22:54Z,SPOT_LISTING,MARSCOIN,True,not_on_binance_spot_usdt_before_announcement,Binance Will List MarsCoin (MARSCOIN) with Seed Tag Applied
+8907,2026-09-04T12:47:29Z,MARGIN,MARSCOIN,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add MarsCoin (MARSCOIN) on Earn, Buy Crypto, Convert, VIP Loan & Margin"
+8984,2026-09-23T04:31:25Z,MARGIN,ARB,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-09-23
+8984,2026-09-23T04:31:25Z,MARGIN,ENA,False,repeat_mention_of_kind,Binance Margin Will Add New Pairs - 2026-09-23
+8994,2026-09-24T07:37:45Z,SPOT_LISTING,HYPE,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Hyperliquid (HYPE) with Seed Tag Applied
+8996,2026-09-24T10:47:40Z,MARGIN,HYPE,True,not_on_binance_spot_usdt_before_announcement,"Binance Will Add Hyperliquid (HYPE) on Earn, Buy Crypto, Convert, VIP Loan & Margin"
+9098,2026-10-29T11:55:46Z,SPOT_LISTING,PREDICT,True,not_on_binance_spot_usdt_before_announcement,Binance Will List Predict (PREDICT) with Seed Tag Applied
+9193,2026-12-02T07:01:14Z,SPOT_LISTING,MON,True,outside_study_window,Binance Will List Monad (MON) with Seed Tag Applied
+9196,2026-12-02T09:55:26Z,MARGIN,MON,True,outside_study_window,"Binance Will Add Monad (MON) on Earn, Buy Crypto, Convert, VIP Loan & Margin"
+9234,2026-12-11T09:46:53Z,MARGIN,PREDICT,True,outside_study_window,"Binance Will Add Predict (PREDICT) on Earn, Buy Crypto, Convert, VIP Loan & Margin"
