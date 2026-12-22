@@ -530,6 +530,10 @@ Each run (every 15 minutes, never overlapping):
 4. Push `claude/<task>-a<attempt>`, open a PR, publish IN_REVIEW with pr_url, commit_sha,
    result_summary and finished_at_utc in one save. Or record an OPEN clarification, or BLOCKED/FAILED.
 
+A Claude usage limit is not a task failure: the task goes BLOCKED ("Transient"), nothing else is
+promoted, and `claude_orchestrator.py` re-queues it after the reset time named in the message (or
+60 minutes) with `max_attempts` raised by one, up to 8. A review stopped by the limit is retried.
+
 Every save first checks the workbook's content md5 (Drive's `version` also moves on Drive's own
 post-upload updates, so it isn't used); a stale write is dropped, never retried.
 

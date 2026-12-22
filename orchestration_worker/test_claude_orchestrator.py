@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 
 import claude_orchestrator as co
 import claude_worker as cw
@@ -85,15 +85,38 @@ class DecideTests(unittest.TestCase):
         self.assertEqual(co.decide(q, NOW)[0], "none")
         self.assertEqual(cw.decide(q, NOW)[:2], ("resume", "A"))
 
-    def test_requeues_transient_block_after_cooldown_with_attempts_left(self):
+    def test_requeues_transient_block_after_cooldown(self):
         row = task("A", "BLOCKED", assigned="Claude", attempts=1)
         row.update(last_error="Transient, not a task failure: limit",
                    updated_at_utc=cw.utc_text(NOW - timedelta(minutes=90)))
         self.assertEqual(co.decide(queue([row]), NOW)[:2], ("requeue", "A"))
         row["updated_at_utc"] = cw.utc_text(NOW - timedelta(minutes=10))
         self.assertEqual(co.decide(queue([row]), NOW)[0], "none")
+        # A usage limit is not a real attempt: used-up attempts do not strand the task...
         row.update(updated_at_utc=cw.utc_text(NOW - timedelta(hours=3)), attempt_count=2)
-        self.assertEqual(co.decide(queue([row]), NOW)[0], "none")
+        self.assertEqual(co.decide(queue([row]), NOW)[:2], ("requeue", "A"))
+        # ...but there is a ceiling, and a task at the ceiling does not hold the queue.
+        row["attempt_count"] = co.MAX_TRANSIENT_ATTEMPTS
+        self.assertEqual(co.decide(queue([row, task("B", "BACKLOG")]), NOW)[:2], ("promote", "B"))
+
+    def test_waits_for_the_stated_reset_and_promotes_nothing_meanwhile(self):
+        row = task("A", "BLOCKED", assigned="Claude", attempts=2)
+        row.update(last_error="Transient, not a task failure: You've hit your weekly limit \u00b7 resets Dec 21, 2am "
+                              "(Europe/Dublin)", updated_at_utc="2026-12-19T23:08:13Z")
+        tasks = [row, task("B", "BACKLOG")]
+        before, after = (datetime(2026, 12, 21, h, m, tzinfo=timezone.utc) for h, m in ((1, 59), (2, 0)))
+        self.assertEqual(co.decide(queue(tasks), before)[0], "none")
+        self.assertIn("2026-12-21T02:00:00Z", co.decide(queue(tasks), before)[2])
+        self.assertEqual(co.decide(queue(tasks), after)[:2], ("requeue", "A"))
+
+    def test_reset_time_formats(self):
+        def due(message, blocked="2026-12-30T22:30:00Z"):
+            return cw.utc_text(co.retry_at({"last_error": "Transient: " + message, "updated_at_utc": blocked}))
+        self.assertEqual(due("resets 3:30am (Europe/Dublin)"), "2026-12-31T03:30:00Z")
+        self.assertEqual(due("resets Jan 2, 12pm (Europe/Dublin)"), "2027-01-02T12:00:00Z")
+        self.assertEqual(due("resets 11pm (Europe/Dublin)"), "2026-12-30T23:30:00Z")  # cool-down still applies
+        self.assertEqual(due("no time given"), "2026-12-30T23:30:00Z")
+        self.assertEqual(due("resets Feb 31, 2am (Europe/Dublin)"), "2026-12-30T23:30:00Z")
 
 
 class WriteTests(unittest.TestCase):
@@ -107,7 +130,7 @@ class WriteTests(unittest.TestCase):
         book = FakeBook(workbook_bytes([row]))
         co.requeue(book, "C")
         row = book.fetch().task("C")
-        self.assertEqual((row["status"], row["assigned_to"]), ("READY", None))
+        self.assertEqual((row["status"], row["assigned_to"], row["max_attempts"]), ("READY", None, 3))
 
     def test_approval_sets_merge_ready_with_exact_head(self):
         book = FakeBook(workbook_bytes([in_review()]))
@@ -179,12 +202,20 @@ class WriteTests(unittest.TestCase):
         co.review(book, book.fetch(), "A", reviewer=reviewer(APPROVE), details=details(head="d" * 40))
         self.assertEqual(book.fetch().task("A")["status"], "IN_REVIEW")
 
+    def test_usage_limit_during_review_never_escalates(self):
+        limit = json.dumps({"is_error": True, "result": "You've hit your weekly limit \u00b7 resets 2am"})
+        book = FakeBook(workbook_bytes([in_review()]))
+        for _ in range(3):
+            result = co.review(book, book.fetch(), "A", reviewer=lambda p, h: limit, details=details())
+            self.assertEqual((result["action"], book.saves), ("review_deferred", []))
+        self.assertEqual(co.decide(book.fetch(), NOW)[0], "review")
+
     def test_reviewer_failure_is_retried_once_then_left_to_owner(self):
         book = FakeBook(workbook_bytes([in_review(), task("B", "BACKLOG")]))
         result = co.review(book, book.fetch(), "A", reviewer=lambda p, h: "no verdict", details=details())
         self.assertEqual((result["action"], book.saves), ("review_failed", []))
         self.assertEqual(co.decide(book.fetch(), NOW)[0], "review")
-        co.review(book, book.fetch(), "A", reviewer=lambda p, h: {"error": "usage limit"}, details=details())
+        co.review(book, book.fetch(), "A", reviewer=lambda p, h: {"error": "crashed"}, details=details())
         row = book.fetch().task("A")
         self.assertEqual(row["status"], "IN_REVIEW")
         self.assertIn("review failed 2 times", row["last_error"])
