@@ -41,15 +41,16 @@ if ($Uninstall -or $Disable -or $Enable) {
 }
 
 $flowPython = Join-Path $Root '.venv\Scripts\python.exe'
+$flowPythonw = Join-Path $Root '.venv\Scripts\pythonw.exe'  # no console window that can be closed by accident
 $flowScript = Join-Path $Root 'scripts\dev028_flow_collector.py'
-foreach ($flowPath in @($flowPython, $flowScript, (Join-Path $Root 'research\dev028\universe.json'))) {
+foreach ($flowPath in @($flowPython, $flowPythonw, $flowScript, (Join-Path $Root 'research\dev028\universe.json'))) {
     if (-not (Test-Path -LiteralPath $flowPath)) { throw "Missing: $flowPath" }
 }
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $flowDrive = (Get-Item -LiteralPath $Out).PSDrive
 if ($flowDrive -and $flowDrive.Free -lt 5GB) { throw "Less than 5 GB free on $($flowDrive.Name): the collector would refuse to write." }
 
-$flowAction = New-ScheduledTaskAction -Execute $flowPython `
+$flowAction = New-ScheduledTaskAction -Execute $flowPythonw `
     -Argument "-B `"$flowScript`" --out `"$Out`"" -WorkingDirectory $Root
 # Restart on failure: every minute, practically unlimited. No time limit. One instance only (the collector also
 # holds a lock file in the output folder).
@@ -57,6 +58,9 @@ $flowSettings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -Start
     -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) `
     -ExecutionTimeLimit ([TimeSpan]::Zero) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 $flowIdentity = [Security.Principal.WindowsIdentity]::GetCurrent()
+# Watchdog: Windows does not restart a task that ended by Ctrl+C or a closed window (2026-12-21: 24 h of data lost).
+# Starting it again every 5 minutes is a no-op while it runs (IgnoreNew + lock file).
+$flowWatchdog = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
 
 if ($AtBoot) {
     $flowAdmin = [Security.Principal.WindowsPrincipal]::new($flowIdentity)
@@ -75,12 +79,12 @@ if ($AtBoot) {
     $flowPrincipal = New-ScheduledTaskPrincipal -UserId 'S-1-5-19' -LogonType ServiceAccount -RunLevel Limited
     $flowBoot = New-ScheduledTaskTrigger -AtStartup
     $flowBoot.Delay = 'PT2M'
-    $flowTriggers = @($flowBoot, (New-ScheduledTaskTrigger -AtLogOn))
+    $flowTriggers = @($flowBoot, (New-ScheduledTaskTrigger -AtLogOn), $flowWatchdog)
 } else {
     $flowPrincipal = New-ScheduledTaskPrincipal -UserId $flowIdentity.Name -LogonType Interactive -RunLevel Limited
     $flowLogon = New-ScheduledTaskTrigger -AtLogOn -User $flowIdentity.Name
     $flowLogon.Delay = 'PT1M'
-    $flowTriggers = @($flowLogon)
+    $flowTriggers = @($flowLogon, $flowWatchdog)
 }
 
 Register-ScheduledTask -TaskName $flowName -Action $flowAction -Trigger $flowTriggers -Settings $flowSettings `

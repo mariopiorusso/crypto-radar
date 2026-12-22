@@ -12,8 +12,10 @@ at most per run, and only in states the WorkerProtocol gives to the orchestrator
                  (the worker resumes the same branch), at most MAX_REVIEW_ROUNDS times;
    - otherwise, or when the PR touches anything outside research paths, it stays
      IN_REVIEW with last_error "Needs owner review", and is not reviewed again at that head.
-2. BLOCKED with a transient error (e.g. a Claude usage limit) and attempts left, after a
-   cool-down -> READY again.
+2. BLOCKED with a transient error (e.g. a Claude usage limit): once the limit's stated reset
+   time (or a cool-down) has passed -> READY again, with max_attempts raised by one because the
+   run did not count as a real attempt (up to MAX_TRANSIENT_ATTEMPTS). Until then nothing is
+   promoted, since any other task would hit the same limit.
 3. Nothing in flight -> promote the best BACKLOG task whose dependencies are DONE and whose
    spec and acceptance rows are filled, to READY. A dependency that closed NOT APPLICABLE
    (or was CANCELLED/FAILED) holds its dependents for the owner (accept it with "ID:ANY").
@@ -28,7 +30,8 @@ import json
 import os
 import re
 import shutil
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import claude_worker as cw
 from claude_worker import (ACTIVE, DONE, Stop, as_int, blocking, log, parse_utc, read_rows, text,
@@ -38,6 +41,7 @@ ORCHESTRATOR_NAME = "Claude-orchestrator"
 MAX_IN_FLIGHT = int(os.getenv("CLAUDE_ORCHESTRATOR_MAX_IN_FLIGHT", "1"))
 MAX_REVIEW_ROUNDS = int(os.getenv("CLAUDE_ORCHESTRATOR_REVIEW_ROUNDS", "2"))
 REQUEUE_COOLDOWN = timedelta(minutes=60)
+MAX_TRANSIENT_ATTEMPTS = 8  # hard ceiling on max_attempts, so a permanent "transient" error stops
 IN_FLIGHT = {"READY", "CLAIMED", "IN_PROGRESS", "IN_REVIEW", "MERGE_READY"}
 # Research deliverables can be approved automatically; anything else needs the owner.
 AUTO_APPROVE_PATHS = ("docs/", "research/", "scripts/", "tests/")
@@ -95,6 +99,41 @@ def escalated_at(task):
     return re.findall(r"review_escalated_head=([0-9a-f]{40})", text(task["result_summary"]))
 
 
+RESET_AT = re.compile(r"resets (?:at )?(?:([A-Z][a-z]{2}) (\d{1,2})(?:,| at)? )?(\d{1,2})(?::(\d{2}))? ?([ap]m)"
+                      r"(?: \(([A-Za-z_/+-]+)\))?")
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def retry_at(task):
+    """When a transient BLOCKED task may run again: the reset time named in the error
+    ("resets Dec 21, 2am (Europe/Dublin)"), never sooner than the cool-down. None if undated."""
+    blocked = parse_utc(task["updated_at_utc"])
+    if not blocked:
+        return None
+    earliest = blocked + REQUEUE_COOLDOWN
+    match = RESET_AT.search(text(task["last_error"]))
+    if not match:
+        return earliest
+    month, day, hour, minute, half, zone = match.groups()
+    try:
+        tz = ZoneInfo(zone) if zone else None
+    except Exception:  # Windows without tzdata: the message uses this machine's own zone
+        tz = None
+    try:
+        local = blocked.astimezone(tz)
+        reset = datetime(local.year, MONTHS.index(month) + 1 if month else local.month,
+                         int(day) if day else local.day,
+                         int(hour) % 12 + (12 if half == "pm" else 0), int(minute or 0))
+        if month and reset < local.replace(tzinfo=None) - timedelta(days=180):
+            reset = reset.replace(year=reset.year + 1)
+        elif not month and reset <= local.replace(tzinfo=None):
+            reset += timedelta(days=1)
+        reset = reset.replace(tzinfo=tz) if tz else reset.astimezone()
+        return max(earliest, reset.astimezone(timezone.utc))
+    except ValueError:
+        return earliest
+
+
 def decide(queue, now=None):
     """Return (action, task_id, detail) for the orchestrator. Pure: no I/O."""
     now = now or utc_now()
@@ -115,12 +154,18 @@ def decide(queue, now=None):
     if any(s == "IN_REVIEW" for s in statuses.values()):
         return "none", None, "IN_REVIEW waits for the owner"
 
+    waiting = None
     for task in sorted(queue.tasks, key=lambda t: as_int(t["queue_order"], 10**9)):
-        updated = parse_utc(task["updated_at_utc"])
-        if statuses[text(task["task_id"])] == "BLOCKED" and text(task["last_error"]).startswith("Transient") \
-                and as_int(task["attempt_count"]) < as_int(task["max_attempts"]) \
-                and updated and now - updated >= REQUEUE_COOLDOWN:
+        if statuses[text(task["task_id"])] != "BLOCKED" or not text(task["last_error"]).startswith("Transient") \
+                or as_int(task["attempt_count"]) >= MAX_TRANSIENT_ATTEMPTS:
+            continue
+        due = retry_at(task)
+        if due and now >= due:
             return "requeue", text(task["task_id"]), "transient BLOCKED"
+        if due and waiting is None:
+            waiting = "waiting until " + utc_text(due) + " to retry " + text(task["task_id"])
+    if waiting:
+        return "none", None, waiting
 
     if sum(s in IN_FLIGHT for s in statuses.values()) >= MAX_IN_FLIGHT:
         return "none", None, "enough work in flight"
@@ -169,6 +214,7 @@ def requeue(book, task_id):
     now = utc_now()
     write_row(queue.workbook["Tasks"], task["_row"], {
         "status": "READY", "assigned_to": None, "claimed_at_utc": None, "lease_until_utc": None,
+        "max_attempts": min(MAX_TRANSIENT_ATTEMPTS, max(as_int(task["max_attempts"]), as_int(task["attempt_count"])) + 1),
         "last_error": "Re-queued by " + ORCHESTRATOR_NAME + " after: " + text(task["last_error"])[:400],
         "updated_at_utc": utc_text(now)})
     book.save(queue, "requeue " + task_id)
@@ -378,7 +424,10 @@ def clear_failures(head):
 def review_failed(book, task_id, head, detail):
     """A reviewer run that gives no verdict is retried on the next run, but only
     MAX_REVIEW_FAILURES times per PR head; then the PR is left to the owner, so a broken
-    review never re-runs Claude every 15 minutes."""
+    review never re-runs Claude every 15 minutes. A Claude usage limit is not counted."""
+    if cw.USAGE_LIMIT.search(detail):  # not the PR's fault: try again next run, never hand it to the owner
+        log("review_deferred", task_id=task_id, head=head, detail=detail[:300])
+        return {"action": "review_deferred", "task_id": task_id}
     failures = load_failures()
     failures[head] = failures.get(head, 0) + 1
     failures_path().parent.mkdir(parents=True, exist_ok=True)

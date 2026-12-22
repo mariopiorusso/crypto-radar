@@ -565,7 +565,7 @@ def setup_logging(out, verbose=False):
     logdir.mkdir(parents=True, exist_ok=True)
     fh = logging.handlers.RotatingFileHandler(logdir / 'collector.log', maxBytes=1_000_000, backupCount=5,
                                               encoding='utf-8')
-    handlers = [fh, logging.StreamHandler(sys.stderr)]
+    handlers = [fh] + ([logging.StreamHandler(sys.stderr)] if sys.stderr else [])  # none under pythonw
     logging.basicConfig(level=logging.DEBUG if verbose else logging.INFO, handlers=handlers,
                         format='%(asctime)s %(levelname)s %(message)s')
     logging.Formatter.converter = time.gmtime

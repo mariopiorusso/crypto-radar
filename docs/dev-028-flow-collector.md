@@ -122,10 +122,10 @@ The worker did **not** run any of these commands.
 .\scripts\install_dev028_collector.ps1 -Uninstall # stop and remove the task; data is kept
 ```
 
-Task name: `Crypto Radar - Flow Collector`. Action: `C:\crypto-radar\.venv\Scripts\python.exe -B
+Task name: `Crypto Radar - Flow Collector`. Action: `C:\crypto-radar\.venv\Scripts\pythonw.exe -B
 scripts\dev028_flow_collector.py --out C:\crypto-radar-data\dev028`. Settings: one instance only, restart every
-minute on failure (up to 999 times), no run-time limit, runs on battery. Without admin rights Windows allows only a
-logon trigger for your own account, so collection pauses while you are logged off. `-AtBoot` needs an
+minute on failure (up to 999 times), no run-time limit, runs on battery. It is also started every 5 minutes, which
+does nothing while it runs. Without admin rights Windows allows no boot trigger, and the task runs only in your own session, so collection pauses while you are logged off. `-AtBoot` needs an
 administrator PowerShell. It grants LOCAL SERVICE read access to the code and Python runtime and write access to
 the output folder only, the same pattern as `install_startup_tasks.ps1`. The installer refuses to install if the
 output drive has less than 5 GB free.
@@ -151,6 +151,13 @@ the missing hours, disk used and growth per week. An hour counts as covered for 
 - Worst case: every one of the 104 bucket cells non-zero with long numbers (≈ 1 KB per row) gives ≈ 12 MB per
   week, still well under the 50 MB/week limit.
 - Against C: (about 41 GB free on 2026-12-16), 8 weeks use about 45 MB.
+
+### Incident 2026-12-21
+
+The collector ended at 11:34 UTC with exit code 0xC000013A (console closed or Ctrl+C) and stayed down for about 24 h,
+because Windows doesn't restart a task that ends that way and the only trigger was logon. The install script now
+uses `pythonw.exe` (no console window) and a trigger that starts the task again every 5 minutes if it isn't running.
+Re-run the install script to apply it. The lost hours count as missing in the criterion below.
 
 ## 7. Pre-registered operational success criterion (fixed 2026-12-19, before install)
 
