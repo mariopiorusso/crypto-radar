@@ -152,6 +152,13 @@ the missing hours, disk used and growth per week. An hour counts as covered for 
   week, still well under the 50 MB/week limit.
 - Against C: (about 41 GB free on 2026-12-16), 8 weeks use about 45 MB.
 
+### Incident 2026-12-21
+
+The collector ended at 11:34 UTC with exit code 0xC000013A (console closed or Ctrl+C) and stayed down for about 24 h,
+because Windows doesn't restart a task that ends that way and the only trigger was logon. The install script now
+uses `pythonw.exe` (no console window) and a trigger that starts the task again every 5 minutes if it isn't running.
+Re-run the install script to apply it. The lost hours count as missing in the criterion below.
+
 ## 7. Pre-registered operational success criterion (fixed 2026-12-19, before install)
 
 Over the **8 weeks after install**, with `scripts/dev028_health.py` as the measuring tool:
