@@ -1,5 +1,8 @@
 """Shared constants and helpers for DEV-031: URLs, universe, disk guard, HTTP session."""
 import csv
+import hashlib
+import json
+import os
 import shutil
 from datetime import date, timedelta
 from pathlib import Path
@@ -10,6 +13,10 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'data' / 'dev031'
 PLAN = ROOT / 'docs' / 'prereg' / 'dev-031-plan.json'
 PLAN_SHA = ROOT / 'docs' / 'prereg' / 'dev-031-plan.sha256'
+# SHA-256 of the committed plan PR-DEV031-v1 (commit 336e8c0); code refuses to run on any other plan bytes.
+PLAN_SHA256 = '395d189ca6e8ccc2fee260ca6a29eaca45d130c6836b5f021d105f042d0f5948'
+# Owner decision (clarification, Option A): collection output lives outside the repo; only this collector writes there.
+DEFAULT_OUT = Path(os.environ.get('DEV031_OUT', 'C:/crypto-radar-data/dev031'))
 UNIVERSE_CSV = ROOT / 'docs' / 'dev-019-universe-coverage.csv'
 
 BASE = 'https://data.binance.vision/data/futures/um'
@@ -33,6 +40,22 @@ def daily_url(sym, d):
 
 def monthly_url(sym, ym):
     return f'{BASE}/monthly/aggTrades/{sym}/{sym}-aggTrades-{ym}.zip'
+
+
+def btc_kline_url(ym):
+    return f'{BASE}/monthly/klines/BTCUSDT/1d/BTCUSDT-1d-{ym}.zip'
+
+
+def load_plan():
+    """Return (plan, digest); raise SystemExit unless the plan bytes match PLAN_SHA256 and the .sha256 file."""
+    if not PLAN.exists():
+        raise SystemExit(f'REFUSED: no pre-registered plan at {PLAN}')
+    raw = PLAN.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    recorded = PLAN_SHA.read_text().split()[0] if PLAN_SHA.exists() else None
+    if digest != PLAN_SHA256 or recorded != PLAN_SHA256:
+        raise SystemExit(f'REFUSED: plan SHA-256 {digest} does not match the committed {PLAN_SHA256}')
+    return json.loads(raw.decode('utf-8')), digest
 
 
 def free_bytes(path=None):

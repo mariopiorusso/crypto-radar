@@ -1,0 +1,50 @@
+{
+ "task": "DEV-031",
+ "stage": "PREPARATION (owner decision, Option A): plan + collector + test runner. No study-window aggTrades processed, no in-window return computed.",
+ "verdict": "NOT YET TESTED: pending the separate collection run and the later test task",
+ "plan": {
+  "id": "PR-DEV031-v1",
+  "path": "docs/prereg/dev-031-plan.json",
+  "sha256": "395d189ca6e8ccc2fee260ca6a29eaca45d130c6836b5f021d105f042d0f5948",
+  "commit": "336e8c0",
+  "committed_before_any_study_window_aggtrades": true
+ },
+ "subset": {
+  "coins": 20,
+  "months": "2024-01..2026-11 (35)",
+  "files": 735,
+  "files_note": "700 monthly aggTrades zips + 35 BTCUSDT 1d kline monthly zips",
+  "expected_transfer_bytes": 32075922329,
+  "selection_inputs": "HEAD sizes and listing dates only"
+ },
+ "weeks": {"total": 148, "in_sample": 59, "test": 89, "test_halves": [45, 44]},
+ "this_run": {
+  "study_window_files_processed": 0,
+  "smoke_test": {
+   "purpose": "end-to-end check of the real collector on Binance's real monthly-zip and kline formats, outside the study window; aggregates discarded",
+   "files": ["BTCUSDT 1d klines 2023-12 (2,129 bytes)", "ALGOUSDT aggTrades 2023-12 (31,407,596 bytes, 1,998,683 rows, 744 hours)"],
+   "sha256_checked_against_checksum": true,
+   "seconds_end_to_end": 15.4,
+   "aggtrades_seconds": 14.05,
+   "bytes_transferred": 31409911,
+   "raw_files_left": 0,
+   "kept_bytes_before_discard": 232899,
+   "kept_bytes_after_discard": 0
+  },
+  "bytes_transferred_total_this_run": 31409911,
+  "bytes_kept_this_run": 0,
+  "disk_free_before_bytes": 292452823040,
+  "disk_free_after_bytes": 292452577280,
+  "disk_free_note": "drive C: (holds both the worker data/ and the default --out C:/crypto-radar-data/dev031); after-value measured with the smoke output still present, before it was deleted"
+ },
+ "projection_for_collection": {
+  "transfer_gb": 32.1,
+  "transfer_cap_gb": 40,
+  "processing_hours": "about 4 to 4.5 (0.45 s per MB measured on the smoke file, plus per-file round trips)",
+  "kept_mb": "about 165 (0.23 MB per coin-month x 700, plus BTC opens)",
+  "kept_cap_mb": 1000
+ },
+ "tests": "python -m unittest tests.test_dev031_whale_flow: 28 tests OK (pytest is not installed in this environment)",
+ "results_at_costs": {"0.2%": "PENDING", "0.5%": "PENDING", "1.0%": "PENDING"},
+ "pb1_comparison": "PENDING"
+}
