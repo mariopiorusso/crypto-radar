@@ -44,7 +44,7 @@
   "kept_mb": "about 165 (0.23 MB per coin-month x 700, plus BTC opens)",
   "kept_cap_mb": 1000
  },
- "tests": "python -m unittest tests.test_dev031_whale_flow: 28 tests OK (pytest is not installed in this environment)",
+ "tests": "python -m unittest tests.test_dev031_whale_flow: 29 tests OK (pytest is not installed in this environment)",
  "results_at_costs": {"0.2%": "PENDING", "0.5%": "PENDING", "1.0%": "PENDING"},
  "pb1_comparison": "PENDING"
 }

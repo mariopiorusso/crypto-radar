@@ -113,7 +113,8 @@ class PlanTests(unittest.TestCase):
 
     def test_hash_committed_and_matches(self):
         self.assertEqual(self.digest, cm.PLAN_SHA256)
-        self.assertEqual(hashlib.sha256(cm.PLAN.read_bytes()).hexdigest(), cm.PLAN_SHA.read_text().split()[0])
+        self.assertEqual(hashlib.sha256(cm.PLAN.read_bytes().replace(b'\r\n', b'\n')).hexdigest(),
+                         cm.PLAN_SHA.read_text().split()[0])
 
     def test_code_constants_equal_plan(self):
         p = self.plan
@@ -150,6 +151,16 @@ class PlanTests(unittest.TestCase):
         self.assertEqual((len(ins), len(tst)), (59, 89))
         self.assertEqual(len(ins), math.floor(0.4 * (len(ins) + len(tst))))
         self.assertEqual(tst[0] - ins[-1], 7 * DAY)
+
+    def test_crlf_checkout_still_verifies(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / 'plan.json'
+            p.write_bytes(cm.PLAN.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n'))
+            with mock.patch.object(cm, 'PLAN', p):
+                self.assertEqual(cm.load_plan()[1], cm.PLAN_SHA256)
+            p.write_bytes(p.read_bytes().replace(b'ALGOUSDT', b'ALGOUSDX'))
+            with mock.patch.object(cm, 'PLAN', p), self.assertRaises(SystemExit):
+                cm.load_plan()
 
     def test_hash_mismatch_refused(self):
         with mock.patch.object(cm, 'PLAN_SHA256', '0' * 64):

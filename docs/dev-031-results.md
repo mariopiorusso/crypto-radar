@@ -125,10 +125,10 @@ C:\crypto-radar\.venv\Scripts\python.exe -B -m research.whale_flow.evaluate test
 
 ## 5. Tests
 
-Command: `python -m unittest tests.test_dev031_whale_flow`. Result: **28 tests, OK**. pytest is not installed in any
+Command: `python -m unittest tests.test_dev031_whale_flow`. Result: **29 tests, OK**. pytest is not installed in any
 interpreter in this environment. The tests cover:
 
-- plan hash and code constants equal to the plan;
+- plan hash (also on a CRLF checkout) and code constants equal to the plan;
 - subset and period arithmetic;
 - point-in-time threshold, sides, hours, and out-of-order/out-of-month rows;
 - BTC kline parsing;

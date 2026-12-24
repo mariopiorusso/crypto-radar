@@ -50,7 +50,8 @@ def load_plan():
     """Return (plan, digest); raise SystemExit unless the plan bytes match PLAN_SHA256 and the .sha256 file."""
     if not PLAN.exists():
         raise SystemExit(f'REFUSED: no pre-registered plan at {PLAN}')
-    raw = PLAN.read_bytes()
+    # Hash the committed (LF) bytes: a Windows checkout with core.autocrlf=true may turn LF into CRLF on disk.
+    raw = PLAN.read_bytes().replace(b'\r\n', b'\n')
     digest = hashlib.sha256(raw).hexdigest()
     recorded = PLAN_SHA.read_text().split()[0] if PLAN_SHA.exists() else None
     if digest != PLAN_SHA256 or recorded != PLAN_SHA256:
