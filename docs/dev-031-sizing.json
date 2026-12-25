@@ -1,0 +1,120 @@
+{
+ "free_bytes_at_start": 298627186688,
+ "universe_coins": 71,
+ "universe_bytes_2024_01_2026_11": 179498138436,
+ "head_requests": 2485,
+ "head_missing_or_error": 461,
+ "samples": [
+  {
+   "symbol": "SOLUSDT",
+   "date": "2023-12-13",
+   "seconds": 8.23,
+   "bytes": 13755229,
+   "rows": 1109019,
+   "sha256_ok": true,
+   "free_before": 298627149824,
+   "raw_left": 0
+  },
+  {
+   "symbol": "LINKUSDT",
+   "date": "2023-12-13",
+   "seconds": 3.33,
+   "bytes": 3967757,
+   "rows": 261020,
+   "sha256_ok": true,
+   "free_before": 298627067904,
+   "raw_left": 0
+  },
+  {
+   "symbol": "AAVEUSDT",
+   "date": "2023-12-13",
+   "seconds": 2.78,
+   "bytes": 1324209,
+   "rows": 95242,
+   "sha256_ok": true,
+   "free_before": 298627043328,
+   "raw_left": 0
+  }
+ ],
+ "time_model": {
+  "seconds_per_file": 1.889,
+  "seconds_per_mb": 0.455
+ },
+ "coins_with_full_history": 38,
+ "cheapest_order": [
+  "ALGOUSDT",
+  "CRVUSDT",
+  "KASUSDT",
+  "ATOMUSDT",
+  "QNTUSDT",
+  "DASHUSDT",
+  "ICPUSDT",
+  "TRXUSDT",
+  "PYTHUSDT",
+  "DOTUSDT",
+  "VETUSDT",
+  "CAKEUSDT",
+  "STXUSDT",
+  "FILUSDT",
+  "NEARUSDT",
+  "LTCUSDT",
+  "UNIUSDT",
+  "ETCUSDT",
+  "ARBUSDT",
+  "XMRUSDT",
+  "ADAUSDT",
+  "AAVEUSDT",
+  "HBARUSDT",
+  "INJUSDT",
+  "LINKUSDT",
+  "XLMUSDT",
+  "AVAXUSDT",
+  "APTUSDT",
+  "BCHUSDT",
+  "TIAUSDT",
+  "BNBUSDT",
+  "WLDUSDT",
+  "SUIUSDT",
+  "XRPUSDT",
+  "DOGEUSDT",
+  "ZECUSDT",
+  "SOLUSDT",
+  "1000PEPEUSDT"
+ ],
+ "projections": {
+  "20coins_13m_2025-11_2026-11": {
+   "n_coins": 20,
+   "n_months": 13,
+   "transfer_gb": 10.13,
+   "daily_files": 7904,
+   "minutes_daily_files": 325.7,
+   "minutes_monthly_files": 85.1
+  },
+  "20coins_35m_2024-01_2026-11": {
+   "n_coins": 20,
+   "n_months": 35,
+   "transfer_gb": 32.08,
+   "daily_files": 21280,
+   "minutes_daily_files": 913.4,
+   "minutes_monthly_files": 265.5
+  },
+  "30coins_13m_2025-11_2026-11": {
+   "n_coins": 30,
+   "n_months": 13,
+   "transfer_gb": 17.66,
+   "daily_files": 11856,
+   "minutes_daily_files": 507.3,
+   "minutes_monthly_files": 146.3
+  },
+  "30coins_35m_2024-01_2026-11": {
+   "n_coins": 30,
+   "n_months": 35,
+   "transfer_gb": 65.49,
+   "daily_files": 31920,
+   "minutes_daily_files": 1502.0,
+   "minutes_monthly_files": 530.0
+  }
+ },
+ "max_months_20_cheapest_daily_in_70min": 2,
+ "max_months_note": "includes the 30-day threshold warm-up month, so usable signal months = this - 1"
+}
