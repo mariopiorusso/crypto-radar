@@ -1,0 +1,103 @@
+{
+ "task": "DEV-032",
+ "step": 1,
+ "checked_utc": "2026-12-26T00:09:10+00:00",
+ "user_agent": "crypto-radar-research/1.0",
+ "note": "Metadata only. No relation between flows and returns was computed in this step.",
+ "source_file": {
+  "url": "https://raw.githubusercontent.com/coinmetrics/data/master/csv/btc.csv",
+  "status": "OK",
+  "path": "data/dev032/raw/coinmetrics_btc.csv",
+  "bytes": 2482497,
+  "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+  "rows": 6351,
+  "columns_present": {
+   "time": true,
+   "FlowInExNtv": true,
+   "FlowOutExNtv": true
+  },
+  "first_row_day": "2009-01-03",
+  "last_row_day": "2026-05-24",
+  "flow_first_day": "2011-04-24",
+  "flow_last_day": "2026-05-23",
+  "flow_days": 5509,
+  "flow_gaps": []
+ },
+ "licence_file": {
+  "url": "https://raw.githubusercontent.com/coinmetrics/data/master/LICENSE",
+  "status": "OK",
+  "path": "data/dev032/raw/coinmetrics_LICENSE.txt",
+  "bytes": 289,
+  "sha256": "197c6cdd1642545c2300d4353b1ec4be6a3b888073ad969079c224998cbc0732"
+ },
+ "readme_file": {
+  "url": "https://raw.githubusercontent.com/coinmetrics/data/master/README.md",
+  "status": "OK",
+  "path": "data/dev032/raw/coinmetrics_README.md",
+  "bytes": 1496,
+  "sha256": "9c9d798a88a688f4d25791a953d1f01acda99b9ef5cb5d2481ec577b28af84ae"
+ },
+ "github_commits_btc_csv": {
+  "url": "https://api.github.com/repos/coinmetrics/data/commits?path=csv/btc.csv&per_page=3",
+  "status": "OK",
+  "path": "data/dev032/raw/coinmetrics_commits.json",
+  "bytes": 10162,
+  "sha256": "07a7d23ee2cac5e510280cee483a60f2fba00d8297fa4e9b5deff8c02eb29af8"
+ },
+ "community_api_flows": {
+  "url": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=FlowInExNtv,FlowOutExNtv&start_time=2026-05-01&page_size=1000",
+  "status": "OK",
+  "path": "data/dev032/raw/coinmetrics_api_flows.json",
+  "bytes": 70591,
+  "sha256": "d41e48c7a11baa1aab72a89c8927f1623b2a3ba83911136a31cf2e9216990f97"
+ },
+ "community_api_catalog": {
+  "url": "https://community-api.coinmetrics.io/v4/catalog-v2/asset-metrics?assets=btc&metrics=FlowInExNtv,FlowOutExNtv",
+  "status": "OK",
+  "path": "data/dev032/raw/coinmetrics_api_catalog.json",
+  "bytes": 369,
+  "sha256": "d55c11985bbcc209af9b3c2dd4ca3c727562072281af9dd91be617d60260f730"
+ },
+ "community_api_full": {
+  "url": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=FlowInExNtv,FlowOutExNtv&start_time=2011-04-24&page_size=10000",
+  "status": "OK",
+  "pages": 1,
+  "rows": 5724,
+  "first_day": "2011-04-24",
+  "last_day": "2026-12-24",
+  "path": "data/dev032/raw/coinmetrics_api_flows_full.json",
+  "bytes": 1788174,
+  "sha256": "1d977004332877c054fb5a35bee2ad63102e6e89406bcf2e71432e0ffb4d78a6"
+ },
+ "vintage_compare_flows_only": {
+  "api_gaps": [],
+  "common_days": 5509,
+  "by_window": {
+   "2018-2022": {
+    "days": 1826,
+    "days_netflow_differs_gt_1btc": 0,
+    "max_abs_netflow_diff_btc": 0.0,
+    "median_abs_rel_diff_inflow": 0.0,
+    "max_abs_rel_diff_inflow": 0.0
+   },
+   "2023-2026-05-23": {
+    "days": 1239,
+    "days_netflow_differs_gt_1btc": 0,
+    "max_abs_netflow_diff_btc": 0.0,
+    "median_abs_rel_diff_inflow": 0.0,
+    "max_abs_rel_diff_inflow": 0.0
+   },
+   "2026-05-01..23": {
+    "days": 23,
+    "days_netflow_differs_gt_1btc": 0,
+    "max_abs_netflow_diff_btc": 0.0,
+    "median_abs_rel_diff_inflow": 0.0,
+    "max_abs_rel_diff_inflow": 0.0
+   }
+  },
+  "api_status_counts": {
+   "flash": 5724
+  },
+  "api_first_flash_day": "2011-04-24"
+ }
+}

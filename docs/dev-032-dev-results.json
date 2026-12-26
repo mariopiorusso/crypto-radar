@@ -1,0 +1,759 @@
+{
+ "task": "DEV-032",
+ "plan_id": "PR-DEV032-v1",
+ "plan_sha256": "736405c35cbf87d0507b9e3a33d0ad7da5ed6edb048eee6cfde031b64d5a5ae4",
+ "period": "development",
+ "range": [
+  "2019-01-01",
+  "2022-12-31"
+ ],
+ "run_utc": "2026-12-26T00:13:35+00:00",
+ "data_sha256": {
+  "coinmetrics_btc.csv": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+  "coinmetrics_api_flows_full.json": "1d977004332877c054fb5a35bee2ad63102e6e89406bcf2e71432e0ffb4d78a6",
+  "btc_klines": "docs/dev-032-data-manifest.json"
+ },
+ "inputs_last_day": {
+  "btc_close": "2022-12-31",
+  "flows": "2022-12-31"
+ },
+ "variants": {
+  "lag2_primary": {
+   "lag_days": 2,
+   "first_defined_signal_day": "2018-03-01",
+   "switches": 22,
+   "on_fraction": 0.944558521560575,
+   "state_on_first_day": "ON",
+   "n_risk_off_spells": 11,
+   "spells": [
+    {
+     "first_off_day": "2019-06-21",
+     "last_off_day": "2019-06-27",
+     "days": 7,
+     "trigger_z": 2.243542560594573,
+     "btc_return_during_spell": 0.19048514676708916,
+     "btc_max_drawdown_during_spell": -0.13470573859383828,
+     "btc_return_30d_after_spell": -0.16358972955845497,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2020-03-14",
+     "last_off_day": "2020-03-20",
+     "days": 7,
+     "trigger_z": 2.2500867904538326,
+     "btc_return_during_spell": 0.1128885383429532,
+     "btc_max_drawdown_during_spell": -0.0985247194636647,
+     "btc_return_30d_after_spell": 0.14695990567557304,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2020-07-30",
+     "last_off_day": "2020-08-05",
+     "days": 7,
+     "trigger_z": 2.106143831155043,
+     "btc_return_during_spell": 0.058049480520299346,
+     "btc_max_drawdown_during_spell": -0.06184302064964742,
+     "btc_return_30d_after_spell": -0.11057215423532407,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2020-11-28",
+     "last_off_day": "2020-12-04",
+     "days": 7,
+     "trigger_z": 2.331139516786731,
+     "btc_return_during_spell": 0.08815882825189969,
+     "btc_max_drawdown_during_spell": -0.05307457857916398,
+     "btc_return_30d_after_spell": 0.7693903440761976,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2020-12-19",
+     "last_off_day": "2020-12-25",
+     "days": 7,
+     "trigger_z": 2.5294034729914094,
+     "btc_return_during_spell": 0.06946176093448897,
+     "btc_max_drawdown_during_spell": -0.0462563193671629,
+     "btc_return_30d_after_spell": 0.3054097789496557,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2021-01-22",
+     "last_off_day": "2021-01-28",
+     "days": 7,
+     "trigger_z": 2.2821080433725665,
+     "btc_return_during_spell": 0.08151440528775722,
+     "btc_max_drawdown_during_spell": -0.07828218825399891,
+     "btc_return_30d_after_spell": 0.3818859123041427,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2021-02-24",
+     "last_off_day": "2021-03-02",
+     "days": 7,
+     "trigger_z": 2.364779820633484,
+     "btc_return_during_spell": -0.009211306784479678,
+     "btc_max_drawdown_during_spell": -0.09140272404088867,
+     "btc_return_30d_after_spell": 0.2122141218171103,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2021-05-15",
+     "last_off_day": "2021-05-25",
+     "days": 11,
+     "trigger_z": 2.4299620053996493,
+     "btc_return_during_spell": -0.23106731445413398,
+     "btc_max_drawdown_during_spell": -0.30469017253711517,
+     "btc_return_30d_after_spell": -0.09554225053699039,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2022-05-11",
+     "last_off_day": "2022-05-17",
+     "days": 7,
+     "trigger_z": 5.314993340698741,
+     "btc_return_during_spell": -0.018446921214426815,
+     "btc_max_drawdown_during_spell": -0.0640727211763833,
+     "btc_return_30d_after_spell": -0.32989466554858227,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2022-06-16",
+     "last_off_day": "2022-06-22",
+     "days": 7,
+     "trigger_z": 2.088012166437133,
+     "btc_return_during_spell": -0.11493810585678532,
+     "btc_max_drawdown_during_spell": -0.1599794010906972,
+     "btc_return_30d_after_spell": 0.13492302127427513,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2022-09-17",
+     "last_off_day": "2022-09-23",
+     "days": 7,
+     "trigger_z": 3.004588311682076,
+     "btc_return_during_spell": -0.02592446713426544,
+     "btc_max_drawdown_during_spell": -0.08214632671791544,
+     "btc_return_30d_after_spell": 0.01454076250226155,
+     "after_30d_note": null
+    }
+   ],
+   "by_cost": {
+    "primary_0.2pct": {
+     "strategy": {
+      "net_return": 2.7509222706390837,
+      "sharpe": 0.8341445679479327,
+      "max_drawdown": -0.7271174592460474,
+      "days": 1461
+     },
+     "buy_and_hold": {
+      "net_return": 3.458482594723028,
+      "sharpe": 0.8859854666156454,
+      "max_drawdown": -0.7662925431645936,
+      "days": 1461
+     },
+     "years": {
+      "2019": {
+       "strategy": {
+        "net_return": 0.6224463318765803,
+        "sharpe": 1.0621614384141758,
+        "max_drawdown": -0.4719282874433669,
+        "days": 365
+       },
+       "buy_and_hold": {
+        "net_return": 0.9392474925058685,
+        "sharpe": 1.3049593506112456,
+        "max_drawdown": -0.49412546396004264,
+        "days": 365
+       }
+      },
+      "2020": {
+       "strategy": {
+        "net_return": 1.8811627371422768,
+        "sharpe": 1.8743961987532047,
+        "max_drawdown": -0.5359790262519863,
+        "days": 366
+       },
+       "buy_and_hold": {
+        "net_return": 3.0117943053939866,
+        "sharpe": 2.249951624727492,
+        "max_drawdown": -0.5359790262519863,
+        "days": 366
+       }
+      },
+      "2021": {
+       "strategy": {
+        "net_return": 0.9123193216360206,
+        "sharpe": 1.2400530524847426,
+        "max_drawdown": -0.39303730798877734,
+        "days": 365
+       },
+       "buy_and_hold": {
+        "net_return": 0.5946994253487559,
+        "sharpe": 0.9789585179858724,
+        "max_drawdown": -0.5314140778607939,
+        "days": 365
+       }
+      },
+      "2022": {
+       "strategy": {
+        "net_return": -0.5829086856121097,
+        "sharpe": -1.1314236443951513,
+        "max_drawdown": -0.6138810385232275,
+        "days": 365
+       },
+       "buy_and_hold": {
+        "net_return": -0.6427864161466372,
+        "sharpe": -1.2913825544133217,
+        "max_drawdown": -0.6693123705410324,
+        "days": 365
+       }
+      }
+     },
+     "beat_rule_dev025": {
+      "strategy": {
+       "net_return": 2.7434204260978055,
+       "cagr": 0.3909680401062665,
+       "sharpe_weekly": 0.8183183997865542,
+       "max_drawdown": -0.7271174592460474
+      },
+      "pb1": {
+       "net_return": 3.454025228982685,
+       "cagr": 0.4527409149910062,
+       "sharpe_weekly": 0.8783558397620923,
+       "max_drawdown": -0.7662925431645937
+      },
+      "p5_cash": {
+       "net_return": 0.0,
+       "cagr": 0.0,
+       "sharpe_weekly": 0.0,
+       "max_drawdown": 0.0
+      },
+      "per_year": {
+       "2019": {
+        "strategy_sharpe_weekly": 1.0046653786215693,
+        "pb1_sharpe_weekly": 1.257671461877428,
+        "sharpe_better": false
+       },
+       "2020": {
+        "strategy_sharpe_weekly": 1.8781458521465244,
+        "pb1_sharpe_weekly": 2.3888031936346312,
+        "sharpe_better": false
+       },
+       "2021": {
+        "strategy_sharpe_weekly": 1.2340341446717857,
+        "pb1_sharpe_weekly": 0.9555433331530057,
+        "sharpe_better": true
+       },
+       "2022": {
+        "strategy_sharpe_weekly": -1.3983112196823204,
+        "pb1_sharpe_weekly": -1.5919482635806672,
+        "sharpe_better": true
+       }
+      },
+      "years_sharpe_better": 2,
+      "checks": {
+       "a_cagr": false,
+       "b_sharpe": false,
+       "c_drawdown": true,
+       "d_years": false
+      },
+      "beats_pb1": false,
+      "tax_case": "a (no tax) only; provisional"
+     }
+    },
+    "secondary_0.5pct": {
+     "strategy": {
+      "net_return": 2.499987328517966,
+      "sharpe": 0.8088439783781474,
+      "max_drawdown": -0.7320023494056207,
+      "days": 1461
+     },
+     "buy_and_hold": {
+      "net_return": 3.4450803424342817,
+      "sharpe": 0.8849530907517962,
+      "max_drawdown": -0.7662925431645938,
+      "days": 1461
+     },
+     "years": {
+      "2019": {
+       "strategy": {
+        "net_return": 0.6078589900629019,
+        "sharpe": 1.0486911144578923,
+        "max_drawdown": -0.4719282874433671,
+        "days": 365
+       },
+       "buy_and_hold": {
+        "net_return": 0.9334180912257954,
+        "sharpe": 1.3006419013172428,
+        "max_drawdown": -0.4941254639600424,
+        "days": 365
+       }
+      },
+      "2020": {
+       "strategy": {
+        "net_return": 1.8041461463194675,
+        "sharpe": 1.83665919885173,
+        "max_drawdown": -0.5359790262519866,
+        "days": 366
+       },
+       "buy_and_hold": {
+        "net_return": 2.9997348034739573,
+        "sharpe": 2.245897545870328,
+        "max_drawdown": -0.5359790262519866,
+        "days": 366
+       }
+      },
+      "2021": {
+       "strategy": {
+        "net_return": 0.8724412033543927,
+        "sharpe": 1.2119135659641311,
+        "max_drawdown": -0.39668089770883364,
+        "days": 365
+       },
+       "buy_and_hold": {
+        "net_return": 0.5899057397014116,
+        "sharpe": 0.9752448466834404,
+        "max_drawdown": -0.5314140778607941,
+        "days": 365
+       }
+      },
+      "2022": {
+       "strategy": {
+        "net_return": -0.591606404963275,
+        "sharpe": -1.1661507817026133,
+        "max_drawdown": -0.6207929820654245,
+        "days": 365
+       },
+       "buy_and_hold": {
+        "net_return": -0.643860204474854,
+        "sharpe": -1.2965530840797936,
+        "max_drawdown": -0.6693123705410327,
+        "days": 365
+       }
+      }
+     },
+     "beat_rule_dev025": {
+      "strategy": {
+       "net_return": 2.4824873918753765,
+       "cagr": 0.36606822030606123,
+       "sharpe_weekly": 0.7922449573945072,
+       "max_drawdown": -0.7320023494056207
+      },
+      "pb1": {
+       "net_return": 3.454025228982685,
+       "cagr": 0.4527409149910062,
+       "sharpe_weekly": 0.8783558397620923,
+       "max_drawdown": -0.7662925431645937
+      },
+      "p5_cash": {
+       "net_return": 0.0,
+       "cagr": 0.0,
+       "sharpe_weekly": 0.0,
+       "max_drawdown": 0.0
+      },
+      "per_year": {
+       "2019": {
+        "strategy_sharpe_weekly": 0.9951199977778988,
+        "pb1_sharpe_weekly": 1.257671461877428,
+        "sharpe_better": false
+       },
+       "2020": {
+        "strategy_sharpe_weekly": 1.8380144224825474,
+        "pb1_sharpe_weekly": 2.3888031936346312,
+        "sharpe_better": false
+       },
+       "2021": {
+        "strategy_sharpe_weekly": 1.2060028824880085,
+        "pb1_sharpe_weekly": 0.9555433331530057,
+        "sharpe_better": true
+       },
+       "2022": {
+        "strategy_sharpe_weekly": -1.4278719684486467,
+        "pb1_sharpe_weekly": -1.5919482635806672,
+        "sharpe_better": true
+       }
+      },
+      "years_sharpe_better": 2,
+      "checks": {
+       "a_cagr": false,
+       "b_sharpe": false,
+       "c_drawdown": true,
+       "d_years": false
+      },
+      "beats_pb1": false,
+      "tax_case": "a (no tax) only; provisional"
+     }
+    }
+   }
+  },
+  "lag9_robustness": {
+   "lag_days": 9,
+   "first_defined_signal_day": "2018-03-01",
+   "switches": 22,
+   "on_fraction": 0.944558521560575,
+   "state_on_first_day": "ON",
+   "n_risk_off_spells": 11,
+   "spells": [
+    {
+     "first_off_day": "2019-06-28",
+     "last_off_day": "2019-07-04",
+     "days": 7,
+     "trigger_z": 2.243542560594573,
+     "btc_return_during_spell": -0.016268328568692425,
+     "btc_max_drawdown_during_spell": -0.14319433770703582,
+     "btc_return_30d_after_spell": -0.029501142596183083,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2020-03-21",
+     "last_off_day": "2020-03-27",
+     "days": 7,
+     "trigger_z": 2.2500867904538326,
+     "btc_return_during_spell": 0.024281774897074282,
+     "btc_max_drawdown_during_spell": -0.06316805082179511,
+     "btc_return_30d_after_spell": 0.20977621082195475,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2020-08-06",
+     "last_off_day": "2020-08-12",
+     "days": 7,
+     "trigger_z": 2.106143831155043,
+     "btc_return_during_spell": -0.015375171031536183,
+     "btc_max_drawdown_during_spell": -0.04211245009635989,
+     "btc_return_30d_after_spell": -0.10173006131786277,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2020-12-05",
+     "last_off_day": "2020-12-11",
+     "days": 7,
+     "trigger_z": 2.331139516786731,
+     "btc_return_during_spell": -0.03292079791877123,
+     "btc_max_drawdown_during_spell": -0.06833217971631367,
+     "btc_return_30d_after_spell": 1.1151529701112133,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2020-12-26",
+     "last_off_day": "2021-01-01",
+     "days": 7,
+     "trigger_z": 2.5294034729914094,
+     "btc_return_during_spell": 0.18691858806505368,
+     "btc_max_drawdown_during_spell": -0.007991804748278653,
+     "btc_return_30d_after_spell": 0.12823297941577882,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2021-01-29",
+     "last_off_day": "2021-02-04",
+     "days": 7,
+     "trigger_z": 2.2821080433725665,
+     "btc_return_during_spell": 0.10705274950951393,
+     "btc_max_drawdown_during_spell": -0.03414482378597461,
+     "btc_return_30d_after_spell": 0.32340606865915844,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2021-03-03",
+     "last_off_day": "2021-03-09",
+     "days": 7,
+     "trigger_z": 2.364779820633484,
+     "btc_return_during_spell": 0.13302567162083911,
+     "btc_max_drawdown_during_spell": -0.0392314739985824,
+     "btc_return_30d_after_spell": 0.058177080960927,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2021-05-22",
+     "last_off_day": "2021-06-01",
+     "days": 11,
+     "trigger_z": 2.4299620053996493,
+     "btc_return_during_spell": -0.015003754159842786,
+     "btc_max_drawdown_during_spell": -0.11815836690925596,
+     "btc_return_30d_after_spell": -0.08689374484405632,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2022-05-18",
+     "last_off_day": "2022-05-24",
+     "days": 7,
+     "trigger_z": 5.314993340698741,
+     "btc_return_during_spell": -0.02595998742647787,
+     "btc_max_drawdown_during_spell": -0.05681110122440747,
+     "btc_return_30d_after_spell": -0.2881325582759897,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2022-06-23",
+     "last_off_day": "2022-06-29",
+     "days": 7,
+     "trigger_z": 2.088012166437133,
+     "btc_return_during_spell": 0.006755056411374971,
+     "btc_max_drawdown_during_spell": -0.06366236583455831,
+     "btc_return_30d_after_spell": 0.18142116909945383,
+     "after_30d_note": null
+    },
+    {
+     "first_off_day": "2022-09-24",
+     "last_off_day": "2022-09-30",
+     "days": 7,
+     "trigger_z": 3.004588311682076,
+     "btc_return_during_spell": 0.006879244122963701,
+     "btc_max_drawdown_during_spell": -0.025014632001911785,
+     "btc_return_30d_after_spell": 0.062034402173549275,
+     "after_30d_note": null
+    }
+   ],
+   "by_cost": {
+    "primary_0.2pct": {
+     "strategy": {
+      "net_return": 2.0710612711409127,
+      "sharpe": 0.759368923117601,
+      "max_drawdown": -0.7661282250380279,
+      "days": 1461
+     },
+     "buy_and_hold": {
+      "net_return": 3.458482594723028,
+      "sharpe": 0.8859854666156454,
+      "max_drawdown": -0.7662925431645936,
+      "days": 1461
+     },
+     "years": {
+      "2019": {
+       "strategy": {
+        "net_return": 0.9634401489946236,
+        "sharpe": 1.3480703020140083,
+        "max_drawdown": -0.4878145372092705,
+        "days": 365
+       },
+       "buy_and_hold": {
+        "net_return": 0.9392474925058685,
+        "sharpe": 1.3049593506112456,
+        "max_drawdown": -0.49412546396004264,
+        "days": 365
+       }
+      },
+      "2020": {
+       "strategy": {
+        "net_return": 2.4654810831308995,
+        "sharpe": 2.0991205981378283,
+        "max_drawdown": -0.5359790262519863,
+        "days": 366
+       },
+       "buy_and_hold": {
+        "net_return": 3.0117943053939866,
+        "sharpe": 2.249951624727492,
+        "max_drawdown": -0.5359790262519863,
+        "days": 366
+       }
+      },
+      "2021": {
+       "strategy": {
+        "net_return": 0.257578651267077,
+        "sharpe": 0.6819349917016709,
+        "max_drawdown": -0.53873902098617,
+        "days": 365
+       },
+       "buy_and_hold": {
+        "net_return": 0.5946994253487559,
+        "sharpe": 0.9789585179858724,
+        "max_drawdown": -0.5314140778607939,
+        "days": 365
+       }
+      },
+      "2022": {
+       "strategy": {
+        "net_return": -0.6425352617004876,
+        "sharpe": -1.330256937323301,
+        "max_drawdown": -0.6690798663133675,
+        "days": 365
+       },
+       "buy_and_hold": {
+        "net_return": -0.6427864161466372,
+        "sharpe": -1.2913825544133217,
+        "max_drawdown": -0.6693123705410324,
+        "days": 365
+       }
+      }
+     },
+     "beat_rule_dev025": {
+      "strategy": {
+       "net_return": 2.0649191485986305,
+       "cagr": 0.32313682167471014,
+       "sharpe_weekly": 0.7429395595995948,
+       "max_drawdown": -0.7661282250380279
+      },
+      "pb1": {
+       "net_return": 3.454025228982685,
+       "cagr": 0.4527409149910062,
+       "sharpe_weekly": 0.8783558397620923,
+       "max_drawdown": -0.7662925431645937
+      },
+      "p5_cash": {
+       "net_return": 0.0,
+       "cagr": 0.0,
+       "sharpe_weekly": 0.0,
+       "max_drawdown": 0.0
+      },
+      "per_year": {
+       "2019": {
+        "strategy_sharpe_weekly": 1.2774545351519833,
+        "pb1_sharpe_weekly": 1.257671461877428,
+        "sharpe_better": true
+       },
+       "2020": {
+        "strategy_sharpe_weekly": 2.275918336311971,
+        "pb1_sharpe_weekly": 2.3888031936346312,
+        "sharpe_better": false
+       },
+       "2021": {
+        "strategy_sharpe_weekly": 0.652202987674097,
+        "pb1_sharpe_weekly": 0.9555433331530057,
+        "sharpe_better": false
+       },
+       "2022": {
+        "strategy_sharpe_weekly": -1.613281225536203,
+        "pb1_sharpe_weekly": -1.5919482635806672,
+        "sharpe_better": false
+       }
+      },
+      "years_sharpe_better": 1,
+      "checks": {
+       "a_cagr": false,
+       "b_sharpe": false,
+       "c_drawdown": true,
+       "d_years": false
+      },
+      "beats_pb1": false,
+      "tax_case": "a (no tax) only; provisional"
+     }
+    },
+    "secondary_0.5pct": {
+     "strategy": {
+      "net_return": 1.8656087112847874,
+      "sharpe": 0.7347355156851443,
+      "max_drawdown": -0.7703147806489408,
+      "days": 1461
+     },
+     "buy_and_hold": {
+      "net_return": 3.4450803424342817,
+      "sharpe": 0.8849530907517962,
+      "max_drawdown": -0.7662925431645938,
+      "days": 1461
+     },
+     "years": {
+      "2019": {
+       "strategy": {
+        "net_return": 0.945786947146676,
+        "sharpe": 1.3343466565740483,
+        "max_drawdown": -0.49088918036534757,
+        "days": 365
+       },
+       "buy_and_hold": {
+        "net_return": 0.9334180912257954,
+        "sharpe": 1.3006419013172428,
+        "max_drawdown": -0.4941254639600424,
+        "days": 365
+       }
+      },
+      "2020": {
+       "strategy": {
+        "net_return": 2.383014414023672,
+        "sharpe": 2.0660101617203717,
+        "max_drawdown": -0.5359790262519866,
+        "days": 366
+       },
+       "buy_and_hold": {
+        "net_return": 2.9997348034739573,
+        "sharpe": 2.245897545870328,
+        "max_drawdown": -0.5359790262519866,
+        "days": 366
+       }
+      },
+      "2021": {
+       "strategy": {
+        "net_return": 0.23135401940968614,
+        "sharpe": 0.6548531739279997,
+        "max_drawdown": -0.5442602872364142,
+        "days": 365
+       },
+       "buy_and_hold": {
+        "net_return": 0.5899057397014116,
+        "sharpe": 0.9752448466834404,
+        "max_drawdown": -0.5314140778607941,
+        "days": 365
+       }
+      },
+      "2022": {
+       "strategy": {
+        "net_return": -0.6499895717386375,
+        "sharpe": -1.3640357893150312,
+        "max_drawdown": -0.6750036916346364,
+        "days": 365
+       },
+       "buy_and_hold": {
+        "net_return": -0.643860204474854,
+        "sharpe": -1.2965530840797936,
+        "max_drawdown": -0.6693123705410327,
+        "days": 365
+       }
+      }
+     },
+     "beat_rule_dev025": {
+      "strategy": {
+       "net_return": 1.8512806677283633,
+       "cagr": 0.29945125343678014,
+       "sharpe_weekly": 0.7176211029774145,
+       "max_drawdown": -0.7703147806489408
+      },
+      "pb1": {
+       "net_return": 3.454025228982685,
+       "cagr": 0.4527409149910062,
+       "sharpe_weekly": 0.8783558397620923,
+       "max_drawdown": -0.7662925431645937
+      },
+      "p5_cash": {
+       "net_return": 0.0,
+       "cagr": 0.0,
+       "sharpe_weekly": 0.0,
+       "max_drawdown": 0.0
+      },
+      "per_year": {
+       "2019": {
+        "strategy_sharpe_weekly": 1.26834487422978,
+        "pb1_sharpe_weekly": 1.257671461877428,
+        "sharpe_better": true
+       },
+       "2020": {
+        "strategy_sharpe_weekly": 2.2436335999807526,
+        "pb1_sharpe_weekly": 2.3888031936346312,
+        "sharpe_better": false
+       },
+       "2021": {
+        "strategy_sharpe_weekly": 0.6268219384600051,
+        "pb1_sharpe_weekly": 0.9555433331530057,
+        "sharpe_better": false
+       },
+       "2022": {
+        "strategy_sharpe_weekly": -1.6452621040706612,
+        "pb1_sharpe_weekly": -1.5919482635806672,
+        "sharpe_better": false
+       }
+      },
+      "years_sharpe_better": 1,
+      "checks": {
+       "a_cagr": false,
+       "b_sharpe": false,
+       "c_drawdown": false,
+       "d_years": false
+      },
+      "beats_pb1": false,
+      "tax_case": "a (no tax) only; provisional"
+     }
+    }
+   }
+  }
+ },
+ "complete": true
+}
