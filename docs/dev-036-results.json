@@ -1,0 +1,1028 @@
+{
+ "task": "DEV-036",
+ "plan_id": "PR-DEV036-v1",
+ "plan_sha256": "33d8174d4606ca1e5260246edd4d55bc7d124855ff063831b6cbd8fb2b9d63e3",
+ "price_file_sha256": "821ab87d5fa1c1d6974e1edb6164e19e3b26f4f1fe73ac8f5e78202d7b0281e4",
+ "verdict": "FAIL",
+ "verdict_at_0.5%_sensitivity": "FAIL",
+ "simulated": "All figures are simulated backtest results on reference prices, not real profit.",
+ "caveat": "Early BTC prices (2010-2016) came from thin, fragile exchanges (Mt. Gox until Feb 2014, then Bitstamp, BTC-e, Bitfinex); reference prices are not tradable size and costs then were probably higher than 0.2%/0.5%.",
+ "windows": {
+  "deciding": {
+   "from": "2012-07-02",
+   "to_inclusive": "2016-12-31",
+   "costs": {
+    "0.2%": {
+     "rule": {
+      "net_return": 35.6839125549501,
+      "sharpe": 1.5757303346084788,
+      "max_drawdown": -0.7997811437002709,
+      "days": 1644
+     },
+     "hold": {
+      "net_return": 144.9262218229876,
+      "sharpe": 1.691402463175949,
+      "max_drawdown": -0.8452439398750758,
+      "days": 1644
+     },
+     "const": {
+      "net_return": 107.79195813723692,
+      "sharpe": 1.723758829760049,
+      "max_drawdown": -0.8064540610378036,
+      "days": 1644
+     },
+     "const_weight_w_bar": 0.8571510637169187,
+     "rule_avg_exposure": 0.8571510637169187,
+     "share_weeks_target_below_1": 0.4085106382978723,
+     "rule_min_target": 0.1278063666729753,
+     "rule_turnover_total": 11.723988026072384,
+     "rule_turnover_per_year": 2.606321744688337,
+     "rule_trades": 51,
+     "bootstrap_p_vs_const": 0.7941029485257372,
+     "bootstrap_p_vs_hold": 0.7576211894052973,
+     "checks": {
+      "S1_sharpe_vs_hold": false,
+      "S2_sharpe_vs_const": false,
+      "D1_mdd_10pct_shallower_than_const": false,
+      "P1_bootstrap_p_lt_0.05": false,
+      "window_pass": false
+     },
+     "beat_rule_dev025": {
+      "rule": {
+       "net_return": 35.61434156491319,
+       "cagr": 1.2253523794739203,
+       "sharpe_weekly": 1.435613890280717,
+       "max_drawdown": -0.7997811437002709
+      },
+      "pb1": {
+       "net_return": 144.78033215582997,
+       "cagr": 2.0249089654224983,
+       "sharpe_weekly": 1.5661406714433084,
+       "max_drawdown": -0.8452439398750756
+      },
+      "years_counted": 4,
+      "years_sharpe_better": 2,
+      "years_required": 3,
+      "literal_at_least_3": false,
+      "checks": {
+       "a_cagr": false,
+       "b_sharpe": false,
+       "c_drawdown": true,
+       "d_years": false
+      },
+      "beats_pb1": false,
+      "tax_case": "a (no tax) only; provisional"
+     },
+     "per_year": {
+      "2012": {
+       "from": "2012-07-02",
+       "to": "2012-12-31",
+       "rule": {
+        "net_return": 0.7057506232726787,
+        "sharpe": 1.9395048444944942,
+        "max_drawdown": -0.4178318625290949,
+        "days": 183
+       },
+       "hold": {
+        "net_return": 1.0399497122825236,
+        "sharpe": 2.2651066905740356,
+        "max_drawdown": -0.4178318625290949,
+        "days": 183
+       },
+       "const": {
+        "net_return": 0.891649672578523,
+        "sharpe": 2.2116584914085258,
+        "max_drawdown": -0.3861280846968025,
+        "days": 183
+       },
+       "rule_avg_exposure": 0.9152589318511084,
+       "rule_turnover": 1.994370447891614,
+       "rule_trades": 4
+      },
+      "2013": {
+       "from": "2013-01-01",
+       "to": "2013-12-31",
+       "rule": {
+        "net_return": 20.58722511270508,
+        "sharpe": 4.404851336276593,
+        "max_drawdown": -0.5410585059482815,
+        "days": 365
+       },
+       "hold": {
+        "net_return": 52.85956652179721,
+        "sharpe": 3.534632146731,
+        "max_drawdown": -0.7124119166180929,
+        "days": 365
+       },
+       "const": {
+        "net_return": 43.0595707791091,
+        "sharpe": 3.682693204153273,
+        "max_drawdown": -0.6374186157849393,
+        "days": 365
+       },
+       "rule_avg_exposure": 0.6906338959441571,
+       "rule_turnover": 4.074426132426474,
+       "rule_trades": 18
+      },
+      "2014": {
+       "from": "2014-01-01",
+       "to": "2014-12-31",
+       "rule": {
+        "net_return": -0.5835589713844457,
+        "sharpe": -0.9168317255309953,
+        "max_drawdown": -0.6317183524438057,
+        "days": 365
+       },
+       "hold": {
+        "net_return": -0.5604702154151744,
+        "sharpe": -0.7617925922425964,
+        "max_drawdown": -0.6605187570973987,
+        "days": 365
+       },
+       "const": {
+        "net_return": -0.5214523277358942,
+        "sharpe": -0.7926055258835633,
+        "max_drawdown": -0.6233097610184821,
+        "days": 365
+       },
+       "rule_avg_exposure": 0.9441502308256537,
+       "rule_turnover": 1.6310341734290152,
+       "rule_trades": 7
+      },
+      "2015": {
+       "from": "2015-01-01",
+       "to": "2015-12-31",
+       "rule": {
+        "net_return": 0.15940358697714752,
+        "sharpe": 0.5510739285555566,
+        "max_drawdown": -0.4193658711540834,
+        "days": 365
+       },
+       "hold": {
+        "net_return": 0.33996784309131245,
+        "sharpe": 0.7751877565434145,
+        "max_drawdown": -0.45226598967261933,
+        "days": 365
+       },
+       "const": {
+        "net_return": 0.2905112896392994,
+        "sharpe": 0.735814080622769,
+        "max_drawdown": -0.38647295204474663,
+        "days": 365
+       },
+       "rule_avg_exposure": 0.8783595153227597,
+       "rule_turnover": 2.017839965863904,
+       "rule_trades": 10
+      },
+      "2016": {
+       "from": "2016-01-01",
+       "to": "2016-12-31",
+       "rule": {
+        "net_return": 1.0633606328104,
+        "sharpe": 1.9048324633370608,
+        "max_drawdown": -0.29346439149100123,
+        "days": 366
+       },
+       "hold": {
+        "net_return": 1.2551131455534423,
+        "sharpe": 1.8836861473953779,
+        "max_drawdown": -0.3133080622571177,
+        "days": 366
+       },
+       "const": {
+        "net_return": 1.1136292275349073,
+        "sharpe": 1.8822552187782458,
+        "max_drawdown": -0.29250134990306675,
+        "days": 366
+       },
+       "rule_avg_exposure": 0.8862473630001999,
+       "rule_turnover": 2.006317306461377,
+       "rule_trades": 12
+      }
+     }
+    },
+    "0.5%": {
+     "rule": {
+      "net_return": 34.41465634441598,
+      "sharpe": 1.5638144314172093,
+      "max_drawdown": -0.8008275820464877,
+      "days": 1644
+     },
+     "hold": {
+      "net_return": 144.4875658455641,
+      "sharpe": 1.6906648362324748,
+      "max_drawdown": -0.845243939875076,
+      "days": 1644
+     },
+     "const": {
+      "net_return": 107.36281891977661,
+      "sharpe": 1.722674034873506,
+      "max_drawdown": -0.8064540610378039,
+      "days": 1644
+     },
+     "const_weight_w_bar": 0.8571510637169187,
+     "rule_avg_exposure": 0.8571510637169187,
+     "share_weeks_target_below_1": 0.4085106382978723,
+     "rule_min_target": 0.1278063666729753,
+     "rule_turnover_total": 11.723988026072384,
+     "rule_turnover_per_year": 2.606321744688337,
+     "rule_trades": 51,
+     "bootstrap_p_vs_const": 0.8065967016491754,
+     "bootstrap_p_vs_hold": 0.7726136931534233,
+     "checks": {
+      "S1_sharpe_vs_hold": false,
+      "S2_sharpe_vs_const": false,
+      "D1_mdd_10pct_shallower_than_const": false,
+      "P1_bootstrap_p_lt_0.05": false,
+      "window_pass": false
+     },
+     "beat_rule_dev025": {
+      "rule": {
+       "net_return": 34.24674672599624,
+       "cagr": 1.2066111489258402,
+       "sharpe_weekly": 1.425972328728302,
+       "max_drawdown": -0.8008275820464877
+      },
+      "pb1": {
+       "net_return": 144.78033215582997,
+       "cagr": 2.0249089654224983,
+       "sharpe_weekly": 1.5661406714433084,
+       "max_drawdown": -0.8452439398750756
+      },
+      "years_counted": 4,
+      "years_sharpe_better": 2,
+      "years_required": 3,
+      "literal_at_least_3": false,
+      "checks": {
+       "a_cagr": false,
+       "b_sharpe": false,
+       "c_drawdown": true,
+       "d_years": false
+      },
+      "beats_pb1": false,
+      "tax_case": "a (no tax) only; provisional"
+     },
+     "per_year": {
+      "2012": {
+       "from": "2012-07-02",
+       "to": "2012-12-31",
+       "rule": {
+        "net_return": 0.6955506794816877,
+        "sharpe": 1.9233692816389336,
+        "max_drawdown": -0.417831862529095,
+        "days": 183
+       },
+       "hold": {
+        "net_return": 1.0338175989189504,
+        "sharpe": 2.257376959334359,
+        "max_drawdown": -0.417831862529095,
+        "days": 183
+       },
+       "const": {
+        "net_return": 0.8867770308112835,
+        "sharpe": 2.2042955922702396,
+        "max_drawdown": -0.3861280846968026,
+        "days": 183
+       },
+       "rule_avg_exposure": 0.9152589318511084,
+       "rule_turnover": 1.994370447891614,
+       "rule_trades": 4
+      },
+      "2013": {
+       "from": "2013-01-01",
+       "to": "2013-12-31",
+       "rule": {
+        "net_return": 20.324726469552633,
+        "sharpe": 4.3900709378038,
+        "max_drawdown": -0.5422836486621478,
+        "days": 365
+       },
+       "hold": {
+        "net_return": 52.85956652179721,
+        "sharpe": 3.534632146731,
+        "max_drawdown": -0.7124119166180929,
+        "days": 365
+       },
+       "const": {
+        "net_return": 42.99910996391744,
+        "sharpe": 3.681668380832651,
+        "max_drawdown": -0.6374186157849397,
+        "days": 365
+       },
+       "rule_avg_exposure": 0.6906338959441571,
+       "rule_turnover": 4.074426132426474,
+       "rule_trades": 18
+      },
+      "2014": {
+       "from": "2014-01-01",
+       "to": "2014-12-31",
+       "rule": {
+        "net_return": -0.5855940402682982,
+        "sharpe": -0.9240801162837077,
+        "max_drawdown": -0.633518075501659,
+        "days": 365
+       },
+       "hold": {
+        "net_return": -0.5604702154151744,
+        "sharpe": -0.7617925922425964,
+        "max_drawdown": -0.6605187570973987,
+        "days": 365
+       },
+       "const": {
+        "net_return": -0.5214523277358942,
+        "sharpe": -0.7926055258835633,
+        "max_drawdown": -0.6233097610184821,
+        "days": 365
+       },
+       "rule_avg_exposure": 0.9441502308256537,
+       "rule_turnover": 1.6310341734290152,
+       "rule_trades": 7
+      },
+      "2015": {
+       "from": "2015-01-01",
+       "to": "2015-12-31",
+       "rule": {
+        "net_return": 0.15240049857485483,
+        "sharpe": 0.5406984444545789,
+        "max_drawdown": -0.4195640583194906,
+        "days": 365
+       },
+       "hold": {
+        "net_return": 0.33996784309131245,
+        "sharpe": 0.7751877565434145,
+        "max_drawdown": -0.45226598967261933,
+        "days": 365
+       },
+       "const": {
+        "net_return": 0.2905112896392994,
+        "sharpe": 0.735814080622769,
+        "max_drawdown": -0.38647295204474663,
+        "days": 365
+       },
+       "rule_avg_exposure": 0.8783595153227597,
+       "rule_turnover": 2.017839965863904,
+       "rule_trades": 10
+      },
+      "2016": {
+       "from": "2016-01-01",
+       "to": "2016-12-31",
+       "rule": {
+        "net_return": 1.050970233664891,
+        "sharpe": 1.8906413499473969,
+        "max_drawdown": -0.29492519521848526,
+        "days": 366
+       },
+       "hold": {
+        "net_return": 1.2551131455534423,
+        "sharpe": 1.8836861473953779,
+        "max_drawdown": -0.3133080622571177,
+        "days": 366
+       },
+       "const": {
+        "net_return": 1.1136292275349073,
+        "sharpe": 1.8822552187782458,
+        "max_drawdown": -0.29250134990306675,
+        "days": 366
+       },
+       "rule_avg_exposure": 0.8862473630001999,
+       "rule_turnover": 2.006317306461377,
+       "rule_trades": 12
+      }
+     }
+    }
+   }
+  },
+  "replication": {
+   "from": "2017-01-02",
+   "to_inclusive": "2026-11-30",
+   "costs": {
+    "0.2%": {
+     "rule": {
+      "net_return": 28.09926330403933,
+      "sharpe": 0.8815568157757512,
+      "max_drawdown": -0.7698748778342258,
+      "days": 3620
+     },
+     "hold": {
+      "net_return": 58.628788579323675,
+      "sharpe": 0.9512821456334123,
+      "max_drawdown": -0.8378314303412511,
+      "days": 3620
+     },
+     "const": {
+      "net_return": 49.560096641922016,
+      "sharpe": 0.9494509122797963,
+      "max_drawdown": -0.7996958665058869,
+      "days": 3620
+     },
+     "const_weight_w_bar": 0.8810870049572486,
+     "rule_avg_exposure": 0.8810870049572486,
+     "share_weeks_target_below_1": 0.47297297297297297,
+     "rule_min_target": 0.32382896444690723,
+     "rule_turnover_total": 17.474001320106716,
+     "rule_turnover_per_year": 1.7635752921163244,
+     "rule_trades": 87,
+     "bootstrap_p_vs_const": 0.856071964017991,
+     "bootstrap_p_vs_hold": 0.88055972013993,
+     "checks": {
+      "S1_sharpe_vs_hold": false,
+      "S2_sharpe_vs_const": false,
+      "D1_mdd_10pct_shallower_than_const": false,
+      "window_pass": false
+     },
+     "beat_rule_dev025": {
+      "rule": {
+       "net_return": 28.04742576878736,
+       "cagr": 0.40483179714734674,
+       "sharpe_weekly": 0.8837792307798586,
+       "max_drawdown": -0.7698748778342258
+      },
+      "pb1": {
+       "net_return": 58.569174727815394,
+       "cagr": 0.5104131396723046,
+       "sharpe_weekly": 0.9514487643328089,
+       "max_drawdown": -0.8378314303412511
+      },
+      "years_counted": 10,
+      "years_sharpe_better": 3,
+      "years_required": 6,
+      "literal_at_least_3": true,
+      "checks": {
+       "a_cagr": false,
+       "b_sharpe": false,
+       "c_drawdown": true,
+       "d_years": false
+      },
+      "beats_pb1": false,
+      "tax_case": "a (no tax) only; provisional"
+     },
+     "per_year": {
+      "2017": {
+       "from": "2017-01-02",
+       "to": "2017-12-31",
+       "rule": {
+        "net_return": 6.708141455756892,
+        "sharpe": 3.2082515984826423,
+        "max_drawdown": -0.29218770569597285,
+        "days": 364
+       },
+       "hold": {
+        "net_return": 12.931847751244497,
+        "sharpe": 3.2861283594897377,
+        "max_drawdown": -0.35756163397850504,
+        "days": 364
+       },
+       "const": {
+        "net_return": 10.80038515082389,
+        "sharpe": 3.2719631472385,
+        "max_drawdown": -0.3420814881102884,
+        "days": 364
+       },
+       "rule_avg_exposure": 0.7133961271942955,
+       "rule_turnover": 4.979022216795338,
+       "rule_trades": 18
+      },
+      "2018": {
+       "from": "2018-01-01",
+       "to": "2018-12-31",
+       "rule": {
+        "net_return": -0.6768061096396605,
+        "sharpe": -1.2776040864804281,
+        "max_drawdown": -0.7450582702426031,
+        "days": 365
+       },
+       "hold": {
+        "net_return": -0.7351431191077172,
+        "sharpe": -1.1799468814188463,
+        "max_drawdown": -0.8137774480107749,
+        "days": 365
+       },
+       "const": {
+        "net_return": -0.6849112132652747,
+        "sharpe": -1.1965599182016644,
+        "max_drawdown": -0.7716184572166322,
+        "days": 365
+       },
+       "rule_avg_exposure": 0.8965764435363527,
+       "rule_turnover": 1.0447746765152792,
+       "rule_trades": 7
+      },
+      "2019": {
+       "from": "2019-01-01",
+       "to": "2019-12-31",
+       "rule": {
+        "net_return": 0.9505368181178642,
+        "sharpe": 1.378314771461415,
+        "max_drawdown": -0.435178085106422,
+        "days": 365
+       },
+       "hold": {
+        "net_return": 0.9438585298047697,
+        "sharpe": 1.2881528024604343,
+        "max_drawdown": -0.48622208737703465,
+        "days": 365
+       },
+       "const": {
+        "net_return": 0.8355763124896503,
+        "sharpe": 1.24233439684971,
+        "max_drawdown": -0.4688078383968938,
+        "days": 365
+       },
+       "rule_avg_exposure": 0.8951995264849739,
+       "rule_turnover": 2.0140700231861524,
+       "rule_trades": 11
+      },
+      "2020": {
+       "from": "2020-01-01",
+       "to": "2020-12-31",
+       "rule": {
+        "net_return": 2.0574906760260103,
+        "sharpe": 2.036522913467702,
+        "max_drawdown": -0.5213764375494963,
+        "days": 366
+       },
+       "hold": {
+        "net_return": 3.049263531777794,
+        "sharpe": 2.294086794363591,
+        "max_drawdown": -0.5213764375494963,
+        "days": 366
+       },
+       "const": {
+        "net_return": 2.8229990521147874,
+        "sharpe": 2.2953899988521145,
+        "max_drawdown": -0.49839314280486435,
+        "days": 366
+       },
+       "rule_avg_exposure": 0.9134940334849706,
+       "rule_turnover": 1.3756381835977964,
+       "rule_trades": 5
+      },
+      "2021": {
+       "from": "2021-01-01",
+       "to": "2021-12-31",
+       "rule": {
+        "net_return": 0.5180525617469949,
+        "sharpe": 0.9807188220690832,
+        "max_drawdown": -0.4530191291428477,
+        "days": 365
+       },
+       "hold": {
+        "net_return": 0.5972036712689164,
+        "sharpe": 0.9862908026407525,
+        "max_drawdown": -0.5308320869786172,
+        "days": 365
+       },
+       "const": {
+        "net_return": 0.5318361215355507,
+        "sharpe": 0.9485437813552098,
+        "max_drawdown": -0.5025754015099755,
+        "days": 365
+       },
+       "rule_avg_exposure": 0.8215906834055,
+       "rule_turnover": 1.3404096710179938,
+       "rule_trades": 10
+      },
+      "2022": {
+       "from": "2022-01-01",
+       "to": "2022-12-31",
+       "rule": {
+        "net_return": -0.6521211599013716,
+        "sharpe": -1.436945281478742,
+        "max_drawdown": -0.6717416524175612,
+        "days": 365
+       },
+       "hold": {
+        "net_return": -0.6435298030911754,
+        "sharpe": -1.292628967320135,
+        "max_drawdown": -0.6686650930712521,
+        "days": 365
+       },
+       "const": {
+        "net_return": -0.5975469308092409,
+        "sharpe": -1.3343169626442668,
+        "max_drawdown": -0.6220121849262935,
+        "days": 365
+       },
+       "rule_avg_exposure": 0.9190501912124376,
+       "rule_turnover": 1.7828878539572608,
+       "rule_trades": 8
+      },
+      "2023": {
+       "from": "2023-01-01",
+       "to": "2023-12-31",
+       "rule": {
+        "net_return": 1.5347518859333902,
+        "sharpe": 2.374983785767324,
+        "max_drawdown": -0.20040557040025453,
+        "days": 365
+       },
+       "hold": {
+        "net_return": 1.5548657912920256,
+        "sharpe": 2.362860170785937,
+        "max_drawdown": -0.2004055704002543,
+        "days": 365
+       },
+       "const": {
+        "net_return": 1.278804766475413,
+        "sharpe": 2.327483780648225,
+        "max_drawdown": -0.1799816048108286,
+        "days": 365
+       },
+       "rule_avg_exposure": 0.9791288893434676,
+       "rule_turnover": 0.6891541127753068,
+       "rule_trades": 5
+      },
+      "2024": {
+       "from": "2024-01-01",
+       "to": "2024-12-31",
+       "rule": {
+        "net_return": 1.1749451212047588,
+        "sharpe": 1.9178295594272614,
+        "max_drawdown": -0.22103152954426597,
+        "days": 366
+       },
+       "hold": {
+        "net_return": 1.2121273736883889,
+        "sharpe": 1.7586803655727825,
+        "max_drawdown": -0.2633033319908923,
+        "days": 366
+       },
+       "const": {
+        "net_return": 1.1176879502374004,
+        "sharpe": 1.743142524656992,
+        "max_drawdown": -0.2510494651429601,
+        "days": 366
+       },
+       "rule_avg_exposure": 0.8563310072425577,
+       "rule_turnover": 2.1577177148118785,
+       "rule_trades": 10
+      },
+      "2025": {
+       "from": "2025-01-01",
+       "to": "2025-12-31",
+       "rule": {
+        "net_return": -0.049490621759279985,
+        "sharpe": 0.05865794840613896,
+        "max_drawdown": -0.29815176256556364,
+        "days": 365
+       },
+       "hold": {
+        "net_return": -0.0628843706946347,
+        "sharpe": 0.05387141827420913,
+        "max_drawdown": -0.32084620396939356,
+        "days": 365
+       },
+       "const": {
+        "net_return": -0.06057078376749192,
+        "sharpe": 0.046647075202331474,
+        "max_drawdown": -0.3119320109960769,
+        "days": 365
+       },
+       "rule_avg_exposure": 0.9167874603539604,
+       "rule_turnover": 0.39469282526998606,
+       "rule_trades": 3
+      },
+      "2026": {
+       "from": "2026-01-01",
+       "to": "2026-11-30",
+       "rule": {
+        "net_return": -0.2922255262180792,
+        "sharpe": -0.754600463844073,
+        "max_drawdown": -0.3635203515180254,
+        "days": 334
+       },
+       "hold": {
+        "net_return": -0.31916733954923726,
+        "sharpe": -0.7242650648500724,
+        "max_drawdown": -0.3969222234415547,
+        "days": 334
+       },
+       "const": {
+        "net_return": -0.3066677001744762,
+        "sharpe": -0.7350628364167746,
+        "max_drawdown": -0.38284940514434984,
+        "days": 334
+       },
+       "rule_avg_exposure": 0.900482595231582,
+       "rule_turnover": 1.6956340421797216,
+       "rule_trades": 10
+      }
+     }
+    },
+    "0.5%": {
+     "rule": {
+      "net_return": 26.611660933922195,
+      "sharpe": 0.8723820845377441,
+      "max_drawdown": -0.7704898396497233,
+      "days": 3620
+     },
+     "hold": {
+      "net_return": 58.44954372387487,
+      "sharpe": 0.9508331547054174,
+      "max_drawdown": -0.8378314303412508,
+      "days": 3620
+     },
+     "const": {
+      "net_return": 49.38044843690039,
+      "sharpe": 0.9488735908411119,
+      "max_drawdown": -0.7997562340529031,
+      "days": 3620
+     },
+     "const_weight_w_bar": 0.8810870049572486,
+     "rule_avg_exposure": 0.8810870049572486,
+     "share_weeks_target_below_1": 0.47297297297297297,
+     "rule_min_target": 0.32382896444690723,
+     "rule_turnover_total": 17.474001320106716,
+     "rule_turnover_per_year": 1.7635752921163244,
+     "rule_trades": 87,
+     "bootstrap_p_vs_const": 0.889055472263868,
+     "bootstrap_p_vs_hold": 0.9055472263868066,
+     "checks": {
+      "S1_sharpe_vs_hold": false,
+      "S2_sharpe_vs_const": false,
+      "D1_mdd_10pct_shallower_than_const": false,
+      "window_pass": false
+     },
+     "beat_rule_dev025": {
+      "rule": {
+       "net_return": 26.488692146699588,
+       "cagr": 0.3970355768228986,
+       "sharpe_weekly": 0.8754230493678727,
+       "max_drawdown": -0.7704898396497233
+      },
+      "pb1": {
+       "net_return": 58.569174727815394,
+       "cagr": 0.5104131396723046,
+       "sharpe_weekly": 0.9514487643328089,
+       "max_drawdown": -0.8378314303412511
+      },
+      "years_counted": 10,
+      "years_sharpe_better": 3,
+      "years_required": 6,
+      "literal_at_least_3": true,
+      "checks": {
+       "a_cagr": false,
+       "b_sharpe": false,
+       "c_drawdown": true,
+       "d_years": false
+      },
+      "beats_pb1": false,
+      "tax_case": "a (no tax) only; provisional"
+     },
+     "per_year": {
+      "2017": {
+       "from": "2017-01-02",
+       "to": "2017-12-31",
+       "rule": {
+        "net_return": 6.593690126856264,
+        "sharpe": 3.1875043761645268,
+        "max_drawdown": -0.292649395607131,
+        "days": 364
+       },
+       "hold": {
+        "net_return": 12.88996844938706,
+        "sharpe": 3.282948546209423,
+        "max_drawdown": -0.3575616339785046,
+        "days": 364
+       },
+       "const": {
+        "net_return": 10.765572486993618,
+        "sharpe": 3.2685520003010247,
+        "max_drawdown": -0.34208148811028827,
+        "days": 364
+       },
+       "rule_avg_exposure": 0.7133961271942955,
+       "rule_turnover": 4.979022216795338,
+       "rule_trades": 18
+      },
+      "2018": {
+       "from": "2018-01-01",
+       "to": "2018-12-31",
+       "rule": {
+        "net_return": -0.6778180759168768,
+        "sharpe": -1.2817090842961143,
+        "max_drawdown": -0.7457395493115822,
+        "days": 365
+       },
+       "hold": {
+        "net_return": -0.7351431191077172,
+        "sharpe": -1.1799468814188463,
+        "max_drawdown": -0.8137774480107749,
+        "days": 365
+       },
+       "const": {
+        "net_return": -0.6850061745464804,
+        "sharpe": -1.1969374727743103,
+        "max_drawdown": -0.7716872867174571,
+        "days": 365
+       },
+       "rule_avg_exposure": 0.8965764435363527,
+       "rule_turnover": 1.0447746765152792,
+       "rule_trades": 7
+      },
+      "2019": {
+       "from": "2019-01-01",
+       "to": "2019-12-31",
+       "rule": {
+        "net_return": 0.9387775132221767,
+        "sharpe": 1.3686281628955619,
+        "max_drawdown": -0.4370971856174366,
+        "days": 365
+       },
+       "hold": {
+        "net_return": 0.9438585298047697,
+        "sharpe": 1.2881528024604343,
+        "max_drawdown": -0.48622208737703465,
+        "days": 365
+       },
+       "const": {
+        "net_return": 0.8355763124896503,
+        "sharpe": 1.24233439684971,
+        "max_drawdown": -0.4688078383968938,
+        "days": 365
+       },
+       "rule_avg_exposure": 0.8951995264849739,
+       "rule_turnover": 2.0140700231861524,
+       "rule_trades": 11
+      },
+      "2020": {
+       "from": "2020-01-01",
+       "to": "2020-12-31",
+       "rule": {
+        "net_return": 2.044880353623995,
+        "sharpe": 2.030198089306865,
+        "max_drawdown": -0.5213764375494963,
+        "days": 366
+       },
+       "hold": {
+        "net_return": 3.049263531777794,
+        "sharpe": 2.294086794363591,
+        "max_drawdown": -0.5213764375494963,
+        "days": 366
+       },
+       "const": {
+        "net_return": 2.821838662214854,
+        "sharpe": 2.2949696907923363,
+        "max_drawdown": -0.49839314280486435,
+        "days": 366
+       },
+       "rule_avg_exposure": 0.9134940334849706,
+       "rule_turnover": 1.3756381835977964,
+       "rule_trades": 5
+      },
+      "2021": {
+       "from": "2021-01-01",
+       "to": "2021-12-31",
+       "rule": {
+        "net_return": 0.5119573214460216,
+        "sharpe": 0.9742434676008942,
+        "max_drawdown": -0.45403056557151056,
+        "days": 365
+       },
+       "hold": {
+        "net_return": 0.5972036712689164,
+        "sharpe": 0.9862908026407525,
+        "max_drawdown": -0.5308320869786172,
+        "days": 365
+       },
+       "const": {
+        "net_return": 0.5318361215355507,
+        "sharpe": 0.9485437813552098,
+        "max_drawdown": -0.5025754015099755,
+        "days": 365
+       },
+       "rule_avg_exposure": 0.8215906834055,
+       "rule_turnover": 1.3404096710179938,
+       "rule_trades": 10
+      },
+      "2022": {
+       "from": "2022-01-01",
+       "to": "2022-12-31",
+       "rule": {
+        "net_return": -0.6539784919267382,
+        "sharpe": -1.4459696469210768,
+        "max_drawdown": -0.6729763880522726,
+        "days": 365
+       },
+       "hold": {
+        "net_return": -0.6435298030911754,
+        "sharpe": -1.292628967320135,
+        "max_drawdown": -0.6686650930712521,
+        "days": 365
+       },
+       "const": {
+        "net_return": -0.5975469308092409,
+        "sharpe": -1.3343169626442668,
+        "max_drawdown": -0.6220121849262935,
+        "days": 365
+       },
+       "rule_avg_exposure": 0.9190501912124376,
+       "rule_turnover": 1.7828878539572608,
+       "rule_trades": 8
+      },
+      "2023": {
+       "from": "2023-01-01",
+       "to": "2023-12-31",
+       "rule": {
+        "net_return": 1.529514253518105,
+        "sharpe": 2.3697312955507104,
+        "max_drawdown": -0.20040557040025486,
+        "days": 365
+       },
+       "hold": {
+        "net_return": 1.5548657912920256,
+        "sharpe": 2.362860170785937,
+        "max_drawdown": -0.2004055704002543,
+        "days": 365
+       },
+       "const": {
+        "net_return": 1.278804766475413,
+        "sharpe": 2.327483780648225,
+        "max_drawdown": -0.1799816048108286,
+        "days": 365
+       },
+       "rule_avg_exposure": 0.9791288893434676,
+       "rule_turnover": 0.6891541127753068,
+       "rule_trades": 5
+      },
+      "2024": {
+       "from": "2024-01-01",
+       "to": "2024-12-31",
+       "rule": {
+        "net_return": 1.1609002497798553,
+        "sharpe": 1.9046729017192323,
+        "max_drawdown": -0.22253752564763118,
+        "days": 366
+       },
+       "hold": {
+        "net_return": 1.2121273736883889,
+        "sharpe": 1.7586803655727825,
+        "max_drawdown": -0.2633033319908923,
+        "days": 366
+       },
+       "const": {
+        "net_return": 1.1176879502374004,
+        "sharpe": 1.743142524656992,
+        "max_drawdown": -0.2510494651429601,
+        "days": 366
+       },
+       "rule_avg_exposure": 0.8563310072425577,
+       "rule_turnover": 2.1577177148118785,
+       "rule_trades": 10
+      },
+      "2025": {
+       "from": "2025-01-01",
+       "to": "2025-12-31",
+       "rule": {
+        "net_return": -0.05061596217676956,
+        "sharpe": 0.055622683628845614,
+        "max_drawdown": -0.2981517625655643,
+        "days": 365
+       },
+       "hold": {
+        "net_return": -0.0628843706946347,
+        "sharpe": 0.05387141827420913,
+        "max_drawdown": -0.32084620396939356,
+        "days": 365
+       },
+       "const": {
+        "net_return": -0.06057078376749192,
+        "sharpe": 0.046647075202331474,
+        "max_drawdown": -0.3119320109960769,
+        "days": 365
+       },
+       "rule_avg_exposure": 0.9167874603539604,
+       "rule_turnover": 0.39469282526998606,
+       "rule_trades": 3
+      },
+      "2026": {
+       "from": "2026-01-01",
+       "to": "2026-11-30",
+       "rule": {
+        "net_return": -0.29581968454776286,
+        "sharpe": -0.7690419150074703,
+        "max_drawdown": -0.36596518277745826,
+        "days": 334
+       },
+       "hold": {
+        "net_return": -0.31916733954923726,
+        "sharpe": -0.7242650648500724,
+        "max_drawdown": -0.3969222234415547,
+        "days": 334
+       },
+       "const": {
+        "net_return": -0.3066677001744762,
+        "sharpe": -0.7350628364167746,
+        "max_drawdown": -0.38284940514434984,
+        "days": 334
+       },
+       "rule_avg_exposure": 0.900482595231582,
+       "rule_turnover": 1.6956340421797216,
+       "rule_trades": 10
+      }
+     }
+    }
+   }
+  }
+ }
+}
