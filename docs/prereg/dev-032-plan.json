@@ -1,0 +1,114 @@
+{
+ "id": "PR-DEV032-v1",
+ "version": 1,
+ "title": "Pre-registered plan: BTC exchange netflow regime rule R4 (DEV-032, research summary 2026-12 section 5 N5)",
+ "status": "FROZEN at commit. Written after the step-1 access check (metadata only: file hash, date range, missing days, CSV-vs-API flow equality) and before any computation that relates flows to BTC returns, and before any development or test evaluation. Any change requires version 2 with the reason in change_log.",
+ "written_utc": "2026-12-26",
+ "authority": "This JSON governs DEV-032. docs/dev-032-results.md reports it; if they disagree, this file wins.",
+ "hash_rule": "SHA-256 of this file's bytes with CRLF normalised to LF, recorded in docs/prereg/dev-032-plan.sha256. The runner refuses to run if the hash differs.",
+ "source_task": "DEV-032: N5 BTC exchange netflow as a regime rule (R4), pre-registered test 2023-2026. Goals G3, G2; projects P04, P05.",
+
+ "step1_access_findings": {
+  "record": "docs/dev-032-step1-access.json (checked 2026-12-26 00:09 UTC, User-Agent crypto-radar-research/1.0)",
+  "csv_file": "https://raw.githubusercontent.com/coinmetrics/data/master/csv/btc.csv, 2,482,497 bytes, SHA-256 06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3; FlowInExNtv and FlowOutExNtv daily from 2011-04-24 to 2026-05-23, no missing days; last commit to the file 2026-05-24 ('Update CSV 2026-05-24').",
+  "licence": "Coin Metrics, Inc, Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) per the repository LICENSE and README; README: 'published in the hope it will be useful, but without any warranty. You are using it at your own risk.' Use here is non-commercial research with attribution.",
+  "community_api": "The keyless Coin Metrics community API (https://community-api.coinmetrics.io/v4/timeseries/asset-metrics, assets=btc, metrics=FlowInExNtv,FlowOutExNtv, frequency 1d) DOES serve both metrics after 2026-05-23: catalog max_time 2026-12-24, 5,724 daily rows 2011-04-24..2026-12-24 with no missing days, saved as data/dev032/raw/coinmetrics_api_flows_full.json (SHA-256 1d977004332877c054fb5a35bee2ad63102e6e89406bcf2e71432e0ffb4d78a6). Every row has status 'flash'; status-time shows day t's value is published about 02:00 UTC on day t+1.",
+  "vintage_check": "On all 5,509 common days (2011-04-24..2026-05-23) the API values (Dec-2026 vintage) equal the CSV values (May-2026 vintage) exactly. This shows no revision between those two vintages only; it does not make the history point-in-time.",
+  "consequence": "Because the source still updates, the test runs to 2026-11-30 (not 2026-05-23) and the forward holdout 2026-12-01..2027-02-28 is active (PENDING until data exist)."
+ },
+
+ "periods": {
+  "development": {"from": "2019-01-01", "to_inclusive": "2022-12-31", "use": "descriptive only; run exactly once by `python -m research.netflow_regime.run --period development` to check the code. Nothing is tuned: every parameter is fixed by the task.",
+                  "years": {"2019": ["2019-01-01", "2019-12-31"], "2020": ["2020-01-01", "2020-12-31"], "2021": ["2021-01-01", "2021-12-31"], "2022": ["2022-01-01", "2022-12-31"]}},
+  "test": {"from": "2023-01-01", "to_inclusive": "2026-11-30", "use": "confirmatory; run exactly once by `python -m research.netflow_regime.run --period test`, guarded by a lock file and by this plan's SHA-256.",
+           "why_this_end": "Flow data exist through 2026-12-24, but 2026-12 onward is the pre-registered forward holdout; 2026-11 is also the last complete Binance monthly kline file and the DEV-023 test end, so R1-R4 share one test window for the Holm correction.",
+           "years": {"2023": ["2023-01-01", "2023-12-31"], "2024": ["2024-01-01", "2024-12-31"], "2025": ["2025-01-01", "2025-12-31"], "2026": ["2026-01-01", "2026-11-30"]}},
+  "forward_holdout": {"from": "2026-12-01", "to_inclusive": "2027-02-28", "use": "active because the API still updates; reported PENDING until BTCUSDT 1d closes and flows (through 2027-02-26, lag 2) are published. Same code, this plan unchanged."},
+  "dates": "A 'day' D is a UTC calendar day. All periods are inclusive of both ends."
+ },
+
+ "data": {
+  "flows": {
+   "series": "In(d) = FlowInExNtv, Out(d) = FlowOutExNtv (native BTC units) for UTC day d.",
+   "segments": [
+    {"to_inclusive": "2026-05-23", "source": "Coin Metrics community CSV data/dev032/raw/coinmetrics_btc.csv, SHA-256 06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3"},
+    {"from": "2026-05-24", "source": "Coin Metrics community API file data/dev032/raw/coinmetrics_api_flows_full.json, SHA-256 1d977004332877c054fb5a35bee2ad63102e6e89406bcf2e71432e0ffb4d78a6 (only its rows from 2026-05-24 are used)"}
+   ],
+   "holdout_refresh": "For the holdout only, a new API pull is allowed; its hash is recorded and rows up to 2026-11-30 must equal the frozen file, otherwise the difference is reported."
+  },
+  "btc_price": {"source": "data.binance.vision spot monthly klines BTCUSDT 1d, 2018-01..2026-11, each zip checked against its published .CHECKSUM; manifest docs/dev-032-data-manifest.json", "timestamps": "open_time ms before 2025-01-01, microseconds from 2025-01-01; normalised to seconds (DEV-023 loader)."},
+  "storage": "gitignored data/dev032/, total <= 50 MB.",
+  "missing_rule": "A missing input makes the raw signal undefined for that day; see rules.undefined_signal."
+ },
+
+ "decision_timing": "The rule is evaluated once per day D at 00:00 UTC. It uses flow values of days <= D-2 only (one full day of publication lag: day D-1's value is published about 02:00 UTC on day D, after the decision). The state is held during day D.",
+
+ "features": {
+  "NF": "NF(d) = In(d) - Out(d).",
+  "S7": "S7(d) = NF(d-6) + ... + NF(d). Undefined if any of the 7 values is missing.",
+  "Z": "Z(d) = (S7(d) - mean(H)) / stdev(H), where H = {S7(d-j) : j = 1..365} (the previous 365 daily values of the sum, excluding S7(d) itself), stdev with ddof=1. Undefined unless at least 330 of the 365 values are defined, or if stdev(H) = 0.",
+  "lag": "Primary: the decision on day D uses Z(D-2). Robustness (label revisions): the decision on day D uses Z(D-9) (7 extra days of lag)."
+ },
+
+ "rules": {
+  "R4_exchange_netflow": {"risk_off_when": "Z(D - lag) > 2", "mechanism": "Unusually large net BTC inflow to exchanges ('whales preparing to sell') precedes selling pressure."},
+  "raw_signal": "raw(D) = OFF if the risk_off condition is true, ON if it is false.",
+  "undefined_signal": "If Z(D - lag) is undefined, raw(D) = the current state (no change).",
+  "minimum_stay": "As DEV-023: state machine run continuously from 2018-03-01 with initial state ON (treated as set on 2018-03-01). On day D, if raw(D) differs from the current state and D - last_switch_day >= 7, switch; otherwise keep. Periods are evaluated on slices of this single causal path.",
+  "position": "ON = hold BTC (spot BTCUSDT); OFF = hold cash (return 0, no interest).",
+  "no_other_rules": "No combination with R1-R3 or F1, no other signals, no parameter changes (threshold 2, window 7, history 365, min stay 7, lag 2 are fixed by the task)."
+ },
+
+ "returns_and_costs": {
+  "reuse": "Identical to docs/prereg/dev-023-plan.json returns_and_costs and metrics (code research/regime_filter/core.py): r(D) = close(D)/close(D-1) - 1; strategy s(D) = r(D) if ON else 0, times (1 - c) on each switch day; at period start the strategy pays c if ON, buy-and-hold pays c once; no exit cost at period end.",
+  "costs": {"primary": 0.002, "secondary": 0.005},
+  "benchmark": "BTC buy-and-hold over the same days with the same entry cost.",
+  "metrics": "net_return, Sharpe (daily, sqrt(365), rf 0), max_drawdown (equity 1 before the first day), switches, ON fraction: as DEV-023."
+ },
+
+ "statistics": {
+  "test": "As DEV-023: one-sided paired circular block bootstrap of the Sharpe difference (R4 minus buy-and-hold) on test-period daily return pairs, block 30 days, B = 2000, random.Random(seed=20261214); p = (1 + #{diff <= 0}) / (B + 1). Computed at both costs.",
+  "single_test": "DEV-032 is one test (m = 1), so criterion C5 uses the unadjusted bootstrap p of R4.",
+  "holm_R1_R4": "Also reported: Holm step-down across m = 4 rules at family-wise alpha 0.05, using R1, R2, R3 bootstrap p-values as recorded in docs/dev-023-test-results.json (primary cost: R1 0.5517241379310345, R2 0.8395802098950524, R3 0.27636181909045476; secondary cost: R1 0.6101949025487257, R2 0.92103948025987, R3 0.335832083958021) and R4's p from this run, at the same cost. Same test window 2023-01-01..2026-11-30. If R4 passes C5 but its Holm-4 p >= 0.05, the result is labelled 'not significant after Holm across R1-R4' (the verdict is not changed by this label).",
+  "robustness_lag9": "The full evaluation (criteria C1-C5 including its own bootstrap p) is repeated with lag 9."
+ },
+
+ "verdict": {
+  "scope": "On the test period at the primary cost (0.2% per switch). The same verdict at 0.5% is reported as a sensitivity result.",
+  "criteria_verbatim_from_DEV023": {
+   "C1_sharpe": "Test-period Sharpe of the strategy > Sharpe of buy-and-hold.",
+   "C2_drawdown": "Strategy max drawdown at least 25% shallower: |MDD_strategy| <= 0.75 * |MDD_bh|.",
+   "C3_return": "If buy-and-hold net return > 0: strategy net return >= 0.70 * buy-and-hold net return. If buy-and-hold net return <= 0: strategy net return > buy-and-hold net return.",
+   "C4_years": "In each test year (2023, 2024, 2025, 2026 Jan-Nov): strategy max drawdown no deeper than buy-and-hold's in that year AND the C3 return condition holds for that year; AND strategy Sharpe > buy-and-hold Sharpe in at least 3 of the 4 years.",
+   "C5_p": "Bootstrap p < 0.05 (single test; DEV-023 used the Holm-adjusted p across its 3 rules)."
+  },
+  "spells": "A risk-off spell is a maximal run of consecutive OFF days intersecting the test period (a spell already running on 2023-01-01 counts). If the test has fewer than 5 risk-off spells (primary lag), the verdict cannot be PASS.",
+  "history_verdict": "Let H2 = C1..C5 all hold at lag 2, H9 = C1..C5 all hold at lag 9. PASS if H2 and spells >= 5 and H9. INCONCLUSIVE if H2 and (spells < 5 or not H9) - a PASS that disappears with the extra lag, or rests on fewer than 5 spells, is INCONCLUSIVE. FAIL if not H2.",
+  "beat_rule_DEV025": {
+   "definition": "docs/benchmarks/passive-default-v1.json beat_rule, applied as in DEV-029: R4 (lag 2) beats PB1 if, over the test window, all hold: (a) net CAGR strictly above PB1; (b) Sharpe strictly above PB1; (c) max drawdown no deeper than PB1; (d) Sharpe above PB1 in at least 3 of the 4 calendar years 2023, 2024, 2025, 2026 (each has >= 26 weeks).",
+   "pb1": "100% BTCUSDT buy-and-hold, 0.15% per side on the entry at the window start and on the final sale at the window end.",
+   "strategy_side": "R4 daily returns at cost c (0.2% primary, 0.5% reported) per DEV-023 conventions, plus a final exit cost c on the last day if the state is ON.",
+   "metric_conventions": "CAGR = (final NAV)^(365.25 / calendar days) - 1; Sharpe from weekly returns of the daily NAV sampled at the end of each Sunday inside the window (Sunday close to Sunday close, partial edge weeks dropped), mean/stdev(ddof=1) * sqrt(52); max drawdown on daily NAV with NAV 1 before the first day. Tax case a (no tax) only; cases b and c are not computed, so 'beats PB1' is provisional.",
+   "role": "Reported beside the verdict. A rule with history verdict PASS that does not beat PB1 is labelled 'filter candidate only, not a strategy'. Also reported: P5 cash (net 0, Sharpe 0, MDD 0)."
+  },
+  "forward_holdout": "Over 2026-12-01..2027-02-28: PASS if strategy net return >= buy-and-hold net return - 0.02, else FAIL; PENDING while data are not available. Final verdict = history verdict with 'holdout PENDING' until then."
+ },
+
+ "reported_descriptives": {
+  "per_year_table": "Per test year (and per development year in the development run): R4 and buy-and-hold net return, Sharpe, max drawdown at both costs, plus the lag-9 variant at 0.2%.",
+  "spell_table": "For each risk-off spell in the test (lag 2, and separately lag 9): first and last OFF day, length in days, max Z that triggered it (Z(D-lag) on the switch day), BTC return over the spell (close(last)/close(first-1) - 1, i.e. what cash avoided or missed), BTC max drawdown inside the spell, and BTC return over the 30 days after the spell end.",
+  "caveat": "Coin Metrics exchange address labels are revised after the fact, so the flow history is NOT point-in-time: the values used for past decisions may not be what was knowable then. The lag-9 check and the CSV/API vintage equality are partial mitigations only."
+ },
+
+ "procedure": [
+  "1. Step-1 access check (done; metadata only): docs/dev-032-step1-access.json.",
+  "2. Commit this file and record its SHA-256 (LF-normalised bytes) in docs/prereg/dev-032-plan.sha256 before any evaluation.",
+  "3. BTC price download with CHECKSUM verification; manifest docs/dev-032-data-manifest.json.",
+  "4. Development run exactly once (--period development) -> docs/dev-032-dev-results.json.",
+  "5. Test run exactly once (--period test): refuses to start if the plan hash differs or the lock/results file exists; saves partial results after each variant; final docs/dev-032-test-results.json.",
+  "6. Results document docs/dev-032-results.md with verdict, per-year table, spell list, Holm R1-R4, lag-9 check, caveat and a ranked next-step proposal.",
+  "7. Forward holdout: PENDING; to be run after 2027-03 with the same code and this plan unchanged."
+ ],
+
+ "change_log": []
+}
