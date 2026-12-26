@@ -1,0 +1,88 @@
+{
+ "task": "DEV-033",
+ "plan_id": "PR-DEV033-v1",
+ "plan_sha256": "f86061ec1509f4f2299cdd3c1e6726c6bf2189c84728b238ea1296ecb011d807",
+ "plan_commit": "ad2c5ba",
+ "label": "DESCRIPTIVE ONLY - about 11 weeks of scanner history (2026-09-22 to 2026-12-08); not a financial verdict.",
+ "descriptive": {
+  "BTC": {
+   "n_train": 40,
+   "n_test": 21,
+   "test_days": [
+    "2026-11-18",
+    "2026-12-08"
+   ],
+   "mse_baseline": 0.49625,
+   "mse_augmented": 0.60293,
+   "mse_ratio_aug_over_base": 1.215,
+   "mean_loss_diff_aug_minus_base": 0.10668,
+   "loss_diff_ci95": [
+    0.03006,
+    0.18757
+   ],
+   "alert_coef": 0.2205,
+   "improves": false
+  },
+  "EW50": {
+   "n_train": 40,
+   "n_test": 21,
+   "test_days": [
+    "2026-11-18",
+    "2026-12-08"
+   ],
+   "mse_baseline": 1.57191,
+   "mse_augmented": 1.6337,
+   "mse_ratio_aug_over_base": 1.0393,
+   "mean_loss_diff_aug_minus_base": 0.06179,
+   "loss_diff_ci95": [
+    0.01687,
+    0.12239
+   ],
+   "alert_coef": -0.015,
+   "improves": false
+  }
+ },
+ "outage_days_in_alert_window": [
+  "2026-09-29"
+ ],
+ "decision": "DROP forward test (recommended): alert count did not improve the BTC volatility forecast over the 1/7/30-day realised-volatility baseline",
+ "dry_run_history_illustration": {
+  "file": "docs/dev-033-dryrun-snapshot002.json",
+  "start": "2026-10-01",
+  "days": 69,
+  "note": "not a test; ALERT-HALF needs 40 days of alert history so it was active only from 2026-11-01; 5 half-exposure days",
+  "primary_0.2pct": {
+   "BTC_hold": {
+    "days": 69,
+    "sharpe": -4.8644,
+    "max_drawdown": -0.503,
+    "total_return": -0.4345
+   },
+   "ALERT-HALF": {
+    "days": 69,
+    "sharpe": -5.0401,
+    "max_drawdown": -0.4675,
+    "total_return": -0.394
+   },
+   "VOL-HALF": {
+    "days": 69,
+    "sharpe": -5.2778,
+    "max_drawdown": -0.4088,
+    "total_return": -0.358
+   },
+   "criteria": {
+    "C1_sharpe_above_hold": false,
+    "C2_mdd_10pct_shallower": false,
+    "C3_beats_vol_rule": false
+   }
+  }
+ },
+ "forward": {
+  "status": "NOT RECOMMENDED (descriptive part showed no improvement); evaluator built and dry-run tested",
+  "forward_start": "2026-12-27",
+  "earliest_evaluation_date": "2027-06-28",
+  "command": "python scripts/dev033_evaluate.py <later_snapshot_workdir> --out docs/dev-033-forward-results.json",
+  "scheduled": false
+ },
+ "tests": "python -m unittest tests.test_dev033_vol_alerts: 18 passed (incl. gated snapshot-002 reproduction)"
+}
