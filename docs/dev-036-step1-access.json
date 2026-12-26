@@ -1,0 +1,62 @@
+{
+ "task": "DEV-036",
+ "step": 1,
+ "checked_utc": "2026-12-26T18:39:01+00:00",
+ "user_agent": "crypto-radar-research/1.0",
+ "note": "Metadata only. No return, volatility or strategy figure was computed in this step.",
+ "csv": {
+  "url": "https://raw.githubusercontent.com/coinmetrics/data/master/csv/btc.csv",
+  "path": "data/dev036/raw/coinmetrics_btc.csv",
+  "bytes": 2482497,
+  "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+  "has_PriceUSD_column": true,
+  "price_days": 5789,
+  "first_day": "2010-07-18",
+  "last_day": "2026-05-23",
+  "gaps": [],
+  "non_positive_days": 0,
+  "days_2011_2016": 2192
+ },
+ "licence_file": {
+  "url": "https://raw.githubusercontent.com/coinmetrics/data/master/LICENSE",
+  "path": "data/dev036/raw/coinmetrics_LICENSE.txt",
+  "bytes": 289,
+  "sha256": "197c6cdd1642545c2300d4353b1ec4be6a3b888073ad969079c224998cbc0732"
+ },
+ "readme_file": {
+  "url": "https://raw.githubusercontent.com/coinmetrics/data/master/README.md",
+  "path": "data/dev036/raw/coinmetrics_README.md",
+  "bytes": 1496,
+  "sha256": "9c9d798a88a688f4d25791a953d1f01acda99b9ef5cb5d2481ec577b28af84ae"
+ },
+ "api_catalog": {
+  "url": "https://community-api.coinmetrics.io/v4/catalog-v2/asset-metrics?assets=btc&metrics=PriceUSD",
+  "path": "data/dev036/raw/coinmetrics_api_catalog_priceusd.json",
+  "bytes": 200,
+  "sha256": "70630a78b8894663affd16921a57419872796b1e60d9e9c7f79f91d205760ede"
+ },
+ "licence_text": "This work by Coin Metrics, Inc is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-nc/4.0/ or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.",
+ "api": {
+  "url": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=PriceUSD&frequency=1d&start_time=2009-01-01&page_size=10000",
+  "path": "data/dev036/raw/coinmetrics_api_priceusd.json",
+  "pages": 1,
+  "rows": 6005,
+  "bytes": 550622,
+  "sha256": "821ab87d5fa1c1d6974e1edb6164e19e3b26f4f1fe73ac8f5e78202d7b0281e4",
+  "price_days": 6005,
+  "first_day": "2010-07-18",
+  "last_day": "2026-12-25",
+  "gaps": [],
+  "non_positive_days": 0,
+  "days_2011_2016": 2192,
+  "status_counts": {
+   "None": 6005
+  }
+ },
+ "vintage_compare_price_only": {
+  "common_days": 5789,
+  "days_rel_diff_gt_1e-9": 2,
+  "days_rel_diff_gt_1e-4": 0,
+  "max_abs_rel_diff": 7.513024971261828e-06
+ }
+}
