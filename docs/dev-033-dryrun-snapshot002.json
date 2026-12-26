@@ -1,0 +1,71 @@
+{
+ "mode": "DRY_RUN (no verdict)",
+ "plan_id": "PR-DEV033-v1",
+ "plan_sha256": "f86061ec1509f4f2299cdd3c1e6726c6bf2189c84728b238ea1296ecb011d807",
+ "forward_start": "2026-10-01",
+ "forward_days_with_return": 69,
+ "forward_first_last": [
+  "2026-10-01",
+  "2026-12-08"
+ ],
+ "outage_share": 0.0,
+ "days_half_exposure": {
+  "ALERT-HALF": 5,
+  "VOL-HALF": 23
+ },
+ "results": {
+  "primary_0.2pct": {
+   "BTC_hold": {
+    "days": 69,
+    "sharpe": -4.8644,
+    "max_drawdown": -0.503,
+    "total_return": -0.4345
+   },
+   "ALERT-HALF": {
+    "days": 69,
+    "sharpe": -5.0401,
+    "max_drawdown": -0.4675,
+    "total_return": -0.394
+   },
+   "VOL-HALF": {
+    "days": 69,
+    "sharpe": -5.2778,
+    "max_drawdown": -0.4088,
+    "total_return": -0.358
+   },
+   "criteria": {
+    "C1_sharpe_above_hold": false,
+    "C2_mdd_10pct_shallower": false,
+    "C3_beats_vol_rule": false
+   },
+   "all_pass": false
+  },
+  "sensitivity_0.5pct": {
+   "BTC_hold": {
+    "days": 69,
+    "sharpe": -4.8644,
+    "max_drawdown": -0.503,
+    "total_return": -0.4345
+   },
+   "ALERT-HALF": {
+    "days": 69,
+    "sharpe": -5.1917,
+    "max_drawdown": -0.4755,
+    "total_return": -0.4031
+   },
+   "VOL-HALF": {
+    "days": 69,
+    "sharpe": -5.3838,
+    "max_drawdown": -0.4152,
+    "total_return": -0.3648
+   },
+   "criteria": {
+    "C1_sharpe_above_hold": false,
+    "C2_mdd_10pct_shallower": false,
+    "C3_beats_vol_rule": false
+   },
+   "all_pass": false
+  }
+ },
+ "verdict": null
+}
