@@ -1,6 +1,92 @@
-# DEV-031 (N2): whale flow from large taker orders: preparation step
+# DEV-031 (N2): whale flow from large taker orders
 
-**Status: PREPARATION DONE, NOT YET TESTED.** The owner chose Option A (see
+**Status: TESTED (DEV-034). Verdict: FAIL.** C1–C5 all fail at the base cost of 0.5%. C6 (forward holdout) stays
+PENDING, but it cannot change the verdict. The test results are in §0. The preparation record (§1–§6) is
+unchanged.
+
+## 0. Test results (DEV-034, 2026-12-26)
+
+### 0.1 Run record
+
+| Item | Value |
+|---|---|
+| Plan | `PR-DEV031-v1`. SHA-256 `395d189ca6e8ccc2fee260ca6a29eaca45d130c6836b5f021d105f042d0f5948` was re-checked against `docs/prereg/dev-031-plan.sha256` and plan commit `336e8c0` before the runs. The runner checks it again and writes it into both JSONs. No plan or code change was made after that commit |
+| Collection | `--status`: `complete: true`, 735/735 items ok (700 coin-months + 35 BTC kline months), **0 missing**, stop_reason none, last update 2026-12-25T22:31Z |
+| Bytes | **32,079,212,052 transferred** (cap 40 GB). **149,384,636 kept** (cap 1 GB); the test JSON shows 149,384,748 because it also counts the two ~56-byte run lock files. 241.8 GB free (guard 25 GB) |
+| Runs | `evaluate insample` once → [`dev-031-in-sample-results.json`](dev-031-in-sample-results.json), committed. Then `evaluate test` once → [`dev-031-test-results.json`](dev-031-test-results.json). The `INSAMPLE_RUN.lock` and `TEST_RUN.lock` files stay in place; no rerun was made |
+| Coverage | Both phases: all 20 coins eligible every week (mean = min = 20), top-k = 4, **0 cash weeks**, **0 exit fallbacks** |
+
+### 0.2 In-sample (59 weeks, 2024-01-29 → 2025-03-10; descriptive only)
+
+| Cost (round trip) | Mean weekly spread | 95% CI | p (one-sided) | Top cum. net | Universe cum. net | Top / universe / BTC Sharpe | Top / universe max DD |
+|---|---|---|---|---|---|---|---|
+| 0.2% | −0.099% | [−1.00%, +0.78%] | 0.60 | −18.7% | −14.5% | 0.17 / 0.23 / 1.41 | −57.2% / −59.1% |
+| **0.5%** | **−0.282%** | [−1.19%, +0.59%] | 0.75 | −27.6% | −15.1% | 0.04 / 0.22 / 1.41 | −58.8% / −59.1% |
+| 1.0% | −0.586% | [−1.49%, +0.30%] | 0.91 | −40.4% | −16.2% | −0.17 / 0.21 / 1.40 | −65.1% / −59.2% |
+
+The gross spread before costs is +0.023% a week, which is close to zero. Mean top-quintile turnover is 1.29 a week.
+
+### 0.3 Test (89 weeks, 2025-03-17 → 2026-11-23): the pre-registered verdict
+
+| Cost (round trip) | Mean weekly spread | 95% CI | p (one-sided) | Halves (45 / 44 wk) | Top cum. net | Universe cum. net | BTC cum. net | Top / universe / BTC Sharpe | Top / universe / BTC max DD |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.2% | −0.317% | [−1.23%, +0.55%] | 0.74 | −0.245% / −0.390% | −44.0% | −27.0% | −27.5% | −0.20 / 0.05 / −0.25 | −70.0% / −59.0% / −51.8% |
+| **0.5%** | **−0.494%** | [−1.40%, +0.37%] | 0.86 | −0.407% / −0.584% | −52.7% | −27.8% | −27.7% | −0.36 / 0.04 / −0.26 | −72.9% / −59.2% / −51.8% |
+| 1.0% | −0.790% | [−1.71%, +0.07%] | 0.96 | −0.676% / −0.907% | −64.4% | −29.0% | −28.1% | −0.61 / 0.02 / −0.27 | −77.3% / −59.5% / −51.8% |
+
+The gross spread before costs is **−0.198% a week**, so the signal is wrong-signed even without costs. Mean turnover
+is 1.25 a week.
+
+| Criterion (as pre-registered, at 0.5%) | Result |
+|---|---|
+| C1: mean spread > 0 and CI lower bound > 0 | **FAIL** (−0.494%, lower bound −1.40%) |
+| C2: Holm-adjusted p (m = 1) < 0.05 | **FAIL** (p = 0.861) |
+| C3: positive in both test halves | **FAIL** (both negative) |
+| C4: Sharpe above the universe and BTC hold | **FAIL** (−0.36 vs 0.04 and −0.26) |
+| C5: drawdown no deeper than the universe | **FAIL** (−72.9% vs −59.2%) |
+| C6: forward holdout > 0 | **PENDING** (not run; it cannot rescue the verdict because C1–C5 already fail) |
+| **History verdict / final verdict** | **FAIL / FAIL** |
+
+The result is the same at every cost level: C1–C5 fail at 0.2% and 1.0% too, because every spread is negative and
+both halves are negative.
+
+### 0.4 DEV-025 PB1 comparison (BTC hold, 0.15% per side, at 0.5%)
+
+| Period | Top-quintile CAGR / Sharpe / max DD | PB1 CAGR / Sharpe / max DD | Sharpe by year: top vs PB1 | Beats PB1 |
+|---|---|---|---|---|
+| In-sample | −24.8% / 0.04 / −58.8% | +80.8% / 1.41 / −23.2% | 2024: 0.58 vs 1.98 · 2025: −3.86 vs −2.06 | **No** |
+| Test | −35.4% / −0.36 / −72.9% | −17.2% / −0.26 / −51.8% | 2025: −0.12 vs 0.52 · 2026: −0.58 vs −0.82 | **No** |
+
+### 0.5 Reading
+
+- In a falling market, ranking 20 mid-caps by one week of net large-taker flow picked coins that did *worse* than
+  the equal-weight universe.
+- The gross test spread is −0.20% a week, against an in-sample spread of +0.02%. This matches DEV-022's failed
+  all-size taker ratio, so limiting the signal to the top 0.1% of orders added nothing.
+- Costs make it worse: going from 0.2% to 0.5% round trip takes about 0.18% a week off the test spread. But the sign
+  is already wrong before costs, so lower fees would not help.
+- No weeks were missing or held in cash, so coverage does not explain the result.
+
+### 0.6 Ranked next steps
+
+1. **Stop whale-flow (large-taker aggTrades) research for weekly cross-sectional ranking.** The result fails before
+   costs, at all three cost levels, in both halves and in-sample, and it repeats DEV-022. Do not try a
+   sign-flipped "contrarian" version or other thresholds and windows on this data. That would be a post-hoc search
+   on the test period, and it would need a new plan whose test period has not been seen yet.
+2. **Close C6 administratively.** Do not spend a forward-holdout task on N2, because no holdout result can change
+   FAIL. Keep the DEV-028 collector data for other plans.
+3. **Optional and cheap:** the kept hourly aggregates (about 149 MB under `C:/crypto-radar-data/dev031`) can be
+   reused for a *different* pre-registered idea that needs hourly taker flow. Otherwise the owner can delete them.
+   There is no need to re-download about 32 GB.
+4. **Do not expand the universe** (coins 21–38, about 33 GB more). Step 4 of the earlier plan depended on N2
+   passing.
+5. Put further research effort into the remaining untested candidates in the backlog, not into order-flow variants.
+
+---
+
+# Preparation record (DEV-031, unchanged)
+
+**Status at preparation: PREPARATION DONE, NOT YET TESTED.** The owner chose Option A (see
 [`dev-031-sizing.md`](dev-031-sizing.md)): the full set of 20 coins × 35 months does not fit one worker run. This
 task therefore delivers three things:
 
