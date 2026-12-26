@@ -152,6 +152,23 @@ class PnLTests(unittest.TestCase):
             core.simulate(s, p, f, b, D(2023, 1, 1), D(2023, 3, 31), "C1", 0.0)
 
 
+class RecordedResultsTests(unittest.TestCase):
+    def test_results_use_the_committed_plan_and_match_summary(self):
+        p = ROOT / "docs/dev-035-test-results.json"
+        if not p.exists():
+            self.skipTest("test run not recorded")
+        _, digest = run.verify_plan()
+        test = json.loads(p.read_text())
+        dev = json.loads((ROOT / "docs/dev-035-development-results.json").read_text())
+        self.assertEqual(test["plan_sha256"], digest)
+        self.assertEqual(dev["plan_sha256"], digest)
+        summary = json.loads((ROOT / "docs/dev-035-results.json").read_text())
+        for r in ("C1", "C2"):
+            self.assertEqual(summary["rules"][r]["verdict"], test["criteria"][r]["verdict"])
+            self.assertEqual(test["rules"][r]["0.3%"]["first_day"], "2023-01-02")
+            self.assertEqual(test["rules"][r]["0.3%"]["last_day"], "2026-11-30")
+
+
 class StatsTests(unittest.TestCase):
     def test_holm(self):
         self.assertEqual(core.holm({"C1": 0.01, "C2": 0.04}), {"C1": 0.02, "C2": 0.04})

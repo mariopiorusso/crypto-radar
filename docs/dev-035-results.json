@@ -1,0 +1,231 @@
+{
+ "task": "DEV-035",
+ "plan_id": "PR-DEV035-v1",
+ "plan_sha256": "bc2fb933790d5d8d2d6ddae7b5a27fc7f1d12d079a978ec22f3d57c6f3737c66",
+ "simulated": "All figures are simulated backtest results, not real profit.",
+ "overall_verdict": "FAIL",
+ "rules": {
+  "C1": {
+   "verdict": "FAIL",
+   "criteria": {
+    "a": false,
+    "c": true,
+    "d": false,
+    "no_liquidation": true,
+    "b": false
+   },
+   "test_0.3%": {
+    "cagr": 0.04603184238096647,
+    "bill_cagr": 0.0470003974586235,
+    "ann_excess": -0.0009184814222977975,
+    "boot95": [
+     -0.011626527895761803,
+     0.0118165052569435
+    ],
+    "p_one_sided": 0.5817418258174183,
+    "holm_p": 0.5817418258174183,
+    "max_drawdown": -0.004092442511872796,
+    "halves": {
+     "H1": {
+      "first": "2023-01-02",
+      "last": "2024-12-31",
+      "ann_excess": 0.014371211570542209
+     },
+     "H2": {
+      "first": "2025-01-01",
+      "last": "2026-11-30",
+      "ann_excess": -0.01688625808148693
+     }
+    },
+    "years": {
+     "2023": -0.0019760365344178754,
+     "2024": 0.030629130450885025,
+     "2025": -0.010889070367250467,
+     "2026": -0.023440071002733372
+    },
+    "weeks_on": 205,
+    "weeks": 205,
+    "switches": 0,
+    "liquidations": [],
+    "worst_rise_vs_short": {
+     "BTCUSDT": {
+      "rise": 0.29158290200216497,
+      "week": "2023-03-13",
+      "min_margin_ratio": 0.16355717007733214
+     },
+     "ETHUSDT": {
+      "rise": 0.44258160155320914,
+      "week": "2025-05-05",
+      "min_margin_ratio": 0.04078443710329748
+     }
+    }
+   },
+   "test_0.6%": {
+    "cagr": 0.04250616805700003,
+    "ann_excess": -0.004293965009519205,
+    "max_drawdown": -0.00479429327242753
+   },
+   "development_0.3%_info_only": {
+    "cagr": 0.14149926464331708,
+    "ann_excess": 0.1242955659499962,
+    "liquidations": [
+     {
+      "asset": "ETHUSDT",
+      "week": "2020-03-09",
+      "day": "2020-03-13",
+      "rise": 0.6187230630450036,
+      "margin_ratio": -0.0727177570102168
+     }
+    ],
+    "verdict_info_only": "FAIL"
+   }
+  },
+  "C2": {
+   "verdict": "FAIL",
+   "criteria": {
+    "a": false,
+    "c": true,
+    "d": false,
+    "no_liquidation": true,
+    "b": false
+   },
+   "test_0.3%": {
+    "cagr": 0.05326543507442261,
+    "bill_cagr": 0.0470003974586235,
+    "ann_excess": 0.005974612745791373,
+    "boot95": [
+     -0.003166506106731328,
+     0.017748348414638838
+    ],
+    "p_one_sided": 0.12638736126387362,
+    "holm_p": 0.25277472252774724,
+    "max_drawdown": -0.001875220484933715,
+    "halves": {
+     "H1": {
+      "first": "2023-01-02",
+      "last": "2024-12-31",
+      "ann_excess": 0.015391333540454176
+     },
+     "H2": {
+      "first": "2025-01-01",
+      "last": "2026-11-30",
+      "ann_excess": -0.0038597308595074084
+     }
+    },
+    "years": {
+     "2023": 0.0006058071322213678,
+     "2024": 0.030096064722412497,
+     "2025": -0.003692859854129884,
+     "2026": -0.004042089892330151
+    },
+    "weeks_on": 67,
+    "weeks": 205,
+    "switches": 27,
+    "liquidations": [],
+    "worst_rise_vs_short": {
+     "BTCUSDT": {
+      "rise": 0.24215443282996785,
+      "week": "2024-02-26",
+      "min_margin_ratio": 0.21020174085486784
+     },
+     "ETHUSDT": {
+      "rise": 0.3235230680953409,
+      "week": "2024-11-04",
+      "min_margin_ratio": 0.1352877553793338
+     }
+    }
+   },
+   "test_0.6%": {
+    "cagr": 0.04506465715429253,
+    "ann_excess": -0.0018327550011460563,
+    "max_drawdown": -0.0038554506375462205
+   },
+   "development_0.3%_info_only": {
+    "cagr": 0.13630633701583972,
+    "ann_excess": 0.11973623403438292,
+    "liquidations": [
+     {
+      "asset": "ETHUSDT",
+      "week": "2020-03-09",
+      "day": "2020-03-13",
+      "rise": 0.6187230630450036,
+      "margin_ratio": -0.07271775701021674
+     }
+    ],
+    "verdict_info_only": "FAIL"
+   }
+  }
+ },
+ "pb1_btc_hold_test": {
+  "total_return": 2.576755734346978,
+  "cagr": 0.3847586903847666,
+  "sharpe_rf0": 0.9352480251223055,
+  "max_drawdown": -0.5297176591351058,
+  "n_days": 1429
+ },
+ "pb1_note": "PB1's beat rule does not decide this verdict: the carry position carries no market exposure.",
+ "funding_by_year_test": {
+  "2023": {
+   "BTCUSDT": {
+    "annualised": 0.07866573255494506,
+    "events": 1092,
+    "share_negative": 0.10164835164835165
+   },
+   "ETHUSDT": {
+    "annualised": 0.08252115535714286,
+    "events": 1092,
+    "share_negative": 0.09157509157509157
+   }
+  },
+  "2024": {
+   "BTCUSDT": {
+    "annualised": 0.11924213920765028,
+    "events": 1098,
+    "share_negative": 0.08378870673952642
+   },
+   "ETHUSDT": {
+    "annualised": 0.12961408292349727,
+    "events": 1098,
+    "share_negative": 0.04189435336976321
+   }
+  },
+  "2025": {
+   "BTCUSDT": {
+    "annualised": 0.05126428,
+    "events": 1095,
+    "share_negative": 0.12876712328767123
+   },
+   "ETHUSDT": {
+    "annualised": 0.049287189999999995,
+    "events": 1095,
+    "share_negative": 0.16164383561643836
+   }
+  },
+  "2026": {
+   "BTCUSDT": {
+    "annualised": 0.033859618413173656,
+    "events": 1002,
+    "share_negative": 0.2345309381237525
+   },
+   "ETHUSDT": {
+    "annualised": 0.021876242215568862,
+    "events": 1002,
+    "share_negative": 0.2884231536926148
+   }
+  }
+ },
+ "bill_rate_mean_pct_test": 4.593226032190343,
+ "not_modelled": [
+  "exchange default",
+  "auto-deleveraging",
+  "mark vs last price",
+  "interest on idle margin",
+  "taxes",
+  "access/permission to use perpetuals"
+ ],
+ "next_steps_ranked": [
+  "1. Close the funding-carry line at these settings; no re-tuning on 2023-2026 data (it is spent).",
+  "2. Only if the owner confirms perpetuals are usable: pre-register a forward-only test (from 2026-12) of a capital-efficient variant (idle margin in a bill-yielding collateral), since unpaid idle margin was the main drag.",
+  "3. Low priority: broader universe / other venues (capacity, counterparty risk grow)."
+ ]
+}
