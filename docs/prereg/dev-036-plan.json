@@ -1,0 +1,108 @@
+{
+ "id": "PR-DEV036-v1",
+ "version": 1,
+ "title": "Pre-registered plan: volatility-scaled BTC exposure, deciding window 2012-07..2016-12, replication 2017-01..2026-11 (DEV-036)",
+ "status": "FROZEN at commit. Written after the step-1 access check (metadata only: field, first/last day, gaps, file hashes, CSV-vs-API price equality) and before any return, volatility or strategy figure was computed. Any change requires version 2 with the reason in change_log.",
+ "written_utc": "2026-12-26",
+ "authority": "This JSON governs DEV-036. docs/dev-036-results.md reports it; if they disagree, this file wins.",
+ "hash_rule": "SHA-256 of this file's bytes with CRLF normalised to LF, recorded in docs/prereg/dev-036-plan.sha256. The runner refuses to run if the hash differs.",
+ "source_task": "DEV-036: volatility-scaled BTC exposure, pre-registered test on the unused 2012-2016 era plus 2017-2026 replication. Goal G3; project P05. Motivation: DEV-033 next step 2 (price-only volatility rule on long history); DEV-032 warning against adding rules on 2023-2026.",
+
+ "step1_access_findings": {
+  "record": "docs/dev-036-step1-access.json (checked 2026-12-26 18:39 UTC, User-Agent crypto-radar-research/1.0)",
+  "field": "PriceUSD, Coin Metrics community data, asset btc, frequency 1d. Coin Metrics defines the daily PriceUSD of day D as the reference price at the end of day D (00:00 UTC of D+1); the API's last row (2026-12-25) was available on 2026-12-26, consistent with this.",
+  "api_file": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=PriceUSD&frequency=1d&start_time=2009-01-01&page_size=10000 -> data/dev036/raw/coinmetrics_api_priceusd.json, 6,005 daily rows 2010-07-18..2026-12-25, no missing days, no non-positive prices, SHA-256 821ab87d5fa1c1d6974e1edb6164e19e3b26f4f1fe73ac8f5e78202d7b0281e4.",
+  "csv_file": "https://raw.githubusercontent.com/coinmetrics/data/master/csv/btc.csv (same file as DEV-032, SHA-256 06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3): PriceUSD 5,789 days 2010-07-18..2026-05-23, no gaps. On all 5,789 common days the API price equals the CSV price to within a relative 7.6e-6 (2 days differ by more than 1e-9, none by more than 1e-4).",
+  "licence": "Coin Metrics, Inc, Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) per the repository LICENSE (SHA-256 197c6cdd1642545c2300d4353b1ec4be6a3b888073ad969079c224998cbc0732) and README: 'published in the hope it will be useful, but without any warranty. You are using it at your own risk.' Same licence note as DEV-032; use here is non-commercial research with attribution.",
+  "usable": "2011-2016 is fully covered (2,192 days, no gaps), so no blocking clarification is needed."
+ },
+
+ "data": {
+  "price": "P(d) = PriceUSD of UTC day d from the API file above (SHA-256 pinned; the runner refuses a different file). Single source for every day of both windows and for the warm-up.",
+  "returns": "Daily log return l(d) = ln(P(d) / P(d-1)); daily simple return r(d) = P(d) / P(d-1) - 1.",
+  "missing_rule": "None expected (no gaps). If any needed price is missing the runner stops with an error; no filling.",
+  "storage": "gitignored data/dev036/raw/, about 3 MB."
+ },
+
+ "rule": {
+  "name": "VS1 volatility-scaled exposure (the only rule; no variants)",
+  "V": "V(d) = sample standard deviation (ddof = 1) of the 30 daily log returns l(d-29), ..., l(d), times sqrt(365). Defined only if all 30 returns exist.",
+  "M": "M(d) = median of the 365 values V(d-1), ..., V(d-365) (the previous 365 days, not including V(d)). Defined only if all 365 values are defined.",
+  "target": "target(d) = min(1, M(d) / V(d)); if V(d) = 0, target = 1. The rest of the portfolio is cash earning 0%.",
+  "decision_timing": "Decisions are taken weekly, on each Monday 00:00 UTC, using S = the preceding Sunday: target(S), computed from prices up to and including Sunday's close P(S). No price after P(S) is used.",
+  "band": "Let w_pre = the current BTC weight just before the decision (the weight after drift since the last trade: w' = w (1 + r) / (1 + w r) each day). Trade only if |target(S) - w_pre| >= 0.10; then set the weight to target(S) exactly. Otherwise do nothing.",
+  "execution_price": "Trades execute at P(S) (Monday 00:00 UTC). The return of Monday is P(Monday) / P(S) - 1 on the post-trade weight.",
+  "window_start": "Each window starts 100% in cash at its first Monday 00:00 UTC; the first decision is taken then and, since w_pre = 0, buys target(S) if target(S) >= 0.10.",
+  "no_other_rules": "No other signals, no parameter changes: 30-day window, 365-day median, cap 1, weekly Monday decisions, 10-percentage-point band and 0% cash are all fixed by the task."
+ },
+
+ "costs": {
+  "primary": 0.002,
+  "secondary": 0.005,
+  "model": "Cost = c times the traded amount: on a trade from weight w_pre to w_new at Monday 00:00, NAV is multiplied by (1 - c * |w_new - w_pre|) before Monday's return. This includes the initial purchase. No exit cost at window end (except in the DEV-025 beat rule, below)."
+ },
+
+ "comparators": {
+  "BTC_hold": "100% BTC from the first Monday of the window to its last day; pays c once on the initial purchase (traded amount 1); no exit cost.",
+  "constant_mix": "Constant exposure w_bar = the rule's average exposure in that window at the same cost level, where average exposure = mean over the window's days of the rule's BTC weight at the start of each day (after any Monday trade). Run with the same mechanics as the rule: start in cash, weekly Monday decisions with target w_bar, the same 10-percentage-point band on the drifted weight, the same cost. w_bar is computed separately for each window and each cost level. Purpose: a shallower drawdown may only mean holding less BTC; the constant mix holds the same average amount.",
+  "PB1": "DEV-025 official benchmark: 100% BTC buy-and-hold, 0.15% per side on the entry at the first Monday and the exit at the window end, priced with Coin Metrics PriceUSD (Binance data do not exist before 2017-08). Used only for the beat rule.",
+  "P5_cash": "Net 0, Sharpe 0, max drawdown 0; reported."
+ },
+
+ "windows": {
+  "deciding": {"label": "2012-07 to 2016-12", "from": "2012-07-02", "to_inclusive": "2016-12-31", "note": "2012-07-02 is the first Monday of July 2012. No earlier crypto-radar task used this era. Warm-up (V and M) uses prices from 2011-06 onward, all before the window."},
+  "replication": {"label": "2017-01 to 2026-11", "from": "2017-01-02", "to_inclusive": "2026-11-30", "note": "2017-01-02 is the first Monday of 2017; end 2026-11-30 is the common test end of DEV-023/032/035."},
+  "runs": "Each window is run exactly once by `python -m research.vol_scaling.run --window deciding` and `--window replication`, guarded by this plan's hash and by refusing to overwrite an existing results file. Both cost levels are computed in the same run.",
+  "years": "Per-year rows: calendar years intersected with the window (deciding: 2012 Jul-Dec, 2013, 2014, 2015, 2016; replication: 2017..2025, 2026 Jan-Nov). Year slices are slices of the single window path (not restarted)."
+ },
+
+ "metrics": {
+  "net_return": "product of (1 + daily return) - 1 over the window days.",
+  "sharpe": "mean / stdev (ddof = 1) of daily simple returns times sqrt(365), risk-free 0 (as DEV-023).",
+  "max_drawdown": "min over days of NAV / running peak - 1, NAV = 1 before the first day (the entry cost counts).",
+  "average_exposure": "as defined under comparators.constant_mix.",
+  "turnover": "sum of |w_new - w_pre| over all trades (traded amount as a fraction of NAV, buys and sells both counted), reported in total and per year; number of trades also reported.",
+  "per_year": "for each year slice: net return, Sharpe, max drawdown (slice NAV restarted at 1) of the rule, BTC hold and constant mix, plus the rule's average exposure, turnover and number of trades."
+ },
+
+ "statistics": {
+  "test": "One-sided paired circular block bootstrap of the Sharpe difference (rule minus constant mix) on the window's daily return pairs: block 30 days, B = 2000, random.Random(seed=20261214) (the DEV-023 implementation); p = (1 + #{bootstrap diff <= 0}) / (B + 1).",
+  "where": "Required for the verdict in the deciding window at 0.2%. Also reported (not required) for the replication window, for 0.5%, and against BTC hold.",
+  "single_test": "One rule, so no multiple-testing adjustment."
+ },
+
+ "verdict": {
+  "pass_criteria_verbatim_from_task": "Pass criteria, fixed now, at 0.2%, in BOTH windows: Sharpe above BTC hold and above the constant mix, with a paired block-bootstrap one-sided p < 0.05 against the constant mix in the deciding window; maximum drawdown at least 10% shallower than the constant mix. Passing only one window is INCONCLUSIVE; otherwise FAIL.",
+  "window_pass": {
+   "S1": "Sharpe(rule) > Sharpe(BTC hold).",
+   "S2": "Sharpe(rule) > Sharpe(constant mix).",
+   "D1": "|MDD(rule)| <= 0.90 * |MDD(constant mix)|.",
+   "P1": "Deciding window only: bootstrap p < 0.05 against the constant mix.",
+   "rule": "Deciding window passes if S1, S2, D1 and P1 all hold. Replication window passes if S1, S2 and D1 all hold."
+  },
+  "overall": "PASS if both windows pass; INCONCLUSIVE if exactly one window passes; FAIL if neither passes. Decided at 0.2%. The same evaluation at 0.5% is reported as a sensitivity result and does not change the verdict.",
+  "beat_rule_DEV025": {
+   "definition": "docs/benchmarks/passive-default-v1.json beat_rule, applied per window as in DEV-032: the rule beats PB1 if all hold: (a) net CAGR strictly above PB1; (b) Sharpe strictly above PB1; (c) max drawdown no deeper than PB1; (d) Sharpe above PB1 in at least 3 of the counted calendar years and in more than half of them (deciding: 2013, 2014, 2015, 2016 -> at least 3 of 4; replication: 2017..2025 and 2026 Jan-Nov -> at least 6 of 10). The literal 'at least 3' count is also reported.",
+   "strategy_side": "Rule daily returns at cost c (0.2%; 0.5% also reported), plus a final exit cost c times the final weight on the last day.",
+   "metric_conventions": "CAGR = (final NAV)^(365.25 / calendar days) - 1; Sharpe from weekly returns of the daily NAV sampled at each Sunday close inside the window (Sunday to Sunday, partial edge weeks dropped), mean / stdev (ddof = 1) * sqrt(52); max drawdown on daily NAV. Tax case a (no tax) only, so 'beats PB1' is provisional.",
+   "role": "Reported beside the verdict; it does not change it. A PASS that does not beat PB1 is labelled 'risk-control candidate only, not a return strategy'."
+  }
+ },
+
+ "reported_descriptives": {
+  "per_year_table": "As metrics.per_year, both windows, at 0.2% (0.5% in the JSON).",
+  "exposure_and_turnover": "Average exposure, total and annual turnover, number of trades, share of weeks with target < 1.",
+  "caveat": "Early BTC prices (2010-2016) came from thin, fragile exchanges (Mt. Gox until its February 2014 collapse, then Bitstamp, BTC-e, Bitfinex and others), with outages, withdrawal freezes and prices that differed across venues. A reference price from that era is not a price at which size could have been traded, and 0.2% / 0.5% costs probably understate real costs then. A result in the deciding window is weaker evidence than its numbers suggest."
+ },
+
+ "procedure": [
+  "1. Step-1 access check (done; metadata only): docs/dev-036-step1-access.json.",
+  "2. Commit this file and record its SHA-256 (LF-normalised bytes) in docs/prereg/dev-036-plan.sha256 before any evaluation.",
+  "3. Write the engine and unit tests on synthetic prices only.",
+  "4. Deciding window run exactly once -> docs/dev-036-deciding-results.json.",
+  "5. Replication window run exactly once -> docs/dev-036-replication-results.json.",
+  "6. docs/dev-036-results.json (verdict summary) and docs/dev-036-results.md with per-year table, average exposure, turnover, caveat and a ranked next-step proposal."
+ ],
+
+ "change_log": []
+}
