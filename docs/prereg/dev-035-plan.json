@@ -1,0 +1,72 @@
+{
+ "id": "PR-DEV035-v1",
+ "task": "DEV-035",
+ "title": "Funding carry: long spot, short USD-M perpetual, BTC and ETH, pre-registered test 2023-01 to 2026-11",
+ "written_utc": "2026-12-26",
+ "status_at_writing": "Data downloaded and checksummed (docs/dev-035-data-manifest.json). File formats inspected. No carry return, funding average, signal or P&L of any kind has been computed for any period.",
+ "hypothesis": "A market-neutral position (long spot, short the same notional of the Binance USD-M perpetual, collecting funding) in a 50/50 BTC/ETH portfolio earned more than a short-term US Treasury bill rate after costs, on all capital used.",
+ "data": {
+  "spot": "Binance spot daily klines BTCUSDT, ETHUSDT (data.binance.vision monthly archives, checksum-verified)",
+  "perp": "Binance USD-M perpetual daily klines BTCUSDT, ETHUSDT (data.binance.vision monthly archives, checksum-verified)",
+  "funding": "Binance USD-M fundingRate archives BTCUSDT, ETHUSDT (calc_time, last_funding_rate), checksum-verified",
+  "bill_rate": "US Treasury Daily Treasury Bill Rates CSV (home.treasury.gov), column '13 WEEKS COUPON EQUIVALENT', percent per year",
+  "manifest": "docs/dev-035-data-manifest.json",
+  "timestamps": "Kline open times in ms (spot files from 2025 use microseconds; values >= 1e14 are divided by 1000). Day D = UTC calendar day of the kline open time.",
+  "missing_data": "Any missing daily spot or perp kline inside an evaluated period aborts the run (no filling). A missing bill-rate day uses the latest earlier published value."
+ },
+ "periods": {
+  "development": {"start": "2020-01-01", "end": "2022-12-31", "runs": 1, "purpose": "check the code only; no rule change allowed from its result"},
+  "test": {"start": "2023-01-01", "end": "2026-11-30", "runs": 1},
+  "start_convention": "Each period is evaluated from the first Monday on or after its start date (development 2020-01-06, test 2023-01-02) through its end date inclusive. The position is opened (or not) at that Monday 00:00 UTC and closed at the end of the end date, paying exit cost.",
+  "test_halves": {"H1": ["2023-01-02", "2024-12-31"], "H2": ["2025-01-01", "2026-11-30"]},
+  "test_calendar_years": [2023, 2024, 2025, "2026 (through 2026-11-30)"]
+ },
+ "portfolio": {
+  "assets": {"BTCUSDT": 0.5, "ETHUSDT": 0.5},
+  "capital_basis": "Per asset with capital K: spot value N, short perpetual notional N, idle margin 0.5*N, so K = 1.5*N. Returns are on all capital (spot + margin). Idle margin earns nothing.",
+  "weekly_reset": "Every Monday 00:00 UTC (while ON), equity E is split E/2 per asset; each asset is reset to spot = short notional = E/3 and margin = E/6 at the previous day's close prices (spot close and perp close of Sunday). Cost is paid on the absolute amount traded in each leg. Transfers between spot and margin wallets are free.",
+  "cash_state": "When OFF, all capital earns the bill rate."
+ },
+ "daily_pnl": {
+  "formula": "For each asset on day D: PnL = q_spot*(S_close(D) - S_close(D-1)) - q_perp*(P_close(D) - P_close(D-1)) + funding_D, where q are the quantities fixed at the last reset (legs drift between resets, so basis changes are included).",
+  "funding": "funding_D = sum over funding events with calc_time in [D 00:00, D+1 00:00) UTC of rate * q_perp * P_close(D-1). Received by the short when rate > 0, paid when rate < 0 (negative funding included).",
+  "portfolio_return": "r(D) = (sum of asset PnL on D) / equity at the end of D-1. Reset and exit costs are deducted from equity on the day they occur (reset costs on Monday, exit costs on the last day).",
+  "bill_return": "Daily bill accrual = y/100/365 per calendar day, y = latest 13-week coupon-equivalent rate published on a date strictly before D."
+ },
+ "rules": {
+  "C1": "Always ON from the first Monday of the period; weekly resets; closed at period end.",
+  "C2": "Decided every Monday 00:00 UTC. F_a = (sum of funding rates of asset a with calc_time in [Monday-7d, Monday 00:00)) * 365/7, the mean funding of the previous 7 days annualised. F = (F_BTC + F_ETH)/2 (portfolio-level, 50/50). B = latest bill rate (13-week coupon equivalent, % / 100) published strictly before that Monday. ON for the coming week if F > B + 0.03, otherwise OFF (cash earning the bill rate). If either asset has fewer than 18 funding events in the window, OFF. ON->OFF pays the full exit cost; OFF->ON pays the full entry cost; ON->ON pays the reset cost."
+ },
+ "costs": {
+  "primary": {"round_trip_both_legs": 0.003, "per_unit_traded": 0.00075},
+  "secondary": {"round_trip_both_legs": 0.006, "per_unit_traded": 0.0015},
+  "definition": "A full round trip of both legs for spot notional N trades 4N (buy spot N, short perp N, sell spot N, cover perp N) and costs round_trip_both_legs*N, i.e. per_unit_traded = round_trip/4 on every dollar traded in either leg (entry, exit, weekly reset)."
+ },
+ "statistics": {
+  "excess": "Daily excess e(D) = r_strategy(D) - r_bill(D). Annualised excess X = 365 * mean(e) over the evaluated days.",
+  "bootstrap": "Circular block bootstrap of e(D), block length 28 days, 10000 resamples, seed 35. 95% interval = 2.5th and 97.5th percentiles of 365*mean(e*). One-sided p = (1 + #{365*mean(e*) <= 0}) / (10000 + 1).",
+  "holm": "Holm-Bonferroni over the two rules (C1, C2) on the 0.3% bootstrap p-values; adjusted p < 0.05 required.",
+  "drawdown": "Maximum drawdown of daily-close strategy equity (including costs) over the test period.",
+  "also_reported": "CAGR of strategy and of bill accrual, annualised volatility, Sharpe of excess, per-year table, time ON, number of switches, costs paid."
+ },
+ "pass_criteria_verbatim": {
+  "a": "net annual return above the bill rate at 0.3%, with a block-bootstrap 95% lower bound of the difference above 0 and Holm p < 0.05 over the two rules",
+  "b": "positive excess in both test halves and at least 3 of 4 calendar years",
+  "c": "maximum drawdown no deeper than 5%",
+  "d": "excess still above 0 at 0.6%",
+  "liquidation": "Report the worst intraday price rise against the short leg and whether 50% margin with weekly resets would have been liquidated (use daily highs). If yes, count that rule as FAIL."
+ },
+ "pass_criteria_operational": {
+  "a": "Test period, cost 0.3%: X > 0 AND bootstrap 2.5th percentile > 0 AND Holm-adjusted p < 0.05.",
+  "b": "Test period, cost 0.3%: X > 0 in H1 and in H2, AND X > 0 in at least 3 of the 4 calendar years 2023, 2024, 2025, 2026 (Jan-Nov).",
+  "c": "Test period, cost 0.3%: max drawdown >= -5.0%.",
+  "d": "Test period, cost 0.6%: X > 0.",
+  "liquidation": "For every week the rule is ON in the test period, per asset: P0 = perp close the day before the reset; margin equity on day D = 0.5*q*P0 + q*(P0 - H(D)) + cumulative funding since reset, with H(D) = max perp daily high from the reset day to D. Liquidated if margin equity < 0.01 * q * H(D) (assumed maintenance margin rate 1%, a conservative assumption, not Binance's tier table). Any liquidation => rule FAIL. The same check is reported for the development period (information only).",
+  "verdict": "A rule PASSES only if a, b, c, d all hold and no liquidation occurs. Otherwise FAIL."
+ },
+ "benchmark": {
+  "PB1": "BTC spot buy-and-hold (docs/dev-025-passive-benchmark.md), 0.15% per side, same test dates: net CAGR, Sharpe, max drawdown are reported. PB1's beat rule does NOT decide this verdict, because the carry strategy carries no market exposure; the report says so openly."
+ },
+ "not_modelled": ["exchange default or withdrawal freeze", "auto-deleveraging", "intraday funding-rate caps or mark-price vs last-price differences", "interest on idle margin", "taxes", "spot borrow or transfer delays", "whether the owner may legally use perpetuals"],
+ "guardrails": "Offline research only; no trading, keys, real capital or scanner changes. Simulated results are never called real profit. No rule, parameter or criterion changes after this file is committed."
+}
