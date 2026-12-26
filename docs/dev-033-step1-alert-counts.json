@@ -1,0 +1,749 @@
+{
+ "snapshot": "CRADAR-SNAPSHOT-002 (cutoff 2026-12-09T16:24:31Z), work dir files episodes.json and paths.pkl",
+ "n_episodes": 1053,
+ "alert_days_first_last": [
+  "2026-09-22",
+  "2026-12-09"
+ ],
+ "note": "Counts only; scan coverage = distinct UTC hours with a bitcoin observation (BTC is priced on every scan).",
+ "hours_covered_histogram": {
+  "0": 0,
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 1,
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "9": 0,
+  "10": 0,
+  "11": 0,
+  "12": 0,
+  "13": 0,
+  "14": 0,
+  "15": 0,
+  "16": 0,
+  "17": 1,
+  "18": 0,
+  "19": 0,
+  "20": 0,
+  "21": 0,
+  "22": 0,
+  "23": 1,
+  "24": 76
+ },
+ "days": [
+  {
+   "day": "2026-09-22",
+   "market": 9,
+   "news": 42,
+   "total": 51,
+   "hours_covered": 24,
+   "scans": 286,
+   "max_gap_h": 0.15
+  },
+  {
+   "day": "2026-09-23",
+   "market": 32,
+   "news": 11,
+   "total": 43,
+   "hours_covered": 24,
+   "scans": 281,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-09-24",
+   "market": 14,
+   "news": 9,
+   "total": 23,
+   "hours_covered": 24,
+   "scans": 281,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-09-25",
+   "market": 21,
+   "news": 13,
+   "total": 34,
+   "hours_covered": 24,
+   "scans": 281,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-09-26",
+   "market": 5,
+   "news": 5,
+   "total": 10,
+   "hours_covered": 24,
+   "scans": 281,
+   "max_gap_h": 0.18
+  },
+  {
+   "day": "2026-09-27",
+   "market": 12,
+   "news": 2,
+   "total": 14,
+   "hours_covered": 24,
+   "scans": 283,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-09-28",
+   "market": 17,
+   "news": 6,
+   "total": 23,
+   "hours_covered": 24,
+   "scans": 281,
+   "max_gap_h": 0.1
+  },
+  {
+   "day": "2026-09-29",
+   "market": 0,
+   "news": 0,
+   "total": 0,
+   "hours_covered": 5,
+   "scans": 39,
+   "max_gap_h": 1.42
+  },
+  {
+   "day": "2026-09-30",
+   "market": 2,
+   "news": 6,
+   "total": 8,
+   "hours_covered": 23,
+   "scans": 262,
+   "max_gap_h": 21.02
+  },
+  {
+   "day": "2026-10-01",
+   "market": 4,
+   "news": 7,
+   "total": 11,
+   "hours_covered": 24,
+   "scans": 280,
+   "max_gap_h": 0.18
+  },
+  {
+   "day": "2026-10-02",
+   "market": 2,
+   "news": 2,
+   "total": 4,
+   "hours_covered": 24,
+   "scans": 281,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-10-03",
+   "market": 1,
+   "news": 3,
+   "total": 4,
+   "hours_covered": 24,
+   "scans": 281,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-10-04",
+   "market": 21,
+   "news": 4,
+   "total": 25,
+   "hours_covered": 24,
+   "scans": 281,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-10-05",
+   "market": 24,
+   "news": 15,
+   "total": 39,
+   "hours_covered": 24,
+   "scans": 280,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-10-06",
+   "market": 1,
+   "news": 10,
+   "total": 11,
+   "hours_covered": 24,
+   "scans": 280,
+   "max_gap_h": 0.17
+  },
+  {
+   "day": "2026-10-07",
+   "market": 6,
+   "news": 8,
+   "total": 14,
+   "hours_covered": 24,
+   "scans": 278,
+   "max_gap_h": 0.15
+  },
+  {
+   "day": "2026-10-08",
+   "market": 13,
+   "news": 5,
+   "total": 18,
+   "hours_covered": 24,
+   "scans": 278,
+   "max_gap_h": 0.1
+  },
+  {
+   "day": "2026-10-09",
+   "market": 10,
+   "news": 6,
+   "total": 16,
+   "hours_covered": 24,
+   "scans": 280,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-10-10",
+   "market": 4,
+   "news": 11,
+   "total": 15,
+   "hours_covered": 24,
+   "scans": 280,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-10-11",
+   "market": 26,
+   "news": 10,
+   "total": 36,
+   "hours_covered": 24,
+   "scans": 279,
+   "max_gap_h": 0.1
+  },
+  {
+   "day": "2026-10-12",
+   "market": 22,
+   "news": 12,
+   "total": 34,
+   "hours_covered": 24,
+   "scans": 279,
+   "max_gap_h": 0.1
+  },
+  {
+   "day": "2026-10-13",
+   "market": 7,
+   "news": 10,
+   "total": 17,
+   "hours_covered": 24,
+   "scans": 280,
+   "max_gap_h": 0.11
+  },
+  {
+   "day": "2026-10-14",
+   "market": 13,
+   "news": 16,
+   "total": 29,
+   "hours_covered": 24,
+   "scans": 280,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-10-15",
+   "market": 32,
+   "news": 8,
+   "total": 40,
+   "hours_covered": 24,
+   "scans": 279,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-10-16",
+   "market": 2,
+   "news": 14,
+   "total": 16,
+   "hours_covered": 24,
+   "scans": 279,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-10-17",
+   "market": 2,
+   "news": 6,
+   "total": 8,
+   "hours_covered": 24,
+   "scans": 281,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-10-18",
+   "market": 36,
+   "news": 4,
+   "total": 40,
+   "hours_covered": 24,
+   "scans": 277,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-10-19",
+   "market": 9,
+   "news": 12,
+   "total": 21,
+   "hours_covered": 24,
+   "scans": 278,
+   "max_gap_h": 0.1
+  },
+  {
+   "day": "2026-10-20",
+   "market": 14,
+   "news": 11,
+   "total": 25,
+   "hours_covered": 24,
+   "scans": 280,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-10-21",
+   "market": 6,
+   "news": 5,
+   "total": 11,
+   "hours_covered": 24,
+   "scans": 280,
+   "max_gap_h": 0.17
+  },
+  {
+   "day": "2026-10-22",
+   "market": 1,
+   "news": 5,
+   "total": 6,
+   "hours_covered": 24,
+   "scans": 280,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-10-23",
+   "market": 3,
+   "news": 9,
+   "total": 12,
+   "hours_covered": 24,
+   "scans": 280,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-10-24",
+   "market": 19,
+   "news": 8,
+   "total": 27,
+   "hours_covered": 24,
+   "scans": 278,
+   "max_gap_h": 0.11
+  },
+  {
+   "day": "2026-10-25",
+   "market": 4,
+   "news": 8,
+   "total": 12,
+   "hours_covered": 24,
+   "scans": 281,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-10-26",
+   "market": 43,
+   "news": 12,
+   "total": 55,
+   "hours_covered": 24,
+   "scans": 280,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-10-27",
+   "market": 6,
+   "news": 8,
+   "total": 14,
+   "hours_covered": 24,
+   "scans": 280,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-10-28",
+   "market": 26,
+   "news": 9,
+   "total": 35,
+   "hours_covered": 24,
+   "scans": 277,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-10-29",
+   "market": 3,
+   "news": 4,
+   "total": 7,
+   "hours_covered": 24,
+   "scans": 278,
+   "max_gap_h": 0.21
+  },
+  {
+   "day": "2026-10-30",
+   "market": 1,
+   "news": 4,
+   "total": 5,
+   "hours_covered": 24,
+   "scans": 280,
+   "max_gap_h": 0.11
+  },
+  {
+   "day": "2026-10-31",
+   "market": 1,
+   "news": 10,
+   "total": 11,
+   "hours_covered": 24,
+   "scans": 279,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-11-01",
+   "market": 12,
+   "news": 12,
+   "total": 24,
+   "hours_covered": 24,
+   "scans": 281,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-11-02",
+   "market": 34,
+   "news": 13,
+   "total": 47,
+   "hours_covered": 24,
+   "scans": 280,
+   "max_gap_h": 0.1
+  },
+  {
+   "day": "2026-11-03",
+   "market": 14,
+   "news": 14,
+   "total": 28,
+   "hours_covered": 24,
+   "scans": 277,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-11-04",
+   "market": 2,
+   "news": 1,
+   "total": 3,
+   "hours_covered": 24,
+   "scans": 277,
+   "max_gap_h": 0.18
+  },
+  {
+   "day": "2026-11-05",
+   "market": 0,
+   "news": 5,
+   "total": 5,
+   "hours_covered": 24,
+   "scans": 278,
+   "max_gap_h": 0.17
+  },
+  {
+   "day": "2026-11-06",
+   "market": 0,
+   "news": 2,
+   "total": 2,
+   "hours_covered": 24,
+   "scans": 279,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-11-07",
+   "market": 0,
+   "news": 13,
+   "total": 13,
+   "hours_covered": 24,
+   "scans": 279,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-11-08",
+   "market": 45,
+   "news": 11,
+   "total": 56,
+   "hours_covered": 24,
+   "scans": 278,
+   "max_gap_h": 0.1
+  },
+  {
+   "day": "2026-11-09",
+   "market": 15,
+   "news": 15,
+   "total": 30,
+   "hours_covered": 24,
+   "scans": 278,
+   "max_gap_h": 0.11
+  },
+  {
+   "day": "2026-11-10",
+   "market": 12,
+   "news": 10,
+   "total": 22,
+   "hours_covered": 24,
+   "scans": 277,
+   "max_gap_h": 0.14
+  },
+  {
+   "day": "2026-11-11",
+   "market": 13,
+   "news": 10,
+   "total": 23,
+   "hours_covered": 24,
+   "scans": 277,
+   "max_gap_h": 0.1
+  },
+  {
+   "day": "2026-11-12",
+   "market": 17,
+   "news": 9,
+   "total": 26,
+   "hours_covered": 24,
+   "scans": 269,
+   "max_gap_h": 0.11
+  },
+  {
+   "day": "2026-11-13",
+   "market": 16,
+   "news": 8,
+   "total": 24,
+   "hours_covered": 24,
+   "scans": 272,
+   "max_gap_h": 0.12
+  },
+  {
+   "day": "2026-11-14",
+   "market": 31,
+   "news": 12,
+   "total": 43,
+   "hours_covered": 24,
+   "scans": 274,
+   "max_gap_h": 0.1
+  },
+  {
+   "day": "2026-11-15",
+   "market": 12,
+   "news": 0,
+   "total": 12,
+   "hours_covered": 24,
+   "scans": 267,
+   "max_gap_h": 0.1
+  },
+  {
+   "day": "2026-11-16",
+   "market": 7,
+   "news": 13,
+   "total": 20,
+   "hours_covered": 24,
+   "scans": 273,
+   "max_gap_h": 0.18
+  },
+  {
+   "day": "2026-11-17",
+   "market": 11,
+   "news": 3,
+   "total": 14,
+   "hours_covered": 24,
+   "scans": 273,
+   "max_gap_h": 0.09
+  },
+  {
+   "day": "2026-11-18",
+   "market": 3,
+   "news": 3,
+   "total": 6,
+   "hours_covered": 24,
+   "scans": 273,
+   "max_gap_h": 0.12
+  },
+  {
+   "day": "2026-11-19",
+   "market": 15,
+   "news": 6,
+   "total": 21,
+   "hours_covered": 24,
+   "scans": 271,
+   "max_gap_h": 0.15
+  },
+  {
+   "day": "2026-11-20",
+   "market": 21,
+   "news": 3,
+   "total": 24,
+   "hours_covered": 24,
+   "scans": 279,
+   "max_gap_h": 0.1
+  },
+  {
+   "day": "2026-11-21",
+   "market": 6,
+   "news": 7,
+   "total": 13,
+   "hours_covered": 24,
+   "scans": 272,
+   "max_gap_h": 0.11
+  },
+  {
+   "day": "2026-11-22",
+   "market": 1,
+   "news": 5,
+   "total": 6,
+   "hours_covered": 24,
+   "scans": 271,
+   "max_gap_h": 0.12
+  },
+  {
+   "day": "2026-11-23",
+   "market": 45,
+   "news": 18,
+   "total": 63,
+   "hours_covered": 24,
+   "scans": 267,
+   "max_gap_h": 0.13
+  },
+  {
+   "day": "2026-11-24",
+   "market": 5,
+   "news": 8,
+   "total": 13,
+   "hours_covered": 24,
+   "scans": 272,
+   "max_gap_h": 0.1
+  },
+  {
+   "day": "2026-11-25",
+   "market": 23,
+   "news": 9,
+   "total": 32,
+   "hours_covered": 24,
+   "scans": 267,
+   "max_gap_h": 0.1
+  },
+  {
+   "day": "2026-11-26",
+   "market": 10,
+   "news": 7,
+   "total": 17,
+   "hours_covered": 24,
+   "scans": 263,
+   "max_gap_h": 0.16
+  },
+  {
+   "day": "2026-11-27",
+   "market": 23,
+   "news": 5,
+   "total": 28,
+   "hours_covered": 24,
+   "scans": 272,
+   "max_gap_h": 0.12
+  },
+  {
+   "day": "2026-11-28",
+   "market": 3,
+   "news": 2,
+   "total": 5,
+   "hours_covered": 24,
+   "scans": 267,
+   "max_gap_h": 0.17
+  },
+  {
+   "day": "2026-11-29",
+   "market": 2,
+   "news": 5,
+   "total": 7,
+   "hours_covered": 24,
+   "scans": 263,
+   "max_gap_h": 0.17
+  },
+  {
+   "day": "2026-11-30",
+   "market": 2,
+   "news": 5,
+   "total": 7,
+   "hours_covered": 24,
+   "scans": 271,
+   "max_gap_h": 0.1
+  },
+  {
+   "day": "2026-12-01",
+   "market": 6,
+   "news": 5,
+   "total": 11,
+   "hours_covered": 24,
+   "scans": 268,
+   "max_gap_h": 0.1
+  },
+  {
+   "day": "2026-12-02",
+   "market": 3,
+   "news": 10,
+   "total": 13,
+   "hours_covered": 24,
+   "scans": 262,
+   "max_gap_h": 0.12
+  },
+  {
+   "day": "2026-12-03",
+   "market": 34,
+   "news": 12,
+   "total": 46,
+   "hours_covered": 24,
+   "scans": 265,
+   "max_gap_h": 0.11
+  },
+  {
+   "day": "2026-12-04",
+   "market": 6,
+   "news": 6,
+   "total": 12,
+   "hours_covered": 24,
+   "scans": 264,
+   "max_gap_h": 0.11
+  },
+  {
+   "day": "2026-12-05",
+   "market": 15,
+   "news": 13,
+   "total": 28,
+   "hours_covered": 24,
+   "scans": 265,
+   "max_gap_h": 0.16
+  },
+  {
+   "day": "2026-12-06",
+   "market": 1,
+   "news": 1,
+   "total": 2,
+   "hours_covered": 24,
+   "scans": 266,
+   "max_gap_h": 0.18
+  },
+  {
+   "day": "2026-12-07",
+   "market": 2,
+   "news": 6,
+   "total": 8,
+   "hours_covered": 24,
+   "scans": 267,
+   "max_gap_h": 0.11
+  },
+  {
+   "day": "2026-12-08",
+   "market": 4,
+   "news": 5,
+   "total": 9,
+   "hours_covered": 24,
+   "scans": 265,
+   "max_gap_h": 0.11
+  },
+  {
+   "day": "2026-12-09",
+   "market": 12,
+   "news": 9,
+   "total": 21,
+   "hours_covered": 17,
+   "scans": 186,
+   "max_gap_h": 0.12
+  }
+ ]
+}

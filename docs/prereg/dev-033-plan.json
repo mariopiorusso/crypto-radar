@@ -1,0 +1,68 @@
+{
+ "id": "PR-DEV033-v1",
+ "version": 1,
+ "title": "Pre-registered plan: scanner alert count as a volatility forecast and a BTC half-exposure rule (DEV-033, research summary 2026-12 section 5 N6)",
+ "status": "FROZEN at commit. Written after the step-1 check (daily alert counts and scan coverage only, docs/dev-033-step1-alert-counts.json) and before any computation that relates alerts to volatility or returns. Any change requires version 2 with the reason in change_log.",
+ "written_utc": "2026-12-26",
+ "authority": "This JSON governs DEV-033. docs/dev-033-results.md reports it; if they disagree, this file wins.",
+ "hash_rule": "SHA-256 of this file's bytes with CRLF normalised to LF, recorded in docs/prereg/dev-033-plan.sha256 and hard-coded in scripts/dev033_evaluate.py. The evaluator refuses to run if the hash differs.",
+ "source_task": "DEV-033: N6 scanner alert count as a volatility forecast and BTC risk-sizing rule. Goal G3, project P05.",
+
+ "data": {
+  "source": "CRADAR-SNAPSHOT-002 work dir (CRADAR_SNAP002_WORKDIR), read-only: episodes.json (1,053 research episodes) and paths.pkl (scanner price observations per coin, one per ~5-min scan), both written by research/cradar_snapshot_002/load_prices.py from the 2026-12-09T16:24:31Z snapshot. No other data source.",
+  "history_length_warning": "About 11 weeks of alert history (2026-09-22 to 2026-12-08). The historical part is descriptive only; it cannot support a financial verdict.",
+  "later_snapshots": "The forward evaluator takes a later snapshot work dir with the same two files in the same format."
+ },
+
+ "definitions": {
+  "utc_day": "Calendar day in UTC, 00:00:00 to 23:59:59.",
+  "alert_count": "A(d) = number of research episodes whose first_market_anomaly_ts falls on UTC day d plus the number whose first_news_event_ts falls on day d. Each episode contributes at most one market and one news alert (the first of each). Market and news components are also reported separately but only the total is used.",
+  "alert_days": "From the first UTC day with any episode alert (2026-09-22 in snapshot 002) to the last complete UTC day before the snapshot cutoff. Days before the first episode are not alert days (the episode feature was not running) and are never counted as zero.",
+  "scan_coverage": "H(d) = number of distinct UTC hours of day d containing at least one scanner observation of bitcoin (bitcoin is priced on every scan).",
+  "outage_handling": "Day d is an OUTAGE day if H(d) < 20; otherwise UP. A(d) on an outage day is MISSING, never zero. The day containing the snapshot cutoff is incomplete and treated as an outage. Step 1 found two such days in snapshot 002: 2026-09-29 (5 hours covered, 0 alerts) and 2026-12-09 (cutoff).",
+  "hourly_close": "Last observed price of the asset in each UTC hour.",
+  "hourly_return": "Log return between hourly closes of consecutive hours h-1 and h; not computed across a missing hour.",
+  "realised_vol": "RV(d) = sqrt(24/n * sum of squared hourly returns ending in day d), n = number of such returns; MISSING if n < 20.",
+  "assets": {
+   "BTC": "coin_id 'bitcoin'.",
+   "EW50": "Equal-weight basket: hourly return = mean of the hourly log returns of members available that hour. Members = the 50 coins in paths.pkl, excluding bitcoin and any coin_id containing usd, dai, tether, stable, eur, gold, xaut, paxg, wrapped, weth, wbtc or steth, with the most distinct UTC hours observed over the alert days (ties by coin_id). Deviation from the task wording 'top-50': market-cap rank is not readable from the stdlib extract; this coverage rank is fixed before any volatility is computed. The basket is descriptive only."
+  }
+ },
+
+ "descriptive_test": {
+  "question": "Does A(t-1) improve a forecast of RV(t) beyond 1-, 7- and 30-day realised volatility?",
+  "target": "y(t) = log RV(t), for t an alert day with RV(t) present.",
+  "baseline": "y(t) = b0 + b1 log RV(t-1) + b7 log RV7(t) + b30 log RV30(t), where RV7(t) = mean of present RV over days t-7..t-1 (at least 5 present) and RV30(t) = mean of present RV over t-30..t-1 (at least 20 present). Realised vol before the first alert day (scanner prices from 2026-09-17) may feed these baselines.",
+  "augmented": "baseline + c * log(1 + A(t-1)).",
+  "rows": "Rows where y(t), all three baseline terms and A(t-1) are present (A(t-1) missing on outage days, so those rows are dropped from both models alike). Same rows for both models.",
+  "split": "Rows in date order; the last ceil(n/3) rows are the out-of-sample test set; both models are fitted once by OLS on the earlier rows and not refitted.",
+  "error": "Squared error of the log-RV forecast on the test rows; report MSE of each model, ratio, and the mean of d(t) = e_aug(t)^2 - e_base(t)^2.",
+  "interval": "95% moving-block bootstrap interval (circular blocks of 5 days, 2,000 resamples, seed 33) for the mean of d(t).",
+  "improvement_rule": "The alert count IMPROVES the forecast for an asset if MSE_aug < MSE_base AND the upper end of the 95% interval of mean d(t) is below 0.",
+  "decision": "Decided on BTC (the asset the rule trades). If BTC shows no improvement, the results recommend DROPPING the forward test instead of running it; EW50 is reported as supporting evidence only. The forward evaluator is built and dry-run tested either way, so the owner can still choose to run it.",
+  "lookahead": "Every feature for day t uses data from days up to t-1 only; A(t-1) is complete at 00:00 UTC of day t."
+ },
+
+ "forward_rule": {
+  "name": "ALERT-HALF",
+  "rule": "Hold 50% BTC instead of 100% BTC on UTC day t when A(t-1) > the 90th percentile (linear interpolation) of the present A values over days t-61..t-2 (the 60 days before t-1). Otherwise hold 100%.",
+  "missing": "If A(t-1) is missing (outage) or fewer than 40 of the 60 window values are present, hold 100%.",
+  "comparator_vol_rule": "VOL-HALF: identical, with the signal S(t-1) = mean of present BTC RV over days t-7..t-1 (at least 5 present; else missing) in place of A(t-1).",
+  "benchmark": "BTC hold: 100% BTC every day, no trading costs.",
+  "returns": "BTC daily simple return of day t = P(end of t) / P(end of t-1) - 1, P = last scanner bitcoin price observed before the boundary (00:00 UTC). Rule daily return = w(t) * r(t) - cost * |w(t) - w(t-1)|, starting from w = 1.0 on the day before the forward period.",
+  "costs": "Primary 0.2% per unit of exposure traded (0.002 * |change in w|). Sensitivity 0.5%.",
+  "history_use": "Trailing windows may use pre-forward history; only returns from forward days enter the evaluation."
+ },
+
+ "forward_criteria": {
+  "forward_start": "2026-12-27 (first full UTC day after this plan is committed).",
+  "minimum_data": "At least 182 forward UTC days (26 weeks) with a BTC daily return. Earliest evaluation: on or after 2027-06-28, using a snapshot whose cutoff is after 2027-06-27 23:59:59 UTC.",
+  "data_quality": "If more than 20% of forward days are outage days, the verdict is INSUFFICIENT_DATA.",
+  "metrics": "Sharpe = mean daily return / sample s.d. * sqrt(365); maximum drawdown (MDD) of the compounded daily equity curve, as a negative fraction.",
+  "verbatim_pass_fail": "PASS if, at the primary 0.2% cost and over all forward days: (C1) Sharpe(ALERT-HALF) > Sharpe(BTC hold); and (C2) |MDD(ALERT-HALF)| <= 0.9 * |MDD(BTC hold)| (at least 10% shallower, relative); and (C3) ALERT-HALF beats VOL-HALF: Sharpe(ALERT-HALF) > Sharpe(VOL-HALF) and |MDD(ALERT-HALF)| <= |MDD(VOL-HALF)|. Otherwise FAIL. Without C3 the scanner adds nothing over a free price-based rule. Results at 0.5% cost are reported but do not change the verdict.",
+  "no_changes": "No rule, threshold, window, cost or criterion changes after this commit."
+ },
+
+ "guardrails": "Offline research only: no trading, orders, keys, capital, spending, deployment, or scanner/alert/snapshot changes. Snapshot data is read only and never committed. No scheduled tasks; the evaluation command and date are documented, not scheduled.",
+ "change_log": []
+}
