@@ -1,0 +1,50 @@
+{
+ "id": "PR-MIX001-v1",
+ "date": "2026-12-27",
+ "title": "Broad stock index fund + BTC + cash: which mixes stay inside a 30% fall, and do they beat 15% BTC / 85% cash?",
+ "status": "DESCRIPTIVE, simulated and resampled history. Not a strategy test, not a recommendation, not advice.",
+ "committed_before_results": true,
+ "known_before": "DEV-038/DEV-039 results for BTC and cash; general knowledge that the index fell about half in 2000-02 and 2007-09. No fund/BTC/cash mix had been computed.",
+ "data": {
+  "fund": "SPY daily closes 1996-01-24..2026-12-18 with SPY dividends reinvested on the ex-date net of 15% withholding (proxy for an accumulating S&P 500 fund). Zero rows are ignored; a row within 20 days of the previous non-zero one is dropped as a duplicate.",
+  "btc": "Coin Metrics PriceUSD (end of day UTC) to 2026-05-22, then IBIT closes scaled at the 2026-05-22 ratio to 2026-12-18.",
+  "fx": "daily USD/EUR reference rates from 1999, sensitivity only",
+  "week": "last close on or before each Friday, simple returns"
+ },
+ "portfolio": {"rebalance_weeks": 4, "cost_per_side": 0.0015, "drawdown": "from running weekly peak including entry", "limit_runs": "cash 0%, no tax inside (as DEV-039)"},
+ "grid": {"fund_pct": "0..100 step 5", "btc_pct": [0, 5, 10, 15, 20], "cash": "remainder, never negative"},
+ "bootstrap": {"paths": 5000, "weeks": 260, "blocks": [8, 26, 52], "type": "moving block, non-circular", "seed": 39, "same_paths_for_all_mixes": true},
+ "histories": {
+  "A": "joint fund and BTC weeks 2018-01-05..2026-12-18",
+  "B": "fund weeks 1996..2026 and BTC weeks 2018..2026, drawn independently (no BTC existed in 2000-02 or 2008)",
+  "C": "fund weeks 2000-01..2012-12 and BTC weeks 2018..2026, drawn independently (harsh fund decade)",
+  "D": "joint fund and BTC weeks 2011..2026",
+  "A_eur, B_eur": "A and B with both assets converted to EUR (B_eur from 1999)"
+ },
+ "definitions": {
+  "limit": "chance of a fall deeper than 30% within 5 years is at most 5%",
+  "meets_basic_limit": "limit holds in A and B with 8-week blocks (same method as DEV-039)",
+  "meets_strict_limit": "limit holds in A, B, A_eur and B_eur with all of 8-, 26- and 52-week blocks",
+  "reported_not_deciding": "C, D and the aligned-crash paths"
+ },
+ "after_tax_runs": {
+  "histories": "A and B, 8-week blocks",
+  "cash_interest": 0.02, "tax_interest": 0.33,
+  "tax_fund": 0.35, "fund_losses": "no offset", "deemed_disposal": "not reached inside 5 years",
+  "tax_btc": 0.31, "btc_losses": "carried forward against later BTC gains", "exemption": "none",
+  "basis": "average cost, tax paid from cash at each sale, everything sold at the end",
+  "report": "median and 10th percentile yearly growth, chance of ending with less than the start",
+  "cautious": "same with BTC weekly log returns demeaned to zero growth and fund growth cut by 4 points a year"
+ },
+ "aligned_crash_paths": {
+  "S1": "fund 5 years from 2000-03-24 next to BTC 5 years from 2017-12-15",
+  "S2": "fund 5 years from 2007-10-12 next to BTC from 2021-11-12 (to the shorter end)"
+ },
+ "questions": {
+  "Q1": "For each BTC share, the largest fund share meeting the basic and the strict limit.",
+  "Q2": "ADDING THE FUND HELPS if some mix meeting the strict limit has both a higher median after-tax growth and a lower chance of ending with less money than 15% BTC / 85% cash in A, in B and in both cautious runs. Otherwise NOT SHOWN.",
+  "Q3": "How the qualifying mixes behave on the aligned-crash paths (worst fall)."
+ },
+ "replication_check": "15% BTC / 85% cash in A with 8-week blocks must be within 1.5 points of DEV-039's 2.3%; otherwise stop and investigate.",
+ "runs": "once; any fix after the first full run is disclosed"
+}
