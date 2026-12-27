@@ -177,6 +177,20 @@ class TestRealDataP1(unittest.TestCase):
         # DEV-024 convention (last full week, entry cost only) reproduces DEV-025's +269.6%
         self.assertAlmostEqual(btc[D(2021, 12, 26)] / btc[e] * (1 - 0.0015) - 1, 2.696, places=3)
 
+    def test_2025_peak_to_2026_11_30_close(self):
+        """Report next step 3: in-data drawdown from the 2025 peak close (replaces a web figure)."""
+        from research.allocation.data import load_closes
+        btc = load_closes(RAWDIR, "BTCUSDT")
+        peak_day = max((d for d in btc if d.year == 2025), key=btc.get)
+        self.assertEqual(peak_day, D(2025, 10, 6))
+        self.assertAlmostEqual(btc[peak_day], 124658.54, places=2)
+        end = D(2026, 11, 30)
+        self.assertAlmostEqual(btc[end], 59612.76, places=2)
+        self.assertAlmostEqual(btc[end] / btc[peak_day] - 1, -0.5218, places=4)
+        low_day = min((d for d in btc if peak_day <= d <= end), key=btc.get)
+        self.assertEqual(low_day, D(2026, 6, 30))
+        self.assertAlmostEqual(btc[low_day] / btc[peak_day] - 1, -0.5297, places=4)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -91,7 +91,7 @@ Plan: `docs/prereg/dev-038-plan.json` (PR-DEV038-v1), SHA-256 `021d8f1f1b4e0a848
 | Vol / Sharpe 2022-26 | 49.1% / 0.34 | 49.1% / 0.34 | 49.1% / 0.34 |
 | Max DD 2018-21 / 2022-26 | −81.2% / −66.7% | −81.2% / −66.7% | −81.2% / −66.7% |
 
-- **Volatility, Sharpe and max drawdown reproduce exactly.**
+- **Volatility and Sharpe match DEV-024 to the displayed precision** (e.g. 0.76088 vs 0.76082 volatility for 2018-21); **max drawdown matches exactly.**
 - **The return gap has two causes, both from conventions, not errors:**
   1. **End date.**
      - DEV-024 measured only complete weeks: its NAV stops at the Monday 00:00 of the last full week, i.e. the close of 2021-12-26 and of 2026-11-29.
@@ -429,7 +429,7 @@ python -m unittest tests.test_dev038_allocation
    - A flat rate needs only `--tax-rate`. An annual exemption, holding-period rules or swap treatment need a small change to `Book._plan`.
    - This turns the table into the owner's own answer.
 2. **Stress beyond the historical path (descriptive, small).** Reuse the DEV-037 Coin Metrics BTC series from 2010, plus a block bootstrap of 2018-2026 BTC/ETH weekly returns, to show how deep each Table B share could fall in paths worse than the one observed. This addresses the main caveat that future drawdowns can be deeper.
-3. **Forward check (append-only, near zero cost).** When the 2026-12..2027-02 monthly files exist, recompute Table B drawdowns on the extended data. BTC fell about 66% from its October 2025 peak by 2026-12-05 on a web source, outside the checksummed data. This tests whether the 2022-2026 shares still held.
+3. **Forward check (append-only, near zero cost).** When the 2026-12..2027-02 monthly files exist, recompute Table B drawdowns on the extended data. In the checksummed files, BTC's highest 2025 close was $124,658.54 on 2025-10-06; the 2026-11-30 close was $59,612.76, a fall of −52.2% (lowest close in between: $58,624.71 on 2026-06-30, −53.0%). Tested in `tests/test_dev038_allocation.py`. This tests whether the 2022-2026 shares still held.
 4. **Rebalance-frequency sensitivity under tax case b (descriptive).** Compare monthly with quarterly and annual rebalancing for the Table B mixes. Monthly rebalancing realizes gains 12 times a year, so a less frequent schedule may matter once real tax rules are known.
 5. **Cash-yield parameter.** Cash is at 0% here. A parameter for a stablecoin or T-bill yield (keyless public rate series) would show how much the low-share rows understate a realistic cash leg. Out of scope until the owner says what "cash" means in practice.
 
