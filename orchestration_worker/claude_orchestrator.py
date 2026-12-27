@@ -279,7 +279,7 @@ def build_review_prompt(task, spec, acceptance, base, head, files, pr_body=""):
         "You are the Crypto Radar orchestrator, reviewing a worker's pull request before merge.",
         "The current directory is a read-only checkout of the PR head " + head + ". Base: origin/" + base + ".",
         "Inspect the change with `git diff origin/" + base + "...HEAD` and by reading files. Do not edit anything.",
-        "Run the tests the PR adds or changes (python -m pytest <paths> or python -m unittest) and report the result.",
+        "Run the tests the PR adds or changes (python -m unittest <modules>; pytest is not installed) and report the result.",
         "If the PR has a real-data runner or gated real-data tests and the data below is available, run them",
         "(write outputs only under the worktree's data/ folder) and judge the real results, not just synthetic ones.",
     ] + cw.data_rules() + [
