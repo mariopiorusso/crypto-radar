@@ -1,0 +1,45 @@
+{
+  "plan_id": "PR-DEV043-v1",
+  "task": "DEV-043",
+  "written_utc": "2026-12-27",
+  "purpose": "Map free keyless information sources by real access probes. Metadata only: no signal, no return, no relation between any source and prices is computed in this task.",
+  "probe_rules": {
+    "user_agent": "research-client/1.0 (generic, no personal details)",
+    "max_bytes_per_response": 3000000,
+    "max_total_bytes": 60000000,
+    "storage": "data/dev043/raw (gitignored)",
+    "keys_or_signups": "none; a source that answers only with a key or sign-up is recorded as such and marked unusable",
+    "terms": "a source whose published terms forbid automated access, or that blocks the generic client, is not scraped further"
+  },
+  "fields_recorded_per_source": [
+    "checked_utc", "http_status", "bytes", "keyless (yes/no)", "terms (link or 'not checked')",
+    "start_date (verified from response, or marked UNVERIFIED)", "update_delay", "coins_covered",
+    "history_revised_later (yes/no/unknown, with reason)", "size_per_day_estimate"
+  ],
+  "classification": {
+    "TESTABLE_NOW": "keyless, dated history of at least 3 years that is point-in-time or whose revisions can be bounded",
+    "FORWARD_ONLY": "keyless but history missing, too short, or not point-in-time; usable only by collecting from now on",
+    "UNUSABLE": "needs key, sign-up or payment; terms forbid automated use; or no new information beyond price/volatility/already-tested sources"
+  },
+  "pick_rules": {
+    "max_picks": 3,
+    "must_be": "TESTABLE_NOW or FORWARD_ONLY, and add information not already tested in DEV-021..DEV-042",
+    "score": "rank by (independent events available) then (smallest detectable edge, lower is better) then (cost); ties broken by fewer data caveats",
+    "detectable_edge_method": "minimum detectable mean difference at alpha 0.05 two-sided, power 0.8: MDE = 2.8 * sd / sqrt(n_events), with sd taken as an assumed per-event return sd stated in the report (not estimated from any price data in this task)",
+    "each_pick_reports": ["one hypothesis", "independent event count", "smallest detectable edge", "cost", "test date"]
+  },
+  "probe_groups": [
+    "whale wallets / large balances for BTC, ETH, ERC-20 and other coins",
+    "exchange-labelled flows and holdings beyond BTC and ETH",
+    "geopolitical and news archives (GDELT)",
+    "dated regulation events from official sites",
+    "macro calendars and rates",
+    "ETF flows",
+    "developer activity",
+    "search interest",
+    "token unlocks",
+    "options implied volatility",
+    "prediction markets on political/regulatory events"
+  ],
+  "no_lookahead_note": "Any later test of a pick must use only data timestamped before the decision time; sources with revised history are flagged so a later plan can require a point-in-time copy."
+}
