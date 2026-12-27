@@ -448,7 +448,9 @@ def build_prompt(task, spec, acceptance, branch, clarifications=()):
         "- Never change production config, restart the scanner, deploy, trade, spend money, or edit the workbook.",
         "- Put downloaded or generated data under data/ (gitignored); never commit large data files.",
     ] + data_rules() + [
-        "- Run the relevant tests (python -m pytest ...) before finishing and report the result honestly.",
+        "- Write new tests with the standard library's unittest and run the relevant ones with",
+        "  python -m unittest <modules> before finishing. pytest is not installed here, and the reviewer can only",
+        "  confirm tests it can run. Report the result honestly.",
         "- Do not invent evidence. If a material ambiguity blocks progress, stop and ask instead of guessing.",
         "- If the owner must confirm, accept or decide anything (e.g. a gate in the notes is unmet, or the deliverable",
         "  changes scope), ask with NEEDS_CLARIFICATION before building it. If the question only arises at the end,",
