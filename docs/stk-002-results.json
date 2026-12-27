@@ -1,0 +1,193 @@
+{
+ "plan_sha256": "aaabbc4f9f2ae0c56266df2408a246ac6783e3ddbe0b1324647ebf964576df77",
+ "prices_to": "2026-12-24",
+ "deciding": {
+  "trades": 501,
+  "first_event": "2018-04-04",
+  "last_event": "2019-12-20",
+  "middle_day": "2019-02-09",
+  "mean_net": -0.023039445854610322,
+  "median_net": -0.0018721617647068367,
+  "win_rate": 0.499001996007984,
+  "beat_spy_rate": 0.35129740518962077,
+  "mean_spy": 0.05964283212554583,
+  "excess": -0.08268227798015615,
+  "excess_ci95": [
+   -0.1444495465656761,
+   -0.03863193937748649
+  ],
+  "p": 0.9952004799520048,
+  "excess_half1": -0.04510749156619826,
+  "n_half1": 254,
+  "excess_half2": -0.12132193688357845,
+  "n_half2": 247,
+  "excess_stress": -0.08757318671599253,
+  "excess_without_best": -0.0945479612344518,
+  "excess_iwm": -0.027571982152305233,
+  "delisted": 1,
+  "delisting_returns": {
+   "0.0": 1
+  },
+  "sleeve": {
+   "trades_taken": 80,
+   "exposure": 0.8601194261968754,
+   "sharpe": -0.5601357885650964,
+   "mix_sharpe": 0.46817380622608873,
+   "drawdown": 0.4744781416596522,
+   "spy_drawdown": 0.3369981346090808,
+   "mix_drawdown": 0.2951953010505144,
+   "total": -0.3349357991064188,
+   "spy_total": 0.2028460751882839,
+   "mix_total": 0.18151517102934212,
+   "after_tax_total": -0.3349357991064188,
+   "spy_after_tax_total": 0.13996379187991592
+  },
+  "skipped": {
+   "already held": 660
+  }
+ },
+ "later_1": {
+  "trades": 901,
+  "first_event": "2020-01-08",
+  "last_event": "2022-12-28",
+  "middle_day": "2021-06-30",
+  "mean_net": 0.11901826243046082,
+  "median_net": 0.045755334115759494,
+  "win_rate": 0.5615982241953386,
+  "beat_spy_rate": 0.42508324084350724,
+  "mean_spy": 0.12534097667697988,
+  "excess": -0.006322714246519085,
+  "excess_ci95": [
+   -0.06613819750753189,
+   0.06667711941166957
+  ],
+  "p": 0.5655434456554345,
+  "excess_half1": 0.034689604667086246,
+  "n_half1": 497,
+  "excess_half2": -0.056775987761523664,
+  "n_half2": 404,
+  "excess_stress": -0.0119247993788806,
+  "excess_without_best": -0.029704105243000788,
+  "excess_iwm": -0.003535184894199546,
+  "delisted": 5,
+  "delisting_returns": {
+   "0.0": 5
+  },
+  "sleeve": {
+   "trades_taken": 122,
+   "exposure": 0.8285240559043079,
+   "sharpe": 0.29243948170884276,
+   "mix_sharpe": 0.530551133840482,
+   "drawdown": 0.500017828118444,
+   "spy_drawdown": 0.3369981346090809,
+   "mix_drawdown": 0.2855147793742252,
+   "total": 0.15189980946272597,
+   "spy_total": 0.40251440489995094,
+   "mix_total": 0.3423280976375651,
+   "after_tax_total": 0.08741452982612352,
+   "spy_after_tax_total": 0.27773493938096605
+  },
+  "skipped": {
+   "already held": 1219
+  }
+ },
+ "later_2": {
+  "trades": 803,
+  "first_event": "2023-01-03",
+  "last_event": "2026-07-01",
+  "middle_day": "2024-09-30",
+  "mean_net": 0.06149111080164995,
+  "median_net": 0.036763118837106035,
+  "win_rate": 0.5666251556662516,
+  "beat_spy_rate": 0.40846824408468246,
+  "mean_spy": 0.09860277999729125,
+  "excess": -0.037111669195641295,
+  "excess_ci95": [
+   -0.06474128416821526,
+   -0.012381069159179144
+  ],
+  "p": 0.9944005599440056,
+  "excess_half1": -0.05929790261114324,
+  "n_half1": 372,
+  "excess_half2": -0.017962530377621057,
+  "n_half2": 431,
+  "excess_stress": -0.042425759027419505,
+  "excess_without_best": -0.050862118208571436,
+  "excess_iwm": -0.02062130749976428,
+  "delisted": 5,
+  "delisting_returns": {
+   "0.0": 3,
+   "-0.3": 2
+  },
+  "sleeve": {
+   "trades_taken": 144,
+   "exposure": 0.8514655362976467,
+   "sharpe": 0.3607740590813574,
+   "mix_sharpe": 1.2067334324990342,
+   "drawdown": 0.28543236593722787,
+   "spy_drawdown": 0.18755389436418657,
+   "mix_drawdown": 0.16151382720646756,
+   "total": 0.23566455502962969,
+   "spy_total": 0.9973247641318617,
+   "mix_total": 0.8130949852371698,
+   "after_tax_total": 0.1603206349974664,
+   "spy_after_tax_total": 0.6881540872509846
+  },
+  "skipped": {
+   "already held": 1068,
+   "window not finished": 95
+  }
+ },
+ "information_2012_2017": {
+  "trades": 868,
+  "first_event": "2012-01-13",
+  "last_event": "2017-12-21",
+  "middle_day": "2014-12-26",
+  "mean_net": 0.057294991069950514,
+  "median_net": 0.053900537940497095,
+  "win_rate": 0.6232718894009217,
+  "beat_spy_rate": 0.4735023041474654,
+  "mean_spy": 0.06032621728146058,
+  "excess": -0.0030312262115100705,
+  "excess_ci95": [
+   -0.03428258327026782,
+   0.03074740587081762
+  ],
+  "p": 0.5849415058494151,
+  "excess_half1": -0.02015490250855885,
+  "n_half1": 330,
+  "excess_half2": 0.007472144007869293,
+  "n_half2": 538,
+  "excess_stress": -0.008324309219046198,
+  "excess_without_best": -0.015624942550130057,
+  "excess_iwm": 0.002961637341267343,
+  "delisted": 0,
+  "delisting_returns": {},
+  "sleeve": {
+   "trades_taken": 240,
+   "exposure": 0.8772924769060286,
+   "sharpe": 0.6667486344603241,
+   "mix_sharpe": 1.1729523707943963,
+   "drawdown": 0.3120413536482054,
+   "spy_drawdown": 0.13006100316854297,
+   "mix_drawdown": 0.11404915342361166,
+   "total": 0.8152864692479991,
+   "spy_total": 1.4248296438351882,
+   "mix_total": 1.1867809128082416,
+   "after_tax_total": 0.5235468631634967,
+   "spy_after_tax_total": 0.9831324542462798
+  },
+  "skipped": {
+   "already held": 1203
+  }
+ },
+ "verdict": "FAIL",
+ "criteria": {
+  "a": false,
+  "b": false,
+  "c": false,
+  "d": false,
+  "e": false,
+  "g": false
+ }
+}
