@@ -1,0 +1,39 @@
+{
+  "id": "PR-DEV037-v1",
+  "task": "DEV-037",
+  "created_utc": "2026-12-27",
+  "kind": "DESCRIPTIVE exposure table, not a strategy test. No rule is judged PASS/FAIL; nothing here is a trade recommendation.",
+  "question": "How deep did constant BTC/cash mixes fall historically, so the owner can relate a drawdown limit to a BTC weight?",
+  "written_before": "any return, drawdown or mix figure of this task was computed. The only earlier use of this price series is DEV-032/DEV-036 (results already public in docs/).",
+  "data": {
+    "source": "Coin Metrics community API, asset btc, metric PriceUSD, frequency 1d (keyless, CC BY-NC 4.0). Same series as DEV-036 (the longest BTC history used by any task).",
+    "url": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=PriceUSD&frequency=1d&start_time=2009-01-01&page_size=10000",
+    "path": "data/dev037/raw/coinmetrics_api_priceusd.json (gitignored)",
+    "integrity": "SHA-256 of the downloaded file is recorded in the output JSON. The run refuses if any day inside the window is missing or non-positive.",
+    "user_agent": "crypto-radar-research/1.0 (generic, no personal details)"
+  },
+  "portfolios": {
+    "weights": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+    "definition": "Fraction w of NAV in BTC, 1 - w in cash earning 0%. Daily NAV marked at each day's PriceUSD.",
+    "entry": "At the price of the day before the window's first day, buy w of NAV (starting NAV 1.0 in cash).",
+    "rebalance": "At the price of the last calendar day of every month, trade back to weight w. The decision needs no forecast: the target is a constant, so there is no lookahead.",
+    "exit": "At the price of the window's last day, sell the BTC holding (cost charged).",
+    "cost": "0.2% of the amount traded (each buy or sell), deducted from cash. Same cost convention as DEV-036."
+  },
+  "windows": {
+    "primary_full": {"start": "2010-08-01", "end": "2026-11-30", "entry_day": "2010-07-31", "note": "Longest history (first PriceUSD day 2010-07-18; month start used). 2010-2016 prices come from thin, fragile exchanges (DEV-036 caveat)."},
+    "secondary_2017": {"start": "2017-01-01", "end": "2026-11-30", "entry_day": "2016-12-31", "note": "Same as the DEV-036 replication window; liquid-exchange era. Reported alongside, not instead."}
+  },
+  "metrics": {
+    "cagr": "(NAV_end / 1.0) ^ (365.25 / days from entry day to end day) - 1, after all costs including exit.",
+    "max_drawdown": "min over days of NAV / running max NAV - 1 (running max starts at 1.0 on the entry day). Peak and trough dates reported.",
+    "worst_12m": "min over days t with t - 365 days >= entry day of NAV(t) / NAV(t - 365 days) - 1. End date reported.",
+    "also_reported": "final NAV multiple, annualised volatility of daily NAV returns (x sqrt 365), turnover per year (traded amount / NAV), total cost paid, number of rebalance trades."
+  },
+  "limits": {
+    "drawdown_limits": [0.20, 0.30, 0.40],
+    "rule": "For each limit L and each window, the largest w in the grid whose max_drawdown >= -L. If no w qualifies, report NONE. Computed on the primary window and reported for the secondary.",
+    "caveat_required": "Future drawdowns can be deeper than any historical one. A weight that stayed within a limit in this history is not guaranteed to stay within it again."
+  },
+  "change_log": []
+}
