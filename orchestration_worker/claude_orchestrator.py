@@ -22,7 +22,8 @@ at most per run, and only in states the WorkerProtocol gives to the orchestrator
 
 Answering a worker's own OPEN clarification stays with the owner, and so does any question a
 worker asks the owner in its result (owner_questions) or PR text: such a PR is escalated, never
-approved, so it waits IN_REVIEW for the owner. Set CLAUDE_ORCHESTRATOR=off
+approved, so it waits IN_REVIEW for the owner. Choices that only shape later work (owner_followups)
+are recorded in result_summary and do not hold the PR. Set CLAUDE_ORCHESTRATOR=off
 to disable this step. Nothing here touches production, real capital or the scanner.
 """
 
@@ -81,12 +82,21 @@ OWNER_ASK = re.compile(
     r"|\bowner:\s|\b(?:ask|asks|asking|for) the owner to\b|questions? for the owner", re.I)
 
 
+def recorded_followups(task):
+    """The non-blocking choices the worker recorded for the owner."""
+    found = re.findall(re.escape(cw.FOLLOWUP_FIELD) + r"([^|]+)", text(task["result_summary"]))
+    return [q.strip() for q in found[-1].split(";") if q.strip()] if found else []
+
+
 def owner_question(task, pr):
     """The question a worker left for the owner in its result or PR text, or ''."""
     asked = re.findall(r"owner_question=([^|]+)", text(task["result_summary"]))
     if asked:
         return asked[-1].strip()
     for source in (text(task["result_summary"]), text(pr.get("body"))):
+        for followup in recorded_followups(task):  # only the recorded text is exempt, nothing around it
+            if len(followup) >= 15:  # a fragment such as "please confirm" must not blank out a real question
+                source = source.replace(followup, "")
         match = OWNER_ASK.search(source)
         if match:
             start = max(source.rfind(".", 0, match.start()) + 1, source.rfind("\n", 0, match.start()) + 1)
@@ -302,7 +312,13 @@ def build_review_prompt(task, spec, acceptance, base, head, files, pr_body=""):
         "  is breached, nothing touches production, trading or the scanner, and no claim is unsupported.",
         "- CHANGES_REQUESTED if the worker can fix the gaps on the same branch; give concrete, actionable feedback.",
         "- ESCALATE if the owner must decide (scope change, guardrail question, real-money or production impact),",
-        "  or if the worker asks the owner to confirm, accept or decide anything. Never answer it yourself.",
+        "  or if the worker asks the owner to confirm, accept or decide anything about this PR. Never answer it yourself.",
+        "- A later choice for the owner (listed below, or a suggested next step) is not a reason to escalate if the PR",
+        "  states the assumption it used and no answer could change this deliverable or whether it may be merged.",
+        "  If an answer could change either, or it concerns money, production or a guardrail, ESCALATE.",
+        "- If gated real-data tests cannot run only because their input files are missing here, say so in tests;",
+        "  that alone is not a reason to escalate.",
+        "Later choices recorded by the worker: " + ("; ".join(recorded_followups(task)) or "none"),
         "- Judge the work on evidence; do not reward length. Missing evidence is a failed criterion.",
         "",
         "Finish with exactly one fenced ```json block, nothing after it:",
