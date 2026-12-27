@@ -30,11 +30,11 @@ def check_plan():
     return want
 
 
-def build(con, data):
+def build(con, data, since="2019-10-01"):
     p = str(data)
     con.execute("set preserve_insertion_order=false")
     con.execute(f"""create or replace table px as select act_symbol s, date::date d, close::double c, volume::double v
-      from read_csv('{p}/ohlcv.csv', all_varchar=true) where date>='2019-10-01' and close::double>0
+      from read_csv('{p}/ohlcv.csv', all_varchar=true) where date>='{since}' and close::double>0
       qualify row_number() over (partition by act_symbol,date order by volume::double desc)=1""")
     con.execute(f"""create or replace table sp as select act_symbol s, ex_date::date d, product(to_factor::double/for_factor::double) f
       from read_csv('{p}/split.csv', all_varchar=true) where for_factor::double>0 and to_factor::double>0 group by all""")
@@ -42,7 +42,7 @@ def build(con, data):
       from read_csv('{p}/dividend.csv', all_varchar=true) group by all""")
     con.execute(f"""create or replace table yh as select symbol s, report_date::date d, close::double c,
       lag(close::double) over w pc, lag(report_date::date) over w pd from '{p}/yahoo.parquet'
-      where report_date>='2019-10-01' window w as (partition by symbol order by report_date)""")
+      where report_date>='{since}' window w as (partition by symbol order by report_date)""")
     con.execute("""create or replace table r0 as with a as (select *, lag(c) over w pc, lag(d) over w pd,
         avg(c*v) over (partition by s order by d rows between 20 preceding and 1 preceding) dv20
         from px window w as (partition by s order by d))
@@ -58,7 +58,7 @@ def build(con, data):
     con.execute(f"""create or replace table f4 as select cik,ticker s,insider_title title,tx_date::date t,filed_at::date f,
       tx_code,price_per_share::double pr,value_usd::double val from read_csv('{p}/form4.csv', all_varchar=true) where ticker is not null""")
     con.execute(f"""create or replace table k8 as select cik,item_code,accepted_at,
-      timezone('America/New_York',accepted_at) ny from '{p}/items/*.parquet' where filing_date>='2019-10-01'""")
+      timezone('America/New_York',accepted_at) ny from '{p}/items/*.parquet' where filing_date>='{since}'""")
     con.execute("""create or replace table falls as select s,d,pc,c*f/pc-1 r from bars
       where pc>=5 and dv20>=5e6 and d-pd<=5 and c*f/pc-1<=-0.15 and div<0.1*pc and d>='2020-01-01'""")
 
