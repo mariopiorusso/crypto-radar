@@ -39,6 +39,7 @@ Weekly values, before tax, dividends reinvested after 15% withholding: 9.9% a ye
 ## What weakens the result
 
 - **15% BTC / 85% cash is less safe than it looked.** In the 2011-2026 joint history with longer blocks (reported, not deciding), its chance of a >30% fall was 7-8%, above the limit. For 30 / 10 / 60 it was at most 1.3%.
+- **The day the week closes on matters for the 15% BTC mixes, not for 30 / 10 / 60** (check added after the run, `research/fund_mix/weekday_check.py`). Weeks closing Monday to Friday, 2011-2026 joint history, 26- and 52-week blocks: 0 / 15 / 85 ranged from 3% to 14%, 20 / 15 / 65 from 4% to 15%, and 30 / 10 / 60 from 0.3% to 2.3%. In A and B every mix in the table stayed under 5% on every weekday (dollar values only).
 - **BTC did not exist in 2000-02 or 2008**, so B draws the two assets separately and understates shared crashes. The aligned-crash paths are the check: 30 / 10 / 60 fell 26% on weekly values, against 17% for the reference. In that crash the fund mix fell more, not less.
 - In the harsh 2000-2012 fund weeks (C, not deciding), 40 / 10 / 50 broke the limit with 26- and 52-week blocks (5.5% and 6.6%). 30 / 10 / 60 stayed at 2% or less.
 - Weekly values hide falls inside a week. A daily check added after the run gave 27% for 30 / 10 / 60 and 32% for 40 / 10 / 50 in the 2008-type crash.
