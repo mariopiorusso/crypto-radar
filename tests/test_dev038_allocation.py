@@ -146,5 +146,37 @@ class TestHelpers(unittest.TestCase):
         self.assertEqual(d["tax_cases"]["flat_rate_placeholder"], 0.26)
 
 
+class TestRunnerSpecs(unittest.TestCase):
+    def test_table_a_specs(self):
+        from research.allocation.run import table_a_specs
+        plan = json.loads((ROOT / "docs/prereg/dev-038-plan.json").read_text("utf-8"))
+        s = table_a_specs(plan)
+        self.assertEqual(list(s), ["P1", "P2-N", "P2-Q", "P2-T", "P3-N", "P3-Q", "P3-T", "P4", "P5"])
+        self.assertEqual(s["P2-T"]["band"], (0.6, 0.8))
+        self.assertEqual(s["P3-T"]["band"], (0.4, 0.6))
+        self.assertEqual(s["P2-Q"]["rule"], "quarterly")
+        self.assertEqual(s["P3-N"]["rule"], "none")
+
+
+RAWDIR = ROOT / "data/dev038/raw"
+
+
+@unittest.skipUnless((RAWDIR / "BTCUSDT").exists(), "real DEV-024 files not present in data/dev038/raw")
+class TestRealDataP1(unittest.TestCase):
+    """Gated: runs only where the verified BTCUSDT zips are present."""
+
+    def test_p1_in_sample_drawdown_and_fu2(self):
+        from research.allocation.data import load_closes
+        btc = load_closes(RAWDIR, "BTCUSDT")
+        e, end = D(2017, 12, 31), D(2021, 12, 31)
+        prices = {"BTC": core.fill_forward(btc, e, end)[0]}
+        s = core.simulate(prices, {"BTC": 1.0}, e, end)
+        dd = core.drawdown(s["navs"])
+        self.assertAlmostEqual(dd["max_drawdown"], -0.8118, places=4)
+        self.assertEqual((dd["mdd_peak_day"], dd["mdd_trough_day"]), ("2018-01-06", "2018-12-15"))
+        # DEV-024 convention (last full week, entry cost only) reproduces DEV-025's +269.6%
+        self.assertAlmostEqual(btc[D(2021, 12, 26)] / btc[e] * (1 - 0.0015) - 1, 2.696, places=3)
+
+
 if __name__ == "__main__":
     unittest.main()
