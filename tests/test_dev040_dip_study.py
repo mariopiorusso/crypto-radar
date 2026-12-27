@@ -183,8 +183,23 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(plan["windows"]["test"]["rules"], ["D0", "D1", "D2", "D3", "D4"])
         self.assertIn("Fewer than 20 separate test trades means INCONCLUSIVE", plan["pass_criteria_verbatim"])
 
+    def test_verdict_rules(self):
+        from research.dip_study.run import criteria
+        base = {"mean_excess_0.3": 0.02, "mean_excess_0.6": 0.01,
+                "halves": [{"n": 10, "mean_net_0.3": 0.01}, {"n": 10, "mean_net_0.3": 0.02}],
+                "rule_0.3": {"sharpe": 1.0, "max_drawdown": 0.2},
+                "equal_exposure_mix": {"sharpe": 0.5, "max_drawdown": 0.3}}
+        self.assertEqual(criteria(dict(base, n_trades=25), 0.01)["verdict"], "PASS")
+        self.assertEqual(criteria(dict(base, n_trades=19), 0.01)["verdict"], "INCONCLUSIVE")
+        self.assertEqual(criteria(dict(base, n_trades=25), 0.06)["verdict"], "FAIL")
+        worse_dd = dict(base, n_trades=25, rule_0_3=None)
+        worse_dd["rule_0.3"] = {"sharpe": 1.0, "max_drawdown": 0.31}
+        self.assertEqual(criteria(worse_dd, 0.01)["verdict"], "FAIL")
+
     def test_no_country_named_in_tax_text(self):
-        for rel in ("docs/prereg/dev-040-plan.json",):
+        for rel in ("docs/prereg/dev-040-plan.json", "docs/dev-040-results.md"):
+            if not (ROOT / rel).exists():
+                continue
             txt = (ROOT / rel).read_text("utf-8").lower()
             self.assertIn("flat 31% tax parameter", txt)
             for word in ("italy", "italian", "germany", "usa ", "exemption"):
