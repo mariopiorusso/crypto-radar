@@ -1,0 +1,59 @@
+{
+ "id": "PR-STK002-v1",
+ "task": "STK-002 Stocks: several insiders buying within a month",
+ "created_utc": "2026-12-27",
+ "kind": "Offline historical simulation. No trading, keys, capital or spending. Not investment advice.",
+ "question": "Does buying a US stock after three or more of its officers and directors bought shares within 30 days beat holding an S&P 500 index fund over the same days, after costs?",
+ "written_before": "Committed before any return after an insider purchase was computed for this rule. Only signal counts and price coverage were seen.",
+ "what_was_already_seen": [
+  "The idea came from STK-001: falls with an insider purchase did better than falls without one in 2023-2026. 2023-2026 is therefore not unseen, and 2020-2022 was used there for development.",
+  "2018-2019 has not been used for any stock result in this project. It decides the verdict.",
+  "The publisher of the insider data says that its own research found copying insider purchases did not beat the S&P 500 in 2023-2025."
+ ],
+ "data": {
+  "insiders": "maximaripov/us-insider-trades-sec-form-4 by Arkanum Data (arkanumdata.com), from the SEC Insider Transactions Data Sets; officers and directors, original filings, 2012 onwards; CC BY-NC 4.0",
+  "prices_and_filings": "As in STK-001 (DoltHub prices, splits and dividends; Yahoo-based correction; 8-K items for delistings)",
+  "coverage_known_before": "The price source has 93% of the insider-purchase issuers in 2018 and 2019, but 54%-74% in 2012-2017, where companies that later disappeared are missing."
+ },
+ "definitions": {
+  "purchase": "open-market purchase by one officer or director, value $10,000 to $1 billion, filed 0-30 days after the trade, average price between half and twice the last close on or before the filing date",
+  "signal": "filing date F on which at least 3 different insiders of the same issuer have purchases filed in the 30 calendar days ending on F",
+  "filters": "last close (at most 5 days old) >= $5, mean close*volume of the 20 rows before it >= $1 million, at least 60 price rows in the 120 calendar days before F, no closed-end fund or blank-cheque company (SIC 6726, 6770)",
+  "entry": "close of the first trading day after F; no new entry in an issuer already held",
+  "exit": "close 120 trading days after entry; late prices as in STK-001",
+  "ticker_change": "If prices stop before the exit and another ticker used by the same issuer in the insider data has a price within 5 trading days after the last one, at 70%-130% of it, the trade continues there. Otherwise the STK-001 delisting rule applies.",
+  "returns_costs_excess": "as in STK-001: total return, 0.5% round trip, 1.0% stress, minus SPY total return over the same days, SPY at no cost"
+ },
+ "rule": "S5, one definition, no variants",
+ "windows": {
+  "deciding": "F in 2018-04-01..2019-12-31",
+  "later_1": "F in 2020-01-01..2022-12-31",
+  "later_2": "F from 2023-01-01 while the exit is inside the data",
+  "information_only": "F in 2012-01-01..2017-12-31: missing failed companies flatter the result, so a good number here proves nothing and a bad one counts against the rule"
+ },
+ "costs": {
+  "round_trip": 0.005,
+  "stress": 0.01,
+  "tax_parameter": 0.31
+ },
+ "statistics": "Month-block bootstrap of STK-001 (blocks of 3 entry months, 10,000 resamples, seed 1). One rule, so no Holm step inside this study; the project-wide count is reported.",
+ "pass_criteria": [
+  "(a) deciding window: mean excess > 0, one-sided p < 0.05 and lower end of the 95% interval > 0",
+  "(b) deciding window: mean excess > 0 in both halves",
+  "(c) deciding window: mean excess > 0 at 1.0% cost",
+  "(d) deciding window: mean excess > 0 without the best 1% of trades",
+  "(e) deciding window: sleeve Sharpe above the SPY/cash mix with the same average exposure and drawdown no deeper than SPY",
+  "(f) at least 100 trades in the deciding window, otherwise INCONCLUSIVE",
+  "(g) mean excess > 0 in both later windows"
+ ],
+ "reported_not_deciding": [
+  "excess over IWM (smaller companies)",
+  "after-tax sleeve against SPY sold at the end",
+  "2012-2017"
+ ],
+ "known_limits": [
+  "The deciding window is under two years of signals and its trades run into the early 2020 crash; entries from late 2019 are measured against SPY over the same days.",
+  "Three months of trades overlap heavily, which the bootstrap blocks only partly remove, because positions last about six months."
+ ],
+ "multiple_testing_count": "Adds 1 rule: 37 since DEV-021."
+}
