@@ -1,0 +1,81 @@
+{
+  "id": "PR-DEV041-v1",
+  "task": "DEV-041",
+  "created_utc": "2026-12-27",
+  "kind": "Pre-registered historical test of four calendar patterns (S1-S4) on BTC. A PASS on history is only a candidate for a forward paper test; nothing here is a trade instruction, no real money.",
+  "question": "Are well-known calendar patterns in BTC (turn of the year, the 15 April tax deadline, weekday, month) real and large enough to use after costs?",
+  "written_before": "any calendar statistic, event return, weekday or month mean, trade return or benchmark return of this task was computed. Before writing this file only the inputs were downloaded and checked: checksums, row counts and first/last day (docs/dev-041-step1-access.json). Earlier public results in docs/ (DEV-021..DEV-040) are known; none of them reported a weekday, month, turn-of-year or tax-deadline statistic.",
+
+  "data": {
+    "access_record": "docs/dev-041-step1-access.json (URL, bytes, SHA-256 of every input; the runner refuses to compute if any file differs)",
+    "btc_price": "the DEV-037 BTC series: Coin Metrics community API PriceUSD, asset btc, frequency 1d, the exact DEV-037 URL; the re-downloaded file is byte-identical to the DEV-037 file (SHA-256 b853d6b0b574fce22d31ce43ab47f45e4b1f958dee6285c4671dff58cdfb5aa9). Row dated D = reference price at 00:00 UTC of D+1, i.e. the close of UTC day D. 6,006 rows 2010-07-18..2026-12-26.",
+    "eth_price": "same API, asset eth, 4,159 rows 2015-08-08..2026-12-26 (information only)",
+    "top50_basket": "the DEV-024 verified Binance spot 1d monthly zips (docs/dev-024-file-checksums.csv; tokenized equities left out, they are never in the universe), each re-verified against the SHA-256 recorded there. Universe and basket exactly as DEV-024 PR-DEV024-v1 (research/slow_strategies/core.py): every Monday the top 50 USDT pairs by median 30-day quote volume with at least 90 days of history, delisted coins included while they trade; equal weight, rebalanced weekly at the Monday-open (Sunday close), no cost inside the basket. Its daily return series (2018-01-01..2026-11-30) is the input of the information-only repeat."
+  },
+
+  "definitions": {
+    "close": "P(D) = PriceUSD row D (close of UTC day D). No gaps are expected in the windows; if a needed close is missing the case is dropped and reported.",
+    "daily_return": "r(D) = ln P(D) - ln P(D-1), the log return of UTC day D (close D-1 to close D). Weekday and month of r(D) are those of the date D (UTC).",
+    "S1_turn_of_year": "R1(y) = P(y-01-31)/P((y-1)-12-31) - 1, the 31-day BTC return from the 31 December close to the 31 January close. Benchmark B31(window) = mean over all days t of the window with t+31 also in the window (t may be the 31 December before the first January of the window) of P(t+31)/P(t) - 1 (all overlapping 31-day returns). Case value X1(y) = R1(y) - B31(window of year y).",
+    "S2_tax_deadline": "after(y) = P(y-04-29)/P(y-04-15) - 1 (the 14 days after 15 April, close to close); before(y) = P(y-04-15)/P(y-04-01) - 1 (the 14 days before). Case value X2(y) = after(y) - before(y). The date is fixed at 15 April every year, including years when the actual deadline moved (2020, 2021); this is reported as a limit.",
+    "S3_weekday": "groups k = Monday..Sunday of r(D); statistic Q = sum_k n_k (mean_k - mean_all)^2 (between-group sum of squares of the daily log returns); null: all seven weekday means are equal.",
+    "S4_month": "groups k = January..December of r(D); same statistic Q over twelve groups; null: all twelve month means are equal.",
+    "year_membership": "a yearly case (S1, S2) belongs to the window that contains its last day (31 January, 29 April)."
+  },
+
+  "windows": {
+    "discovery": {"start": "2012-01-01", "end": "2018-12-31", "S1_years": "2012..2018 (7 cases; the 2012 case starts at the 2011-12-31 close)", "S2_years": "2012..2018 (7 cases)", "use": "estimates the sign of S1 and S2 and chooses the best weekday and the best month; run once"},
+    "confirmation": {"start": "2019-01-01", "end": "2026-11-30", "S1_years": "2019..2026 (8 cases; the 2019 case starts at the 2018-12-31 close)", "S2_years": "2019..2026 (8 cases)", "use": "run once; the only window that decides the verdict"},
+    "information_only": {"assets": ["ETH (Coin Metrics PriceUSD)", "equal-weight top-50 basket (DEV-024 rule)"], "window": "2018-01-01..2026-11-30 (S1 years 2018..2026, S2 years 2018..2026)", "what": "S1 and S2 mean case values with bootstrap p, S3 and S4 joint p, and the BTC-discovery rules (same sign, same best weekday, same best month) applied unchanged on 2019-01-01..2026-11-30 against the equal-exposure mix of that asset", "use": "information only: no verdict, not counted in Holm or in the running total"}
+  },
+
+  "tradeable_rules": {
+    "principle": "every rule is fixed by the discovery window and applied unchanged in confirmation. Long-only, BTC or cash at 0%, 100% of NAV in BTC when held.",
+    "S1": "if the discovery mean of X1 > 0: hold BTC from the 31 December close to the 31 January close, cash otherwise. If <= 0: hold BTC always except from the 31 December close to the 31 January close.",
+    "S2": "if the discovery mean of X2 > 0: hold BTC from the 15 April close to the 29 April close, cash otherwise. If <= 0: hold BTC from the 1 April close to the 15 April close, cash otherwise.",
+    "S3": "best weekday k* = argmax of the discovery weekday means of r(D): hold BTC over every day D with weekday k* (buy at the close of D-1, sell at the close of D), cash otherwise.",
+    "S4": "best month m* = argmax of the discovery month means of r(D): hold BTC from the last close of the previous month to the last close of month m*, cash otherwise.",
+    "execution": "a holding day D means the position is held over (close D-1, close D]; buying and selling at closes; the signal uses only the calendar, known in advance (no lookahead). A position open at the window start is bought at the close before the window's first day; a position open at the window end is sold at the window's last close.",
+    "cost": "0.3% round trip (0.15% of traded notional per side) charged on every buy and sell",
+    "equal_exposure_mix": "constant mix with BTC weight w = share of window days on which the rule holds BTC. Bought at weight w at the close before the window start (0.15% on the BTC bought), rebalanced to w at every month-end close (0.15% on traded notional), sold at the last close (0.15%); rest cash at 0%.",
+    "btc_hold": "100% BTC bought at the close before the window start, sold at the last close (0.15% per side); shown beside every rule"
+  },
+
+  "statistics": {
+    "S1_S2_p": "two-sided p-value of mean(X) = 0 from a moving block bootstrap (non-circular) over the time-ordered yearly cases: block length 2 cases, blocks drawn uniformly from start positions 0..n-2, concatenated and truncated to n, 10,000 resamples; p = (1 + #{b: |mean_b - mean| >= |mean|}) / (1 + 10,000).",
+    "S3_S4_p": "bootstrap of Q under the null: subtract each group's mean from its returns and add the overall mean (null imposed), then moving block bootstrap (non-circular) of the time-ordered (label, value) pairs with block length 30 days, each value keeping its own weekday or month label, 10,000 resamples; p = (1 + #{b: Q_b >= Q_obs}) / (1 + 10,000).",
+    "seeds": "Python random.Random(seed): S1 4141, S2 4142, S3 4143, S4 4144 in confirmation; +100 in discovery (4241..4244); ETH +200 (4341..4344); basket +300 (4441..4444).",
+    "intervals": "95% percentile intervals (2.5% and 97.5%, nearest rank) of the bootstrap means for mean(X) of S1 and S2 (same resamples as the p-value, uncentred), for each weekday or month mean of r (block 30 days, 2,000 resamples, seed 5141), and for the annualised log-return difference rule minus equal-exposure mix (paired daily net returns, block 30 days, 2,000 resamples, seed 6141 + test index 0..3).",
+    "holm": "Holm step-down over the four confirmation p-values (S1..S4); adjusted p = running max of (4 - rank + 1) x p, capped at 1. This is the 'Holm p' of criterion (a). Holm covers all rules of this task.",
+    "detectable_effect": "for S1 and S2: smallest mean case value detectable with 80% power at the strictest Holm level (two-sided alpha 0.05/4 = 0.0125): MDE80 = (z(1-0.0125/2) + z(0.80)) x SE = 3.34 x SE, with SE = standard deviation of the confirmation bootstrap means (block 2 cases). Reported with the number of cases.",
+    "planning_limit": "owner planning limit (decided 2026-12-27): at most a 5% chance of a fall deeper than 30% over 5 years. Reported per rule: chance that the max drawdown exceeds 30% over 1,826 days in a moving block bootstrap of the rule's confirmation daily net returns (block 30 days, 2,000 paths, seed 7141 + test index), beside BTC hold (seed 7140)."
+  },
+
+  "pass_criteria_verbatim": "Pass criteria, fixed now: Holm p < 0.05 over the four tests in confirmation, the same sign in discovery, and a net return at 0.3% round trip above holding a constant BTC/cash mix with the same average exposure. S1 and S2 have about 8 confirmation cases: give the smallest effect that could be detected and use INCONCLUSIVE where the test has no real power.",
+  "pass_criteria_operational": {
+    "a": "Holm-adjusted confirmation p < 0.05",
+    "b": "S1, S2: the confirmation mean of X has the same sign as the discovery mean (both nonzero). S3, S4: the discovery-best weekday (month) has a confirmation mean of r above the confirmation mean of all days, i.e. the same sign as in discovery, where it is above by construction.",
+    "c": "the rule's total net return (0.3% round trip, before tax) over the confirmation window exceeds that of the equal-exposure mix (point estimate)",
+    "verdict": "PASS if a, b and c all hold. Otherwise: for S1 and S2, INCONCLUSIVE if MDE80 > 5 percentage points per event (the test could not detect an effect that would matter: 5 points once a year is a large calendar edge), else FAIL; for S3 and S4 (about 2,890 daily observations), FAIL. PASS means candidate for a forward paper test only, never real money.",
+    "interpretation_note": "the joint tests S3 and S4 have no sign, so 'same sign' is read for the only tradeable rule, the best weekday or month chosen in discovery."
+  },
+
+  "income_view": {
+    "per_rule": "confirmation window: trades per year, share of days invested, calendar-year net returns (0.3%) before and after tax for the rule, the equal-exposure mix and BTC hold; worst year; max drawdown; CAGR",
+    "tax": "flat 31% tax parameter (rate 0.31, a parameter of the runner): BTC held at average cost (purchase cost included in the basis); at every sale the realised gain or loss (proceeds after cost minus average cost of the units sold) is netted against losses carried forward; a remaining gain is taxed at the rate and paid from NAV at that close; a net loss is carried forward without limit inside the window; everything is sold at the window end and taxed; unused losses lapse at the window end. Applied the same way to the rule, the mix and BTC hold. Every figure is also shown before tax.",
+    "naming": "in every file the tax is called only 'flat 31% tax parameter'"
+  },
+
+  "untested_by_design": ["other tax calendars and deadlines (other fiscal years and deadlines are untested)", "other turn-of-year windows (e.g. mid-December to mid-January)", "other lengths around 15 April", "intraday or hour-of-day patterns", "holiday and month-end turn effects", "halving or other event calendars", "combinations of S1-S4", "ETH and the basket as traded assets (information only)"],
+
+  "multiple_testing_count": {
+    "rules_before_this_task_since_DEV021": 28,
+    "source": "docs/research-summary-2027-01.md section 2 (23 rules) plus the 5 rules of DEV-040 (docs/dev-040-results.json, 0 passes)",
+    "this_task_counted": 4,
+    "total_after": 32,
+    "expected_false_passes_at_0_05": 1.6,
+    "note": "discovery and information-only runs are not counted as separate rules"
+  },
+
+  "integrity": "the runner refuses to compute if the plan bytes (LF line endings) differ from docs/prereg/dev-041-plan.sha256 or any input differs from docs/dev-041-step1-access.json. Discovery and confirmation are each run once (lock file); results go to docs/dev-041-results.json; no test, date, window, statistic or criterion may change after this file is committed."
+}
