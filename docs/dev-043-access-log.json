@@ -2,7 +2,7 @@
  "task": "DEV-043",
  "user_agent": "research-client/1.0",
  "note": "Metadata only; no signal or return computed.",
- "total_bytes": 15624162,
+ "total_bytes": 15645262,
  "probes": [
   {
    "name": "cm_community_adrbal_multi",
@@ -1373,6 +1373,46 @@
     "points": 128,
     "first_day": "2023-06-30",
     "last_day": "2023-09-01"
+   }
+  },
+  {
+   "name": "santiment_exchange_inflow_xrp_window",
+   "group": "exchange_flow",
+   "url": "https://api.santiment.net/graphql",
+   "method": "POST",
+   "checked_utc": "2026-12-27T17:17:37Z",
+   "http_status": 200,
+   "content_type": "application/json; charset=utf-8",
+   "content_length_header": "20646",
+   "last_modified": null,
+   "elapsed_s": 0.46,
+   "truncated_at_cap": false,
+   "bytes": 20646,
+   "sha256": "fc99cc6f90a450933bedbcf65c5cf1d6c8a6be9f11bf626fda40e3284ef7303e",
+   "needs_key_or_signup": false,
+   "facts": {
+    "points": 330,
+    "first": "2026-01-01T00:00:00Z",
+    "last": "2026-11-26T00:00:00Z"
+   }
+  },
+  {
+   "name": "santiment_restriction_text",
+   "group": "exchange_flow",
+   "url": "https://api.santiment.net/graphql",
+   "method": "POST",
+   "checked_utc": "2026-12-27T17:17:38Z",
+   "http_status": 200,
+   "content_type": "application/json; charset=utf-8",
+   "content_length_header": "454",
+   "last_modified": null,
+   "elapsed_s": 0.15,
+   "truncated_at_cap": false,
+   "bytes": 454,
+   "sha256": "bec94137a7c019ce2c643df9ba930944d31b62971c6a28a921dd3a6a97d1c796",
+   "needs_key_or_signup": false,
+   "facts": {
+    "text": "{\"data\": {\"getMetric\": {\"timeseriesData\": null}}, \"errors\": [{\"message\": \"Both `from` and `to` parameters are outside the allowed interval you can query exchange_inflow with your current subscription SANAPI FREE. Upgrade to a higher tier in order to access more data.\\n\\nAllowed time restrictions:\\n  - `from` - 2025-12-27 17:17:38.725550Z\\n  - `to` - 2026-11-27 17:17:38.725550Z\\n\", \"path\": [\"getMetric\", \"timeseriesData\"], \"locations\": [{\"line\": 1, \"column\": 38}]}]}"
    }
   },
   {

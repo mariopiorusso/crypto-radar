@@ -484,6 +484,16 @@ PROBES = [
          parse=lambda b: {"points": len(_j(b).get("data", [])),
                           "first_day": s_to_day(_j(b)["data"][0]["timestamp"]) if _j(b).get("data") else None,
                           "last_day": s_to_day(_j(b)["data"][-1]["timestamp"]) if _j(b).get("data") else None}),
+    dict(name="santiment_exchange_inflow_xrp_window", group="exchange_flow", method="POST", headers=JSON_HDR,
+         url="https://api.santiment.net/graphql",
+         body=json.dumps({"query": '{getMetric(metric:"exchange_inflow"){timeseriesData('
+                                   'slug:"ripple" from:"utc_now-360d" to:"utc_now-31d" interval:"1d"){datetime value}}}'}).encode(),
+         parse=_santiment),
+    dict(name="santiment_restriction_text", group="exchange_flow", method="POST", headers=JSON_HDR,
+         url="https://api.santiment.net/graphql",
+         body=json.dumps({"query": '{getMetric(metric:"exchange_inflow"){timeseriesData('
+                                   'slug:"ripple" from:"utc_now-5d" to:"utc_now" interval:"1d"){datetime value}}}'}).encode(),
+         parse=lambda b: {"text": json.dumps(_j(b))[:900]}),
     dict(name="gdelt_v2_first_file_head", group="news", method="HEAD",
          url="http://data.gdeltproject.org/gdeltv2/20150218230000.export.CSV.zip", parse=None),
     dict(name="gdelt_v1_daily_2013_head", group="news", method="HEAD",
