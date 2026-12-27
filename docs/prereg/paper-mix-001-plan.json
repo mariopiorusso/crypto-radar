@@ -1,0 +1,35 @@
+{
+  "id": "PAPER-MIX-001",
+  "written": "2026-12-27",
+  "what": "Forward paper test of fixed mixes. Simulated money only: no orders, no accounts, no keys.",
+  "start_session": "2026-12-31",
+  "first_check_friday": "2027-01-01",
+  "check_every_days": 28,
+  "start_eur": 10000,
+  "start_eur_note": "Made-up round amount, not anyone's real savings.",
+  "cost_per_side": 0.0015,
+  "cash_interest": 0.02,
+  "dividend_withholding": 0.15,
+  "tax": {"fund": 0.35, "btc": 0.31, "interest": 0.33},
+  "tax_note": "Same rates as MIX-001. No allowances. Fund losses give no relief; BTC losses carry forward.",
+  "prices": {
+    "fund": "SPY close plus dividends after withholding, in EUR (stand-in for a European accumulating S&P 500 fund)",
+    "btc": "IBIT close in EUR (stand-in for bitcoin; its yearly fee is therefore included)",
+    "fx": "daily EUR per USD, last known rate at most 5 days old"
+  },
+  "fund_symbol": "SPY",
+  "btc_symbol": "IBIT",
+  "portfolios": {
+    "mix_30_10_60": {"label": "30% fund, 10% bitcoin, 60% cash", "fund": 0.30, "btc": 0.10, "fund_band": [0.20, 0.40], "btc_band": [0.05, 0.15]},
+    "mix_0_15_85": {"label": "15% bitcoin, 85% cash", "fund": 0.0, "btc": 0.15, "fund_band": null, "btc_band": [0.10, 0.20]},
+    "fund_only": {"label": "S&P 500 fund only", "fund": 1.0, "btc": 0.0, "fund_band": null, "btc_band": null},
+    "cash_only": {"label": "Cash only", "fund": 0.0, "btc": 0.0, "fund_band": null, "btc_band": null}
+  },
+  "rule": "At the last close on or before each check Friday, compare shares with the bands. If any is outside, trade everything back to target at the next session's close.",
+  "review": {
+    "date": "2027-07-02",
+    "process_pass": "Every expected session is priced, no recorded price was changed, and replaying the recorded prices gives the same ledger.",
+    "returns": "Descriptive only. Six months cannot show that one mix is better, and no such claim will be made.",
+    "alarm": "Report it if the 30/10/60 mix is 30% or more below its highest daily value."
+  }
+}
