@@ -47,7 +47,7 @@ def fetch(plan: dict) -> None:
 
 
 def load_prices(path) -> dict:
-    rows = json.loads(open(path, encoding="utf-8").read())["data"]
+    rows = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))["data"]
     return {dt.date.fromisoformat(r["time"][:10]): float(r["PriceUSD"]) for r in rows
             if r.get("PriceUSD") not in (None, "")}
 
