@@ -1,7 +1,7 @@
 import datetime as dt
 import unittest
 
-from research.stocks_dip import core
+from research.stocks_dip import core, run
 
 CAL = [d for d in (dt.date(2024, 1, 1) + dt.timedelta(days=i) for i in range(200)) if d.weekday() < 5]
 
@@ -90,6 +90,18 @@ class Stk001(unittest.TestCase):
         self.assertAlmostEqual(core.after_tax([-0.1, 0.1 / 0.9], days, 0.31, True), 1.0)
         self.assertAlmostEqual(core.max_drawdown([0.1, -0.5, 0.2]), 0.5)
         self.assertEqual(len(core.drop_best(list(range(200)))), 198)
+
+
+    def test_verdict_needs_interval_above_zero(self):
+        r = {"trades": 150, "excess": 0.05, "excess_ci95": (0.01, 0.1), "excess_half1": 0.1, "excess_half2": 0.1,
+             "excess_stress": 0.04, "excess_without_best": 0.03,
+             "sleeve": {"sharpe": 1, "mix_sharpe": 0.5, "drawdown": 0.1, "spy_drawdown": 0.2}}
+        self.assertEqual(run.verdict(r, 0.01)[0], "PASS")
+        self.assertEqual(run.verdict({**r, "excess_ci95": (-0.01, 0.1)}, 0.01)[0], "FAIL")
+        self.assertEqual(run.verdict({**r, "trades": 99}, 0.01)[0], "INCONCLUSIVE")
+
+    def test_plan_is_unchanged(self):
+        self.assertEqual(len(run.check_plan()), 64)
 
 
 if __name__ == "__main__":

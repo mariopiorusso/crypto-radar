@@ -197,7 +197,8 @@ def verdict(r, holm_p):
     if r["trades"] < 100:
         return "INCONCLUSIVE", {}
     s = r["sleeve"]
-    c = {"a": r["excess"] > 0 and holm_p < 0.05, "b": r["excess_half1"] > 0 and r["excess_half2"] > 0,
+    c = {"a": r["excess"] > 0 and holm_p < 0.05 and r["excess_ci95"][0] > 0,  # interval: amendment 1
+         "b": r["excess_half1"] > 0 and r["excess_half2"] > 0,
          "c": r["excess_stress"] > 0, "d": r["excess_without_best"] > 0,
          "e": s["sharpe"] > s["mix_sharpe"] and s["drawdown"] <= s["spy_drawdown"]}
     return ("PASS" if all(c.values()) else "FAIL"), c
