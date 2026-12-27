@@ -1,0 +1,66 @@
+{
+ "id": "PR-STK001-v1",
+ "task": "STK-001 Stocks: buy sharp falls that company insiders buy",
+ "created_utc": "2026-12-27",
+ "kind": "Offline historical simulation. No trading, keys, capital or spending. Not investment advice.",
+ "question": "After a one-day fall of 15% or more in a US company, does buying once insiders have bought too beat holding an S&P 500 index fund over the same days, after costs?",
+ "written_before": "Written and committed before any return after a fall was computed. Event counts, data coverage and the split check were seen first; no post-fall return was.",
+ "data": {
+  "prices": "DoltHub post-no-preference/stocks ohlcv, split and dividend tables (raw prices). A Hugging Face copy (siddharthmb/stocks-ohlcv, to 2026-01-28) with identical sampled rows stands in only if the full export cannot be completed.",
+  "corporate_action_check": "defeatbeta/yahoo-finance-data US stock_prices (split-adjusted, surviving tickers) used only to correct single-day jumps, never as the price source.",
+  "insiders": "XOOMAR/sec-form-4-insider-transactions (SEC Form 4, filings from 2020-01)",
+  "filings": "ZipLime/sec-8k-events items table (SEC 8-K with acceptance time to the second)",
+  "licence_note": "DoltHub states no licence for the price tables. Raw prices are not redistributed in this repository."
+ },
+ "coverage_known_before": "382 of 384 large US delistings in 2021-2025 are covered. 206 of 228 companies that filed for bankruptcy (2020-2025 without 2024) have earlier prices; the never-covered names listed are mostly over-the-counter stocks. About 2-3% of Form 4 issuers priced at $5 or more are missing each year, in the sample viewed mainly SPAC units, preferred shares, funds and dual-class tickers.",
+ "definitions": {
+  "daily_return": "close/previous close times the split factor of the day. If the Yahoo-based series has the same two days and implies a factor more than 5% away from the one used, while at least 6 of the 10 neighbouring days agree within 1%, its factor is used (spin-offs and missed splits).",
+  "event": "daily_return <= -0.15 on day D; previous close >= $5; mean close*volume over the previous 20 rows >= $5 million; at most 5 calendar days since the previous row; ticker maps to one Form 4 issuer active within 400 days; no dividend of 10% or more of the price on D; no event for the same ticker in the previous 60 calendar days.",
+  "insider_buy": "Form 4 of the same issuer, code P, transaction date >= D, value >= $10,000 and <= $1 billion, price within 50%..150% of a close between D and the filing, filer title showing an officer or director (a filer who is only a 10% owner does not count), filed D..D+30 calendar days. The first such filing date is F.",
+  "cause": "8-K items accepted from 00:00 New York time on the trading day before D until 16:00 on the first trading day after D. 'earnings' if item 2.02 is among them, 'other filing' if any other, 'no filing' if none.",
+  "entry": "Rules with insiders: close of the first trading day after F. Rule without insiders: close of the first trading day after D. If the 16:00 cut-off or F is later than the entry day's close, the event is not traded. No new entry in a ticker already held.",
+  "exit": "close 60 trading days (SPY calendar) after entry. If the ticker has no price that day, the next one within 5 trading days.",
+  "delisting": "If prices stop before the exit: -100% if an 8-K item 1.03 was filed from 90 days before to 60 days after the last price and the last close is below half the entry price, or if the last close is under $1; 0% if an 8-K with item 2.01, 3.01 or 5.01 falls within 15 days of the last price and the last close is at least half the entry price (treated as a takeover; proceeds held as cash to the exit day); otherwise -30% on the last close.",
+  "trade_return": "total return with cash dividends, minus the round-trip cost",
+  "excess": "trade_return minus SPY total return over the same entry and exit days (SPY charged no cost)"
+ },
+ "rules": {
+  "S1": "any event with an insider buy",
+  "S2": "'no filing' event with an insider buy",
+  "S3": "'earnings' event with an insider buy",
+  "S4": "'no filing' event, no insider condition"
+ },
+ "windows": {
+  "development": "D in 2020-01-01..2022-12-31, code check only",
+  "test": "D in 2023-01-01 up to the last D whose exit is inside the data; decides the verdict; run once"
+ },
+ "costs": {
+  "round_trip": 0.005,
+  "stress": 0.01,
+  "tax_parameter": 0.31
+ },
+ "statistics": "Excess averaged over trades. Circular block bootstrap over entry months, blocks of 3 months, 10,000 resamples, seed 1, one-sided p from the centred distribution, 95% percentile interval. Holm over S1-S4.",
+ "pass_criteria": [
+  "(a) mean excess at 0.5% cost > 0 with Holm p < 0.05",
+  "(b) mean excess > 0 in both halves of the test window, split at its middle day",
+  "(c) mean excess > 0 at 1.0% cost",
+  "(d) mean excess still > 0 after dropping the best 1% of trades (at least one)",
+  "(e) equal-weight sleeve (5% a trade, at most 20 at once, idle money in cash at 0%) has a higher Sharpe than a daily-rebalanced SPY/cash mix with the same average exposure, and no deeper drawdown than SPY",
+  "(f) at least 100 test trades, otherwise INCONCLUSIVE, never PASS"
+ ],
+ "reported_not_deciding": [
+  "holding 20 and 120 trading days",
+  "excess over IWM (smaller companies)",
+  "falls without an insider buy, entered 6 trading days after D",
+  "S1 without February to April 2020 in development",
+  "after-tax sleeve at the flat 31% parameter against SPY sold at the end",
+  "share of trades hit by the delisting rule"
+ ],
+ "multiple_testing_count": "Adds 4 rules to the project count.",
+ "known_limits": [
+  "News articles are not used. 'No filing' is not the same as 'no news'.",
+  "Form 4 data has filing dates without times, so entry waits for the next trading day.",
+  "SPY is a large-company benchmark; the traded companies are smaller, which IWM shows.",
+  "Pages of the price source could be revised later; checksums of the inputs are recorded."
+ ]
+}
