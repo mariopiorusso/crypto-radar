@@ -1,0 +1,79 @@
+{
+  "id": "PR-DEV039-v1",
+  "task": "DEV-039",
+  "created_utc": "2026-12-27",
+  "kind": "DESCRIPTIVE stress test. No rule is judged PASS/FAIL, no weight is recommended, no signal or timing rule is tested, nothing here is a trade instruction.",
+  "question": "How likely is a small BTC or 70/30 BTC/ETH share to lose more than 20%, 30% or 40% over 5 years in resampled markets (and in the harsher 2011-2026 BTC history), and how do rebalancing frequency, a flat 31% tax parameter and interest on cash change real-history results?",
+  "written_before": "any return, drawdown or bootstrap figure of this task was computed. Before writing this file only the input checksums were checked and the column header of the bill CSVs was looked at. Earlier public figures in docs/ (DEV-037, DEV-038) are known.",
+
+  "data": {
+    "binance": "data.binance.vision spot monthly 1d klines BTCUSDT and ETHUSDT 2017-08..2026-11 (the DEV-038 inputs), copied read-only into gitignored data/dev039/raw/binance/; each zip must match bytes and SHA-256 in docs/dev-024-file-checksums.csv",
+    "coinmetrics": "Coin Metrics community PriceUSD for BTC (the DEV-037 input file), copied to data/dev039/raw/coinmetrics_api_priceusd.json; SHA-256 must equal b853d6b0b574fce22d31ce43ab47f45e4b1f958dee6285c4671dff58cdfb5aa9 (docs/dev-037-exposure.json)",
+    "bills": "US Treasury Daily Treasury Bill Rates CSV, column '13 WEEKS COUPON EQUIVALENT' (the DEV-035 3-month bill series). 2019-2026 files must match docs/dev-035-data-manifest.json; 2017 and 2018 fetched from the same keyless URL pattern for this task (needed for the 2017-12-31 entry) and must match the hashes below",
+    "bill_extra_files_sha256": {
+      "daily_treasury_bill_rates_2017.csv": "acebac7efd6ae1641dd266d69cd95d7c0df5907b5e03964fd8dddd5d18a17c7f",
+      "daily_treasury_bill_rates_2018.csv": "6f037e225a3f296613f620404667971df9f202743e70540d9ffbf5c7d30a3a51"
+    },
+    "integrity": "the runner refuses to compute if the plan bytes differ from docs/prereg/dev-039-plan.sha256 or any input file fails its checksum",
+    "missing_day_rule": "carry the last available close forward, never interpolate (as DEV-038)"
+  },
+
+  "stress_bootstrap": {
+    "weekly_returns": "simple returns between consecutive Sunday daily closes (Sunday close = Monday 00:00 UTC price)",
+    "history_joint": {"source": "binance BTCUSDT and ETHUSDT", "first_sunday": "2017-12-31", "last_sunday": "2026-11-29", "mixes": ["BTC_only", "BTC70_ETH30"]},
+    "history_harsh": {"source": "coinmetrics BTC PriceUSD", "first_sunday": "2011-01-02", "last_sunday": "2026-11-29", "mixes": ["BTC_only"]},
+    "method": "moving block bootstrap, non-circular: block start drawn uniformly from 0..N-8 of the weekly return index (N = number of weekly returns), blocks of 8 consecutive weeks concatenated until 260 weeks, last block truncated. In the joint history BTC and ETH use the same block start (same calendar weeks), keeping their co-movement.",
+    "block_weeks": 8,
+    "paths": 5000,
+    "path_weeks": 260,
+    "seed": {"history_joint": 39, "history_harsh": 3939},
+    "rng": "Python random.Random(seed).randrange; one fresh generator per history; every share and mix of a history uses the same paths (common random numbers)",
+    "crypto_shares": [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40],
+    "mix_weights": {"BTC_only": {"BTC": 1.0}, "BTC70_ETH30": {"BTC": 0.7, "ETH": 0.3}},
+    "portfolio": "start NAV 1.0; buy target weights (crypto share x mix weight, rest cash at 0%) paying 0.15% per side; every 4 weeks (after weeks 4, 8, ...) trade back to the targets paying 0.15% per side on traded notional; no tax and no cash interest inside the bootstrap (pre-tax drawdown, as DEV-038 path metrics)",
+    "drawdown": "max over weeks of 1 - NAV_t / max(1.0, max_{s<=t} NAV_s) on the weekly NAV path (including week 0 after the entry cost)",
+    "metrics": "for each history, mix and share: share of paths with drawdown > 0.20, > 0.30, > 0.40 (strictly greater); median drawdown; 95th percentile drawdown (nearest rank: sorted ascending depths, element ceil(0.95*paths)-1); mean final NAV for information",
+    "largest_share_rule": "for each history and mix: the largest share in the grid whose chance of drawdown > 0.30 is <= 0.05; 'NONE' if no share qualifies; if 0.40 qualifies it is reported as 'at least 0.40 (grid max)'",
+    "weekly_caveat": "weekly closes hide falls inside the week; the real-history section reports, for the same portfolios, the daily-close drawdown next to the Sunday-close drawdown to show the size of that gap on the observed path",
+    "block_caveat": "8-week blocks keep short-term clustering but cut long bear markets (about one year) into pieces, so the bootstrap can understate long, slow declines; it also cannot produce a market worse than the worst 8-week stretches in the sample"
+  },
+
+  "real_history": {
+    "window": {"start": "2018-01-01", "end": "2026-11-30", "entry_day": "2017-12-31", "note": "same as DEV-038 full_2018_2026; entry at the 2017-12-31 close, final sale at the 2026-11-30 close"},
+    "prices": "binance BTCUSDT, ETHUSDT daily closes",
+    "shares": [0.10, 0.20, 0.30],
+    "mixes": ["BTC_only", "BTC70_ETH30"],
+    "cost_per_side": 0.0015,
+    "rules": {
+      "none": "buy and hold, reference only",
+      "monthly": "at the close of the last calendar day of each month trade back to targets (DEV-038 table B rule)",
+      "quarterly": "at the Sunday close before the first Monday of Jan, Apr, Jul, Oct trade back to targets (DEV-038 P2-Q rule)",
+      "yearly": "at the close of 31 December trade back to targets (skipped on the entry day 2017-12-31)",
+      "drift_quarter": "at every daily close, if total crypto value / NAV is below 0.75 x share or above 1.25 x share, trade back to all targets (for 70/30 the BTC/ETH split is restored too, but only the total crypto share is checked)"
+    },
+    "no_lookahead": "every check on day D uses only closes up to and including D; targets are constants",
+    "tax": {
+      "name": "flat 31% tax parameter",
+      "rate_parameter": 0.31,
+      "realised_gains": "engine research/allocation/core.py case b unchanged: on each trade date realised gains and losses net (average cost basis, costs included); a net loss is carried forward; a net gain first uses the carried loss, the rest is taxed at the rate and paid from cash that day; the final sale is a taxed sale; unused carried loss expires at the window end",
+      "cash_interest": "interest is taxed at the same rate on the day it is credited; crypto losses do not offset interest (conservative modelling choice)",
+      "before_tax": "every figure is also reported with no tax (case a)"
+    },
+    "cash": {
+      "cases": {"zero": "cash earns 0%", "bill": "cash balance at each close earns, for that day, (latest 13-week coupon-equivalent bill rate published strictly before that day) / 100 / 365"},
+      "applied_to": "every rule, share and mix above, with and without tax",
+      "attribution": "total gain = final NAV - 1 = cash part + crypto part, where cash part = sum of interest credited after its tax, and crypto part = total gain - cash part (crypto price moves net of trading costs and of realised-gain tax)"
+    },
+    "metrics": "final NAV and CAGR before and after tax; max drawdown on daily closes and on Sunday closes (no-tax path); highest crypto share reached on any daily close (no-tax path); rebalance trade dates per year (excluding entry and final sale); turnover per year; tax paid; cost paid; cash part and crypto part of the gain"
+  },
+
+  "limits": {
+    "drawdown_thresholds": [0.20, 0.30, 0.40],
+    "owner_limit_reference": 0.30,
+    "chance_reference": 0.05,
+    "caveat_required": "Simulated history only, not a forecast. Resampled paths reuse observed weeks, so they cannot contain a crash worse than the worst 8-week stretches in the sample. Weekly data hides falls inside the week. ETH has a short history (from 2017-08). 2011-2016 BTC prices come from thin exchanges. The 31% figure is only a flat tax parameter. No weight is recommended."
+  },
+
+  "outputs": ["docs/benchmarks/dev-039-stress.json", "docs/benchmarks/dev-039-stress.md"],
+  "change_log": []
+}
