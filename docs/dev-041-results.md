@@ -39,7 +39,7 @@ differs. There is no lookahead: every rule depends only on the calendar, which i
 
 - **S1 turn of the year:** BTC from the 31 December close to the 31 January close, minus the average of all
   overlapping 31-day returns of the same window.
-- **S2 US tax deadline:** BTC over the 14 days after 15 April minus the 14 days before (closes of 1, 15 and 29 April).
+- **S2 15 April tax deadline:** BTC over the 14 days after 15 April minus the 14 days before (closes of 1, 15 and 29 April).
   The date is fixed at 15 April every year, including 2020 and 2021 when the actual deadline moved.
 - **S3 weekday:** one joint test that all seven weekday means of the daily log return (UTC day) are equal.
 - **S4 month:** one joint test that all twelve month means are equal.
@@ -187,10 +187,25 @@ What this shows:
 
 ## 7. Information only: ETH and the equal-weight top-50 basket (2018-01..2026-11)
 
-INFO_TABLE
+| Asset | S1 mean excess (p) | S2 after−before (p) | S3 joint p (best day) | S4 joint p (best month) | S1 rule−mix | S2 rule−mix | S3 rule−mix | S4 rule−mix |
+|---|---|---|---|---|---|---|---|---|
+| ETH | +10.8% (0.250, n=9) | -1.0% (0.863, n=9) | 0.0557 (Sat) | 0.3256 (Apr) | -464% | +13% | -91% | -41% |
+| top-50 basket | +11.6% (0.261, n=9) | +2.0% (0.781, n=9) | 0.0258 (Fri) | 0.7064 (Jan) | -40% | -7% | -104% | -16% |
 
 These runs have no verdict and are not counted in Holm or the running total. The "rule−mix" columns apply the BTC
-discovery rules unchanged, from 2019-01-01, against an equal-exposure mix of the same asset (before tax). INFO_TEXT
+discovery rules unchanged, from 2019-01-01, against an equal-exposure mix of the same asset (before tax). Figures are differences in total return, in points.
+
+- **The BTC Monday rule does not carry over.** On ETH, Monday was only +6.8 bp a day against +2.5 for all days, and
+  the rule ended at +8% against +99% for its mix. In the basket, Monday was below average (−19.4 against −7.0 bp), and
+  the rule lost 74% against +30% for its mix.
+- **The best weekday differs by asset:** Saturday for ETH, Friday for the basket, Monday or Wednesday for BTC. The
+  basket's joint weekday p (0.026) is below 0.05 before any correction.
+- **One shared feature:** Thursday was the weakest day for all three assets in these years (BTC −37.7, ETH −49.6,
+  basket −61.2 bp a day). The three series are highly correlated, so this is not three independent confirmations.
+  It was not pre-registered as a rule and is reported only as a description.
+- **No asset shows a month or a tax-deadline effect** (S2 p 0.78 to 0.86, S4 p 0.33 to 0.71). S1 was positive for
+  ETH and the basket (+11%), but not significant with 9 cases.
+- The basket held 43 coins on average: fewer than 50 qualified in 2018.
 
 **Other tax calendars are untested:** other fiscal-year ends, other filing deadlines and other turn-of-year windows
 were not examined. Holiday and month-end turn effects, halving or other event calendars, and intraday hour-of-day
@@ -214,7 +229,7 @@ tests, one or two raw p < 0.05 are expected from chance alone.
 - **Fixed date for S2.** S2 uses 15 April every year. In 2020 and 2021 the actual deadline moved to July and May, so
   those years test the date, not the deadline.
 - **UTC weekdays.** Weekdays are UTC days of the Coin Metrics 00:00 UTC reference price. Other cut-off times (for
-  example a US close) could rank the days differently. That was not tested.
+  example an equity-market close) could rank the days differently. That was not tested.
 - **Cost model.** 0.3% round trip, cash earns 0%. Funding, slippage beyond the round-trip cost and spreads in thin
   hours are not modelled.
 - **Tax model.** The flat 31% tax parameter is a simplified model: average cost, losses carried forward without limit
