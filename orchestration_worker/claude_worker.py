@@ -455,6 +455,10 @@ def build_prompt(task, spec, acceptance, branch, clarifications=()):
         "- If the owner must confirm, accept or decide anything (e.g. a gate in the notes is unmet, or the deliverable",
         "  changes scope), ask with NEEDS_CLARIFICATION before building it. If the question only arises at the end,",
         "  list it in owner_questions: the PR then waits for the owner. Never leave such a question only in prose.",
+        "- owner_questions stops every other task until the owner answers, so use it only if the answer could change this",
+        "  deliverable or whether it may be merged. A preference that only shapes later work (e.g. which risk level to",
+        "  plan for) goes in owner_followups: state the assumption you used, and the queue carries on. Do not repeat it",
+        "  as a request to the owner in the PR text or the next steps.",
         "- If the task cannot apply (e.g. its precondition failed) and you deliver only a closing note, set",
         "  resolution to NOT_APPLICABLE: tasks that depend on this one will then wait for the owner.",
         "",
@@ -463,6 +467,7 @@ def build_prompt(task, spec, acceptance, branch, clarifications=()):
         ' "summary": "<=600 chars: what changed, tests run and results, limitations",',
         ' "pr_title": "short PR title", "pr_body": "markdown PR description",',
         ' "resolution": "DELIVERED" | "NOT_APPLICABLE", "owner_questions": ["only what the owner must answer"],',
+        ' "owner_followups": ["at most 3 later choices, each with the assumption used; these do not hold the PR"],',
         ' "question": "only for NEEDS_CLARIFICATION", "context": "", "options": "", "recommendation": "",',
         ' "error": "only for FAILED"}',
     ]
@@ -496,6 +501,17 @@ def owner_questions(result):
     if isinstance(questions, str):
         questions = [questions]
     return [text(q).strip() for q in questions if text(q).strip()]
+
+
+MAX_FOLLOWUPS = 3
+FOLLOWUP_FIELD = "owner_followup="
+
+
+def owner_followups(result):
+    """Choices for the owner that do not hold the PR. Kept short and free of the field separators, so the
+    same text goes to the PR and the workbook."""
+    followups = owner_questions({"owner_questions": result.get("owner_followups")})[:MAX_FOLLOWUPS]
+    return [re.sub(r"[|;\s]+", " ", q)[:200].strip() for q in followups]
 
 
 DEFAULT_ALLOWED_TOOLS = ("Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,Bash(python *),Bash(py *),Bash(pytest *),"
@@ -685,9 +701,11 @@ def work(book, task_id, attempt, clarification_ids=()):
         if not remote or remote[0] != head:
             raise RuntimeError("Remote branch does not match local head")
         title = text(result.get("pr_title")) or text(task["title"])
-        questions = owner_questions(result)
+        questions, followups = owner_questions(result), owner_followups(result)
         body = (text(result.get("pr_body")) or text(result.get("summary"))) + \
             ("\n\n## Questions for the owner\n" + "\n".join("- " + q for q in questions) if questions else "") + \
+            ("\n\n## Later choices for the owner (not blocking)\n" + "\n".join("- " + q for q in followups)
+             if followups else "") + \
             "\n\nWorkbook task: `" + task_id + "` (attempt " + str(attempt) + "). Do not merge without MERGE_READY approval."
         pr_url = open_pull_request(branch, base, task_id + ": " + title, body)
     except Exception as exc:
@@ -699,6 +717,8 @@ def work(book, task_id, attempt, clarification_ids=()):
         summary += " | resolution=NOT_APPLICABLE"
     if questions:  # the orchestrator leaves the PR to the owner instead of reviewing it
         summary += " | owner_question=" + "; ".join(questions).replace("|", "/")[:600]
+    if followups:  # recorded for the owner; the review and the queue carry on
+        summary += " | " + FOLLOWUP_FIELD + "; ".join(followups)
     publish_in_review(book, task_id, pr_url, head, summary, clarification_ids)
     return {"action": "in_review", "task_id": task_id, "pr_url": pr_url, "commit_sha": head}
 

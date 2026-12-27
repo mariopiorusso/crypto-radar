@@ -534,6 +534,10 @@ A Claude usage limit is not a task failure: the task goes BLOCKED ("Transient"),
 promoted, and `claude_orchestrator.py` re-queues it after the reset time named in the message (or
 60 minutes) with `max_attempts` raised by one, up to 8. A review stopped by the limit is retried.
 
+A question the owner must answer before merge (`owner_questions`) leaves the PR IN_REVIEW and stops the
+queue. A choice that only shapes later work (`owner_followups`, with the assumption used) is recorded in the
+PR and in `result_summary` as `owner_followup=`, and the review and the queue carry on.
+
 Every save first checks the workbook's content md5 (Drive's `version` also moves on Drive's own
 post-upload updates, so it isn't used); a stale write is dropped, never retried.
 

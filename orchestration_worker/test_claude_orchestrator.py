@@ -191,6 +191,34 @@ class WriteTests(unittest.TestCase):
             self.assertTrue(after["last_error"].startswith("Needs owner review: Worker asked the owner"))
             self.assertEqual(co.decide(book.fetch(), NOW)[0], "none")
 
+    def test_owner_followup_is_reviewed_and_does_not_hold_the_queue(self):
+        choice = "Please confirm the 5% chance used here"
+        row = in_review(result_summary="x | branch=b | owner_followup=" + choice)
+        body = "Adds a study.\n\n## Later choices for the owner (not blocking)\n- " + choice
+        book = FakeBook(workbook_bytes([row]))
+        prompts = []
+
+        def run(prompt, head):
+            prompts.append(prompt)
+            return reviewer(APPROVE)(prompt, head)
+
+        co.review(book, book.fetch(), "A", reviewer=run, details=details(body=body))
+        after = book.fetch().task("A")
+        self.assertEqual(after["status"], "MERGE_READY")
+        self.assertIn(choice, after["result_summary"])  # still there for the owner to read
+        self.assertIn("recorded by the worker: " + choice, prompts[0])
+
+    def test_owner_followup_does_not_hide_a_real_question(self):
+        choice = "Which risk level?"
+        for summary, body in (
+                ("x | owner_question=Accept the gap? | owner_followup=" + choice, "Adds a study."),
+                ("x | owner_followup=" + choice, choice + " Owner: please confirm the scope change."),
+                ("Gate unmet, needs owner approval. | owner_followup=" + choice, "Adds a study.")):
+            book = FakeBook(workbook_bytes([in_review(result_summary=summary)]))
+            ran = []
+            co.review(book, book.fetch(), "A", reviewer=lambda p, h: ran.append(1), details=details(body=body))
+            self.assertEqual((book.fetch().task("A")["status"], ran), ("IN_REVIEW", []), summary)
+
     def test_plain_research_text_is_not_an_owner_question(self):
         body = "Results confirm this finding. Real capital stays the owner's decision. Strongest output: OWNER_REVIEW."
         book = FakeBook(workbook_bytes([in_review()]))
