@@ -6,7 +6,9 @@ Plan: `docs/prereg/dev-043-plan.json` (PR-DEV043-v1), SHA-256
 `1b8e8509f26ebaf4008cf87eeb94152e9d6f8e8c9825d393f46d1067dd0faec5`, committed in `6801441` before any source was requested.
 Probe code: `scripts/dev043_probe_sources.py` (one request per source, User-Agent `research-client/1.0`, no key).
 Dated per-request evidence (HTTP status, bytes, SHA-256, parsed facts): `docs/dev-043-access-log.json`; raw replies in
-gitignored `data/dev043/raw/`. Total transfer about 46 MB over two full runs and three small follow-ups (cap 100 MB).
+gitignored `data/dev043/raw/`. Logged transfer: **15,645,262 bytes (15.6 MB)** in the committed access log. Earlier
+runs were not logged, so the true total across all runs is not known. An earlier, unlogged "about 46 MB" figure is
+withdrawn. See §7, deviations from plan PR-DEV043-v1.
 
 ## 0. Answer
 
@@ -63,7 +65,7 @@ Start dates come from the reply unless marked **(UNVERIFIED)**. "Revised?" says 
 |---|---|---|---|---|---|---|---|---|
 | Coin Metrics community flows `FlowInExNtv` (`cm_flow_catalog`, `cm_community_flow_doge`) | Yes | CC BY-NC 4.0 | BTC from 2011-04-24 (DEV-032) | 1 day | **btc, eth only** (catalog); doge/xrp/ltc: 400 "not supported" | **Yes**: labels revised (DEV-032/042) | ~2.5 MB per coin CSV | **U** beyond BTC/ETH. Already tested: DEV-032 and DEV-042 FAIL |
 | Coin Metrics GitHub CSVs (`cm_github_*`) | Yes, 206 | CC BY-NC 4.0 | ltc 2011-10-07, doge 2013-12-08, xrp 2013-01-01 | Repo **stale**: last row 2026-05-24 | 1,000+ CSV files | Yes | 2–3 MB per coin | **U** for flows: ltc/doge/xrp have no flow or balance-band columns (24–27 columns: price, supply, active addresses, tx counts) |
-| DefiLlama CEX holdings (`llama_binance_cex`, `llama_okx_cex`) | Yes, 200 | DefiLlama free API, open data (UNVERIFIED licence) | Binance: BTC and ETH chains 2022-11-12, Litecoin 2023-04-15, Bitcoin Cash 2026-10-20, Hyperliquid 2026-12-09. OKX: BTC 2022-11-11, Tron 2022-11-12 | Daily | Binance 46 chains, OKX 28 chains, per-token amounts | **Yes**: addresses added later, so earlier totals miss wallets | **> 12 MB per exchange per call** (reply cut at 12 MB in the first run) | **F.** Exchange-labelled holdings by token beyond BTC/ETH, but not point-in-time. See pick 3 |
+| DefiLlama CEX holdings (`llama_binance_cex`, `llama_okx_cex`) | Yes, 200 | DefiLlama free API, open data (UNVERIFIED licence) | Binance: BTC and ETH chains 2022-11-12, Litecoin 2023-04-15, Bitcoin Cash 2026-10-20, Hyperliquid 2026-12-09. OKX: BTC 2022-11-11, Tron 2022-11-12 | Daily | Binance 46 chains, OKX 28 chains, per-token amounts | **Yes**: addresses added later, so earlier totals miss wallets | Measured lower bound only: Binance **more than 6 MB** (reply cut at the 6 MB cap), OKX **more than 3 MB** (cut at the 3 MB cap). No Content-Length header was sent, so the full size is unknown | **F.** Exchange-labelled holdings by token beyond BTC/ETH, but not point-in-time. See pick 3 |
 | Santiment `exchange_inflow` (`santiment_exchange_inflow_xrp_window`, `santiment_restriction_text`) | Keyless free tier, 200 | Santiment terms (UNVERIFIED) | 330 daily points for XRP, 2026-01-01..2026-11-26 | **30 days** (allowed `to` = now − 30 d) | Many slugs | Unknown | <10 KB | **U** for timing. A 30-day lag cannot inform a decision |
 | Glassnode (`glassnode_nokey`) | **No**: 401 | Paid | — | — | — | — | — | **U** |
 | Dune API (`dune_nokey`) | **No**: 401 | Key | — | — | — | — | — | **U** |
@@ -133,8 +135,11 @@ Start dates come from the reply unless marked **(UNVERIFIED)**. "Revised?" says 
 
 ## 3. Picks (at most three; no signal or return computed)
 
-Edge sizes follow the plan's rule: MDE = 2.8 × sd / √n (two-sided α 0.05, power 0.8). The sd values are **assumptions**
-stated here. They were not estimated from any price data in this task.
+Picks 1 and 2 compare an event group with a non-event group. For them the edge uses the two-group formula
+MDE = 2.8 × sd × √(1/n1 + 1/n2) (two-sided α 0.05, power 0.8). The plan's one-sample formula, 2.8 × sd / √n, would
+understate the smallest detectable edge for a two-group comparison (deviation D5 in §7). Pick 3 is one paired spread
+series, so the one-sample formula applies there. The sd values are **assumptions** stated here. They were not
+estimated from any price data in this task.
 
 ### Pick 1: Federal Register crypto rules as a dated risk calendar (testable now)
 
@@ -143,8 +148,9 @@ stated here. They were not estimated from any price data in this task.
 - **Independent events:** at most **128** documents (2014–2026; 123 of them from 2020). Same-day and overlapping
   publications must be merged, so the independent count will be lower. The plan must count it before any return is
   seen. Assumed ≈ 90–128.
-- **Smallest detectable edge:** with an assumed sd of BTC 5-day returns of 8%, 2.8 × 8% / √128 = **2.0 pp** per event
-  (**2.4 pp** at 90 events).
+- **Smallest detectable edge:** assumed sd of BTC 5-day returns 8%. Assumed comparison group: the non-overlapping 5-day
+  windows from 2014-01-01 to 2026-12-27 (about 948) minus the event windows, so about 820. Then
+  2.8 × 8% × √(1/128 + 1/820) = **2.1 pp** per event (**2.5 pp** at 90 events vs about 858).
 - **Cost:** keyless, under 1 MB, one worker task. Prices are already in the repo's Coin Metrics series.
 - **Test date:** **2027-04-05**, after the DEV-026 (2027-02-15) and DEV-027 (2027-03-29) forward judgments. Assumption
   used: the research summary's "change direction" advice (§0) takes precedence, so no new history test runs before
@@ -157,8 +163,8 @@ stated here. They were not estimated from any price data in this task.
   365 days have a lower mean next-7-day BTC return than the other weeks.
 - **Independent events:** weekly, non-overlapping. The 365-day warm-up starts at the first DVOL day (2021-03-24),
   leaving about 2022-03..2026-12 ≈ **247 weeks**, of which ≈ **49** are in the top quintile.
-- **Smallest detectable edge:** assumed weekly BTC return sd of 10%, giving 2.8 × 10% / √49 = **4.0 pp per week**. This
-  is large: only a big effect could be detected.
+- **Smallest detectable edge:** assumed weekly BTC return sd 10%, 49 top-quintile weeks against 198 other weeks:
+  2.8 × 10% × √(1/49 + 1/198) = **4.5 pp per week**. This is large: only a big effect could be detected.
 - **Cost:** keyless, under 200 KB, one worker task.
 - **Test date:** **2027-04-05**, under the same assumption as pick 1.
 
@@ -170,12 +176,17 @@ stated here. They were not estimated from any price data in this task.
   correlated, so count ≈ **26** independent weeks.
 - **Smallest detectable edge:** assumed sd of the weekly long-minus-basket spread of 5%, giving 2.8 × 5% / √26 =
   **2.7 pp per week**.
-- **Cost:** free and keyless, but each call returns the exchange's full history: **more than 12 MB per exchange**
-  (measured). Five exchanges would be ≥ 60 MB transferred per day (~22 GB a year), or ~1 MB a day if only the latest
-  day per token is kept after parsing. Collecting needs a collector and a scheduled task. This task created neither.
-  **The owner would have to approve:** a daily scheduled job on the owner PC, about 60 MB a day of download, and the
-  exchange list. The collector would also record label changes between vintages, which measures how much history
-  gets revised.
+- **Cost:** free and keyless, but each call returns the exchange's full history. Measured: Binance **more than 6 MB**,
+  OKX **more than 3 MB**. Both replies were cut at the cap, so these are lower bounds, not sizes. With Binance at
+  ≥ 6 MB and four other exchanges at ≥ 3 MB each (assumed from OKX), five exchanges need **at least 18 MB of download
+  a day**, so **at least about 6.6 GB a year**. The true figure is higher by an unknown amount. Keeping only the latest
+  day per token after parsing would store about 1 MB a day (estimate). Collecting needs a collector and a scheduled
+  task. This task created neither.
+  **The owner would have to approve:** a daily scheduled job on the owner PC; the exchange list; and a daily download
+  cap. Because only a lower bound was measured, the approval would have to cover an unknown daily size. Assumption
+  used: a cap of 100 MB a day, with the first collector run measuring the full reply size and stopping if it is over
+  the cap. The collector would also record label changes between vintages, which measures how much history gets
+  revised.
 - **Test date:** 26 weeks after collection starts. If approved and started 2027-01-04, the test date is **2027-07-05**.
 - **Known weakness:** it extends a line that already failed for BTC and ETH (DEV-031, DEV-032, DEV-042). It ranks last.
 
@@ -203,3 +214,36 @@ stated here. They were not estimated from any price data in this task.
 - One request per source, on one day. Rate limits and terms can change. GDELT DOC and ECB could not be verified today.
 - "Not revised" claims for Deribit and GDELT files come from the nature of the data, not from comparing vintages.
 - The 550/128 Federal Register counts depend on the search terms in the probe. Other wording would change them.
+
+## 7. Deviations from plan PR-DEV043-v1
+
+The plan file `docs/prereg/dev-043-plan.json` is unchanged; its SHA-256 still matches the record. These are the ways
+the probe run departed from its rules.
+
+| # | Plan rule | What happened | Effect |
+|---|---|---|---|
+| D1 | `max_bytes_per_response` 3,000,000 | `llama_binance_cex` ran with a **6 MB** cap (`cap=6_000_000` in the script). Its reply was cut at 6,000,000 bytes (`truncated_at_cap: true` in the log) | One reply 3 MB over the plan's per-reply limit |
+| D2 | Same | `llama_emissions` was given an **8 MB** cap. It answered 402 with 713 bytes, so the higher cap was not used | No extra transfer, but the rule was set aside in the code |
+| D3 | Same | An earlier run, before the committed log, cut the DefiLlama Binance reply at **12 MB**. That run's status, bytes and time per probe were **not logged**: the script rewrites `docs/dev-043-access-log.json` on each run and keeps only the newest entry per probe | At least one reply four times the plan's limit. The 12 MB figure is not supported by any committed log and is no longer used as a measurement in this report |
+| D4 | `max_total_bytes` 60,000,000 | The script enforces 60 MB **per run** (`TOTAL_CAP` is reset in each `run()` call), not across runs. There were several runs: earlier unlogged full runs, the logged full run at 17:13 UTC, and follow-ups with `--only` from 17:14 to 17:17 UTC | The plan's cross-run limit was not enforced by code |
+| D5 | `detectable_edge_method`: one-sample MDE = 2.8 × sd / √n | Picks 1 and 2 use the two-group formula 2.8 × sd × √(1/n1 + 1/n2), as the review asked. The one-sample formula understates the edge a two-group test can detect. Pick 3 keeps the one-sample formula | Pick 1 moves from 2.0 to 2.1 pp, pick 2 from 4.0 to 4.5 pp. No return was computed |
+
+**Total transfer.** The committed log records **15,645,262 bytes (15.6 MB)** across 70 probe entries:
+
+| Minute (UTC, 2026-12-27) | Entries | Bytes | What |
+|---|---|---|---|
+| 17:13 | 47 | 15,515,681 | Full run (kept entries) |
+| 17:14 | 10 | 72,958 | Rest of the full run and follow-ups |
+| 17:15 | 10 | 27,020 | Follow-ups (`--only`) |
+| 17:16 | 1 | 8,503 | Follow-up (Polymarket v2 price history) |
+| 17:17 | 2 | 21,100 | Follow-ups (Santiment window and restriction text) |
+
+Status, bytes and elapsed time for every one of these entries are in `docs/dev-043-access-log.json`. Replies that
+were replaced by a later `--only` re-run, and every reply from the earlier full runs, were not logged. So the **true
+total across all runs is not known**. It is at least 15.6 MB. The earlier "about 46 MB" figure was an unlogged estimate
+and is withdrawn. Against the plan's 60 MB total: the logged part is within it, but the unlogged runs cannot be shown
+to be within it, so the plan's total limit **cannot be confirmed as met**. The same holds for the task's 100 MB cap.
+No new request was made in this revision, so the total did not grow.
+
+**Fix for later tasks (assumption, not applied here):** a probe script should append every response to the log
+rather than replace entries, and should keep the total cap in a file so it holds across runs.

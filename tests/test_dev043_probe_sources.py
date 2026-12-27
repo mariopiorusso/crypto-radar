@@ -91,6 +91,40 @@ class PlanAndReportTests(unittest.TestCase):
         for word in ("Hypothesis", "Independent events", "Smallest detectable edge", "Cost", "Test date"):
             self.assertEqual(text.count("**" + word), len(picks), word)
 
+    def _report(self):
+        path = os.path.join(ROOT, "docs", "dev-043-free-sources.md")
+        if not os.path.exists(path):
+            self.skipTest("report not written yet")
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+
+    def test_report_lists_deviations_and_logged_total(self):
+        text = self._report()
+        self.assertIn("## 7. Deviations from plan PR-DEV043-v1", text)
+        for item in ("6 MB", "8 MB", "12 MB", "per run", "60 MB"):
+            self.assertIn(item, text.split("## 7.")[1], item)
+        with open(os.path.join(ROOT, "docs", "dev-043-access-log.json"), encoding="utf-8") as f:
+            log = json.load(f)
+        self.assertEqual(log["total_bytes"], sum(p["bytes"] for p in log["probes"]))
+        self.assertIn(f"{log['total_bytes']:,}", text)
+        self.assertNotIn("more than 12 MB per exchange", text)
+
+    def test_two_group_mde_values_in_report(self):
+        text = self._report()
+        mde = lambda sd, n1, n2: 2.8 * sd * (1 / n1 + 1 / n2) ** 0.5
+        self.assertEqual(f"{mde(8, 128, 820):.1f}", "2.1")
+        self.assertEqual(f"{mde(10, 49, 198):.1f}", "4.5")
+        self.assertIn("**2.1 pp**", text)
+        self.assertIn("**4.5 pp per week**", text)
+
+    def test_logged_defillama_replies_are_lower_bounds(self):
+        with open(os.path.join(ROOT, "docs", "dev-043-access-log.json"), encoding="utf-8") as f:
+            P = {p["name"]: p for p in json.load(f)["probes"]}
+        self.assertTrue(P["llama_binance_cex"]["truncated_at_cap"])
+        self.assertEqual(P["llama_binance_cex"]["bytes"], 6_000_000)
+        self.assertTrue(P["llama_okx_cex"]["truncated_at_cap"])
+        self.assertEqual(P["llama_okx_cex"]["bytes"], 3_000_000)
+
 
 if __name__ == "__main__":
     unittest.main()
