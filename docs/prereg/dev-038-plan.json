@@ -1,0 +1,84 @@
+{
+  "id": "PR-DEV038-v1",
+  "task": "DEV-038",
+  "created_utc": "2026-12-27",
+  "kind": "DESCRIPTIVE allocation table (DEV-025 FU-1 and FU-2). Not a strategy test: no rule is judged PASS/FAIL, no weight is recommended, nothing here is a trade instruction.",
+  "question": "How did BTC alone compare with passive BTC/ETH mixes (with and without cash) on drawdown, return after cost, and return under three tax cases, so the owner can relate a drawdown limit to a crypto share and a BTC/ETH split?",
+  "written_before": "any return, drawdown, volatility or mix figure of this task was computed. Before writing this file only the DEV-024 checksum match of the input files was checked (224 files OK). Earlier public figures already in docs/ (DEV-024 BTC_BH, DEV-025 memo, DEV-037 BTC/cash table) are known.",
+  "source_definitions": "docs/benchmarks/passive-default-v1.json (read-only; not edited). Every definition below is copied from it unchanged unless the field 'interpretation' says how an unspecified detail is resolved.",
+
+  "data": {
+    "files": "data.binance.vision spot monthly 1d klines BTCUSDT and ETHUSDT 2017-08..2026-11 (112 + 112 zips), copied read-only from the DEV-024 worker workspace into gitignored data/dev038/raw/",
+    "integrity": "every zip must match bytes and SHA-256 in docs/dev-024-file-checksums.csv (matches_published=True); the runner refuses otherwise",
+    "price_field": "close (column 5) of the daily candle; timestamps in microseconds (2025+) are converted",
+    "valuation_time": "the close of day D is the price for any decision or trade dated D+1 00:00 UTC (passive-default-v1)",
+    "quote_currency": "USDT = 1 USD",
+    "missing_day_rule": "carry the last available close forward, never interpolate, report the number of carried days per symbol and window"
+  },
+
+  "windows": {
+    "in_sample_2018_2021": {"start": "2018-01-01", "end": "2021-12-31"},
+    "test_2022_2026": {"start": "2022-01-03", "end": "2026-11-30"},
+    "full_2018_2026": {"start": "2018-01-01", "end": "2026-11-30"},
+    "interpretation": "entry trade at the close of the day before 'start' (start_rule: prior day's close); daily NAV marked at every close from that entry day to the close of 'end'; final sale at the close of 'end'. Days from entry close to end close are the CAGR span."
+  },
+
+  "cost_model": {"total_cost_per_side": 0.0015, "applied_to": "absolute traded notional of every buy and every sell, including the initial purchase and the final sale, paid from the trade (buys: notional + cost from cash; sells: notional - cost to cash)"},
+
+  "tax": {
+    "rate_parameter": 0.26,
+    "rate_note": "PLACEHOLDER (passive-default-v1 flat_rate_placeholder). Not a statement about any country's law. The runner takes --tax-rate so the owner's rate can be applied later without editing code.",
+    "cost_basis": "average cost per asset; buy cost added to basis; sell cost deducted from proceeds",
+    "a_no_tax": "no tax at any time",
+    "b_taxed_on_each_sale": "on each trade date, realized gain = sum over assets sold of (proceeds after cost - average basis of units sold); gains and losses on the same date net; a net loss is added to a carry-forward pool; a net gain first uses the pool, the rest is taxed at the rate, paid from cash that day. Unused pool at the window end expires. BTC<->ETH rebalance swaps are a sale of the asset given up.",
+    "c_deferred_to_final_sale": "tax = rate * max(0, NAV after final sale and costs - 1.0) at the window end",
+    "interpretation_b_rebalance": "on a rebalance date in case b the trades are solved by fixed-point iteration so that, after that day's costs AND tax, holdings equal the target weights of the post-cost, post-tax NAV (cash included when the target has cash). On P4 exits the tax is paid from the sale proceeds.",
+    "path_metrics": "volatility, Sharpe, max drawdown, worst 12 months, turnover and actions are computed on the case-a (pre-tax) daily NAV path, which is also the case-c path before the final tax. CAGR and final NAV are reported for a, b and c. Case-b max drawdown is additionally recorded in the JSON for information."
+  },
+
+  "metrics": {
+    "cagr": "(final_nav / 1.0)^(365.25 / calendar days from entry close to end close) - 1, after the final sale, costs and the tax case",
+    "volatility": "std of weekly simple returns * sqrt(52); weekly = NAV at Sunday close (= Monday 00:00 UTC) to the next Sunday close, complete weeks inside [entry day, end day] only",
+    "sharpe": "mean(weekly) / std(weekly) * sqrt(52), risk-free 0; constant-cash series Sharpe = 0",
+    "max_drawdown": "min over days of NAV_t / max_{s<=t} NAV_s - 1 on daily NAV (running max starts at 1.0 before the entry trade); peak and trough dates reported",
+    "worst_12m": "min over days t with t-365 days >= entry day of NAV_t / NAV_{t-365} - 1 (daily NAV, as DEV-037); end date reported",
+    "turnover_per_year": "sum over trades of |traded notional| / NAV just before the trade, divided by window years (both legs counted). Reported twice: total (including entry and final sale) and rebalance-only (excluding them)",
+    "actions_per_year": "number of dates with at least one trade, excluding the entry and the final sale (so buy-and-hold = 0), divided by window years; total trade dates also reported"
+  },
+
+  "table_A": {
+    "P1": {"assets": {"BTC": 1.0}, "rebalance": "none"},
+    "P2-N": {"assets": {"BTC": 0.7, "ETH": 0.3}, "rebalance": "none"},
+    "P2-Q": {"assets": {"BTC": 0.7, "ETH": 0.3}, "rebalance": "calendar: first Monday 00:00 UTC of Jan, Apr, Jul, Oct, trade to target at the Sunday close"},
+    "P2-T": {"assets": {"BTC": 0.7, "ETH": 0.3}, "rebalance": "threshold: every Monday 00:00 UTC at the Sunday close, if BTC weight < 0.60 or > 0.80 trade back to exactly 0.70/0.30"},
+    "P3-N": {"assets": {"BTC": 0.5, "ETH": 0.5}, "rebalance": "none"},
+    "P3-Q": {"assets": {"BTC": 0.5, "ETH": 0.5}, "rebalance": "calendar as P2-Q"},
+    "P3-T": {"assets": {"BTC": 0.5, "ETH": 0.5}, "rebalance": "threshold: BTC weight < 0.40 or > 0.60, weekly Monday check"},
+    "P4": {"base": "P1 (as the task specifies)", "exit": "at a Monday 00:00 UTC check (Sunday close), if NAV <= 0.70 * running peak NAV, sell everything to cash", "re_entry": "re-buy the base weights at the first Monday check where the base's shadow NAV (BTC close) >= 1.20 * its lowest Monday-check value since the exit (the exit check included); running peak resets to NAV at re-entry", "interpretation": "running peak = max of daily NAV since entry or last re-entry; P4 is a timing reference variant only, no other signal or timing rule is tested"},
+    "P5": {"assets": {"cash": 1.0}, "return": 0.0, "costs": 0.0, "tax": 0.0},
+    "interpretation": "a scheduled rebalance check that falls on the entry day or on/after the end day is skipped (the entry already holds target weights; the end day is the final sale)"
+  },
+
+  "table_B": {
+    "crypto_share": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+    "split_btc_eth": [[1.0, 0.0], [0.7, 0.3], [0.5, 0.5]],
+    "definition": "target weights BTC = share * split_btc, ETH = share * split_eth, cash = 1 - share at 0% return",
+    "rebalance": "as DEV-037: at the close of the last calendar day of every month trade back to the target weights (skipped when that day is the window end day)",
+    "no_other_mixes": true
+  },
+
+  "limits": {
+    "drawdown_limits": [0.20, 0.30, 0.40],
+    "rule": "for each split, window and limit L: the largest crypto share in the grid whose case-a max_drawdown >= -L; NONE if no share qualifies",
+    "eth_vs_btc_comparison": "for each window and limit L, the row at the largest share within L for each split is listed side by side (share, max DD, CAGR a/b/c, Sharpe). Also, for every 70/30 and 50/50 row, the BTC-only row (100/0 split) with the closest max drawdown is listed with its CAGR a/b/c and Sharpe. Description only, no winner is declared.",
+    "caveat_required": "Simulated history only. Future drawdowns can be deeper than any historical one. ETH has a short history (Binance ETHUSDT from 2017-08; one full bear market before 2022). The 26% tax rate is a placeholder."
+  },
+
+  "reconciliation": {
+    "FU-2": "report peak and trough dates and depth of BTC's largest drawdown in 2018 and in 2021-22 from daily BTCUSDT closes, both inside the window (running max from the entry day) and from the all-time high in the data",
+    "P1_vs_DEV-025_DEV-024": "compare P1 case-a CAGR, net total, vol, Sharpe and max DD with DEV-024 BTC_BH (0.2% and 0.5% round trip) and the DEV-025 interpolated 0.30% figures (+269.6% / +26.7%, after-tax +199.5% / +19.8%); explain each difference (window end, weekly vs daily NAV, cost level)"
+  },
+
+  "outputs": ["docs/benchmarks/dev-038-allocation.json", "docs/benchmarks/dev-038-allocation.md"],
+  "change_log": []
+}
