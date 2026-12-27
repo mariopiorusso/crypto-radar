@@ -1,0 +1,114 @@
+{
+ "id": "PR-DEV042-v1",
+ "version": 1,
+ "title": "Pre-registered plan: the unchanged DEV-032 exchange-netflow rule (R4) on ETH, decided on 2018-09..2022-12, replicated on 2023-01..2026-11 (DEV-042)",
+ "status": "FROZEN at commit. Written after the step-1 access check (metadata only: hashes, date ranges, gaps, licence, a flows-only CSV-vs-API vintage comparison) and before any computation that relates ETH flows to any price or return. Any change requires version 2 with the reason in change_log.",
+ "written_utc": "2026-12-27",
+ "authority": "This JSON governs DEV-042. docs/dev-042-results.md reports it; if they disagree, this file wins.",
+ "hash_rule": "SHA-256 of this file's bytes with CRLF normalised to LF, recorded in docs/prereg/dev-042-plan.sha256. The runner refuses to run if the hash differs.",
+ "source_task": "DEV-042: ETH exchange netflow, the unchanged DEV-032 rule on ETH, decided on 2018-2022. Goal G3; projects P02, P05.",
+
+ "step1_access_findings": {
+  "record": "docs/dev-042-step1-access.json (User-Agent research-client/1.0, no personal details)",
+  "community_api": "The keyless Coin Metrics community API still serves FlowInExNtv and FlowOutExNtv for asset eth, frequency 1d, community true. Catalog min_time 2015-07-30, max_time 2026-12-26. Full pull: 4,168 daily rows 2015-07-30..2026-12-26, no missing days, every row status 'flash'. File data/dev042/raw/coinmetrics_eth_flows_api.json, 1,394,352 bytes, SHA-256 d661d68f74f888a7cb2b9e2113047d8d98218dd7b9f09fb3a927ca841c487992.",
+  "csv_file": "https://raw.githubusercontent.com/coinmetrics/data/master/csv/eth.csv, 2,121,732 bytes, SHA-256 46b18f3df967405374b1f6ee8a3d11ee1b7a5b176ac9fb4342caf6bf8648f2cc; flows 2015-07-30..2026-05-23 (3,951 days, no gaps); last commit 2026-05-24 'Update CSV 2026-05-24'.",
+  "licence": "Coin Metrics, Inc, Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0), LICENSE file SHA-256 197c6cdd1642545c2300d4353b1ec4be6a3b888073ad969079c224998cbc0732. Use here is non-commercial research with attribution.",
+  "vintage_check_flows_only": "Unlike BTC in DEV-032 (identical vintages), the ETH CSV (May-2026 vintage) and the API (Dec-2026 vintage) differ on 3,943 of 3,951 common days. Per year the median absolute netflow difference is 15,000-53,000 ETH a day, the same order as the median absolute netflow itself; yearly inflow totals changed by -40% (2024) to +16% (2017). The ETH exchange labels were therefore revised materially between May and December 2026. Recorded in docs/dev-042-step1-access.json (vintage_compare_flows_only, vintage_by_year_flows_only). No prices were read for this comparison.",
+  "prices": "DEV-024 verified Binance spot 1d monthly zips, ETHUSDT and BTCUSDT 2018-01..2026-11 (214 files), each SHA-256 equal to docs/dev-024-file-checksums.csv; file-list SHA-256 8773472c455a446bbd50ddb9a09bdcdc5ca246d875959ab7bd7730f97fa033a1. Total transfer 3,977,266 bytes (cap 30 MB).",
+  "ordering": "No relation between ETH flows and ETH or BTC returns was computed before this plan was committed."
+ },
+
+ "windows": {
+  "deciding": {"from": "2018-09-01", "to_inclusive": "2022-12-31",
+               "start_rule": "2018-09-01, or the first day D on which Z(D-9) has a full 365-value history if that is later. Flows start 2015-07-30, so the full history exists from mid-2016 and the start is 2018-09-01; the runner asserts this and stops if not.",
+               "years": {"2018": ["2018-09-01", "2018-12-31"], "2019": ["2019-01-01", "2019-12-31"], "2020": ["2020-01-01", "2020-12-31"], "2021": ["2021-01-01", "2021-12-31"], "2022": ["2022-01-01", "2022-12-31"]},
+               "use": "confirmatory; run exactly once by `python -m research.netflow_eth.run --window deciding` (lock file + plan hash)."},
+  "replication": {"from": "2023-01-01", "to_inclusive": "2026-11-30",
+                  "years": {"2023": ["2023-01-01", "2023-12-31"], "2024": ["2024-01-01", "2024-12-31"], "2025": ["2025-01-01", "2025-12-31"], "2026": ["2026-01-01", "2026-11-30"]},
+                  "use": "confirmatory; run exactly once by `python -m research.netflow_eth.run --window replication`, after the deciding run (lock file + plan hash). 2026-11 is the last complete Binance monthly file."},
+  "no_other_window": "No development or tuning window: every parameter is copied from DEV-032. The years 2018-2022 have not been used by any netflow test on ETH; DEV-032 used them only for BTC and only descriptively.",
+  "dates": "A 'day' D is a UTC calendar day; windows include both ends."
+ },
+
+ "data": {
+  "flows": "In(d) = FlowInExNtv, Out(d) = FlowOutExNtv (native ETH units) for UTC day d, from the API file above (Dec-2026 vintage) only. The runner refuses to run if its SHA-256 differs.",
+  "flows_csv_vintage_information_only": "The same rule is also run once on the CSV (May-2026) vintage for the deciding window only, at lag 2 and the primary cost, as information about label revisions. It has no verdict, is not in Holm and is not counted as a rule.",
+  "eth_price": "ETHUSDT daily close from the DEV-024 verified zips (column 4; open_time ms before 2025, microseconds from 2025, normalised as in the DEV-023 loader).",
+  "btc_price": "BTCUSDT daily close from the DEV-024 verified zips, for PB1 and BTC hold only.",
+  "storage": "gitignored data/dev042/.",
+  "missing_rule": "A missing flow value makes the signal undefined for that day (see rules.undefined_signal). A missing price inside a window stops the run."
+ },
+
+ "decision_timing": "Copied from DEV-032: the rule is evaluated once per day D at 00:00 UTC using flow values of days <= D-2 only (day D-1's value is published about 02:00 UTC on day D). The state is held during day D (ETH return close(D-1) to close(D)).",
+
+ "features": {
+  "NF": "NF(d) = In(d) - Out(d).",
+  "S7": "S7(d) = NF(d-6) + ... + NF(d). Undefined if any of the 7 values is missing.",
+  "Z": "Z(d) = (S7(d) - mean(H)) / stdev(H), H = {S7(d-j) : j = 1..365}, stdev ddof=1. Undefined unless at least 330 of the 365 values are defined, or if stdev(H) = 0.",
+  "lag": "Primary: decision on day D uses Z(D-2). Robustness (label revisions): Z(D-9)."
+ },
+
+ "rules": {
+  "R4_ETH_exchange_netflow": {"risk_off_when": "Z(D - lag) > 2", "copied_from": "docs/prereg/dev-032-plan.json rules.R4_exchange_netflow, unchanged; only the asset changes from BTC to ETH."},
+  "raw_signal": "raw(D) = OFF if the risk-off condition is true, ON if false; if Z(D - lag) is undefined, raw(D) = current state.",
+  "minimum_stay": "As DEV-032: one causal state path from 2018-03-01 with initial state ON (treated as set on 2018-03-01); on day D, switch if raw(D) differs from the state and D - last_switch_day >= 7. Windows are slices of this single path.",
+  "position": "ON = hold ETH (spot ETHUSDT); OFF = cash (return 0).",
+  "fixed": "Threshold 2, sum window 7, history 365 (min 330), minimum stay 7, lag 2 (robustness 9). No other signal, no combination, no parameter change. Code: research/netflow_regime/core.py (DEV-032) unchanged, applied to ETH flows."
+ },
+
+ "returns_and_costs": {
+  "engine": "As DEV-032 (research/regime_filter/core.py): r(D) = close(D)/close(D-1) - 1 of ETH; strategy s(D) = r(D) if ON else 0, times (1 - c) on each switch day; at window start the strategy pays c if ON and ETH hold pays c once; no exit cost at window end.",
+  "costs": {"primary": 0.002, "secondary": 0.005},
+  "metrics": "net_return, Sharpe (daily, sqrt(365), rf 0), max_drawdown, switches, ON fraction: as DEV-032."
+ },
+
+ "comparators": {
+  "eth_hold": "ETH buy-and-hold over the same days with the same entry cost (the C1-C5 benchmark, as BTC hold was in DEV-032).",
+  "constant_mix": "A constant ETH/cash mix with weight w = the R4 lag-2 ON fraction in that window. Simulated with research/calendar_study/core.py simulate(): buy w at the close of the day before the window, rebalance to w at every month-end close, everything sold at the window-end close, cost c per side on traded notional, cash 0%. For the mix criterion R4 is simulated with the same function (held = state ON), so both sides carry the same entry, switch/rebalance and exit conventions. Sharpe = daily NAV returns, mean/stdev(ddof=1) * sqrt(365).",
+  "btc_hold_pb1": "DEV-025 PB1: 100% BTCUSDT, 0.15% per side on entry and final sale. Reported with the DEV-025 beat rule (net CAGR, weekly Sunday-close Sharpe, max drawdown, Sharpe better in at least 3 of the years) exactly as DEV-032 applied it, with R4 on ETH (lag 2, cost c, plus exit cost c if ON on the last day). Information beside the verdict; not a pass criterion."
+ },
+
+ "statistics": {
+  "bootstrap": "Every p-value and interval uses a block bootstrap. Sharpe test: as DEV-032, one-sided paired circular block bootstrap of Sharpe(R4) - Sharpe(ETH hold) on the window's daily return pairs, block 30, B = 2000, random.Random(seed=20261214), p = (1 + #{diff <= 0}) / (B + 1); its 95% interval is the 2.5% and 97.5% percentiles of the same resampled differences. R4 minus mix: annualised log-return difference with a paired block-bootstrap 95% interval (calendar_study diff_interval, block 30, B 2000, seed 20261227). Drawdown chance: calendar_study chance_dd_over on the window's daily net returns, block 30, 2,000 five-year (1,826-day) paths, seed 20261227.",
+  "holm": "Holm over all rules of this task: one rule (R4 on ETH), so m = 1 and the Holm p equals the raw p. Lag 9, the 0.5% cost and the CSV vintage are robustness checks of the same rule, not extra rules.",
+  "running_total": "Rules tested since DEV-021 before this task: 32 (docs/research-summary-2027-01.md section 2: 23; DEV-040: 5; DEV-041: 4), 0 passes. This task adds 1, giving 33; expected false passes at alpha 0.05 = 0.05 * 33 = 1.65; chance of at least one = 1 - 0.95^33."
+ },
+
+ "verdict": {
+  "scope": "Each window at the primary cost (0.2% per switch). The same evaluation at 0.5% is reported as sensitivity.",
+  "criteria_verbatim_from_DEV032": {
+   "C1_sharpe": "Test-period Sharpe of the strategy > Sharpe of buy-and-hold.",
+   "C2_drawdown": "Strategy max drawdown at least 25% shallower: |MDD_strategy| <= 0.75 * |MDD_bh|.",
+   "C3_return": "If buy-and-hold net return > 0: strategy net return >= 0.70 * buy-and-hold net return. If buy-and-hold net return <= 0: strategy net return > buy-and-hold net return.",
+   "C4_years": "In each test year (2023, 2024, 2025, 2026 Jan-Nov): strategy max drawdown no deeper than buy-and-hold's in that year AND the C3 return condition holds for that year; AND strategy Sharpe > buy-and-hold Sharpe in at least 3 of the 4 years.",
+   "C5_p": "Bootstrap p < 0.05 (single test; DEV-023 used the Holm-adjusted p across its 3 rules)."
+  },
+  "application_to_ETH": "Buy-and-hold = ETH hold; 'test period' = the window being evaluated. C4 years: the window's years listed above. Replication has 4 years, so 'at least 3 of the 4' applies unchanged. The deciding window has 5 periods (2018 Sep-Dec plus 2019-2022); the same 75% share is applied as 'at least 4 of the 5' (ceil(0.75 * 5)). C5 uses the Holm p over this task's rules (m = 1, equal to the raw p).",
+  "extra_criteria_from_task": {
+   "C6_mix": "R4 (lag 2) Sharpe > Sharpe of the constant ETH/cash mix with the same average exposure (comparators.constant_mix), same window and cost.",
+   "C7_lag9_sign": "Sharpe(R4 at lag 9) - Sharpe(ETH hold) has the same sign as at lag 2, i.e. > 0."
+  },
+  "spells": "Copied from DEV-032: a risk-off spell is a maximal run of OFF days intersecting the window (a spell already running at the window start counts). If a window has fewer than 5 risk-off spells (lag 2), that window cannot PASS: it is INCONCLUSIVE if C1-C7 all hold, otherwise FAIL.",
+  "window_result": "PASS if C1-C7 all hold and spells >= 5; INCONCLUSIVE if C1-C7 all hold and spells < 5; FAIL otherwise.",
+  "overall": "PASS only if both windows PASS. If exactly one window passes, INCONCLUSIVE (task rule: a pass in only one window is INCONCLUSIVE). If neither passes: INCONCLUSIVE if either window is INCONCLUSIVE, otherwise FAIL.",
+  "meaning_of_pass": "A pass on history is only a candidate for a forward paper test; never real money. The flow history is not point-in-time (see caveat), so even a PASS cannot be taken at face value."
+ },
+
+ "reported_descriptives": {
+  "per_year_table": "Per window year: R4 lag 2, ETH hold and R4 lag 9 net return, Sharpe and max drawdown at 0.2%; plus the constant mix and BTC hold returns per year.",
+  "spell_table": "Per risk-off spell (lag 2): first and last OFF day, length, trigger Z, ETH return over the spell, ETH max drawdown inside it and ETH return over the 30 days after it (DEV-032 spell_detail on ETH closes).",
+  "tax_view": "Before-tax and after-tax totals for R4 (lag 2, 0.2%), the constant mix, ETH hold and BTC hold (0.15% per side) using calendar_study simulate() with the 'flat 31% tax parameter': 31% on realised gains (average cost incl. buy cost), losses carried forward, everything sold at the window end. It is a runner parameter only.",
+  "planning_limit": "Owner planning limit (decided 2026-12-27): at most a 5% chance of a fall deeper than 30% over 5 years. Reported for R4, the mix, ETH hold and BTC hold in each window (statistics.bootstrap); reported, not a pass criterion.",
+  "caveat": "Coin Metrics exchange address labels are revised after the fact, so the flow history is NOT point-in-time: the values used for past decisions may not be what was knowable then. For ETH the May-2026 and December-2026 vintages already differ materially (step 1). Lag 9 and the CSV-vintage run are partial checks only."
+ },
+
+ "procedure": [
+  "1. Step-1 access check (done; metadata and flows-only vintage comparison): docs/dev-042-step1-access.json.",
+  "2. Commit this file and record its SHA-256 (LF-normalised) in docs/prereg/dev-042-plan.sha256 before any evaluation.",
+  "3. Deciding run exactly once (--window deciding): refuses to start if the plan or input hashes differ or the lock/results file exists; saves partial results after each variant; final docs/dev-042-deciding-results.json.",
+  "4. Replication run exactly once (--window replication): same guards; final docs/dev-042-replication-results.json.",
+  "5. Summary docs/dev-042-results.json and docs/dev-042-results.md with verdicts, comparisons, p-values, intervals, per-year table, spells, tax view, planning limit, Holm, running total, caveat and ranked next steps."
+ ],
+
+ "change_log": []
+}
