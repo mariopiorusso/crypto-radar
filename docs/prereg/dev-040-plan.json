@@ -1,0 +1,93 @@
+{
+  "id": "PR-DEV040-v1",
+  "task": "DEV-040",
+  "created_utc": "2026-12-27",
+  "kind": "Pre-registered historical test of five buy-the-dip rules (D0-D4) on BTC. A PASS on history is only a candidate for a forward paper test; nothing here is a trade instruction, no real money.",
+  "question": "Does buying BTC after a sharp fall earn more than holding BTC for the same time, and does free information (fear, geopolitical shocks, funding, year-end) separate good dips from bad ones?",
+  "written_before": "any post-dip return, trade return, strategy return or benchmark return of this task was computed. Before writing this file only the inputs were downloaded and checked: checksums, row counts, first/last day, gaps, column names and the GPR file timestamp (docs/dev-040-step1-access.json). Earlier public results in docs/ (DEV-021..DEV-039) are known.",
+
+  "data": {
+    "access_record": "docs/dev-040-step1-access.json (URL, bytes, SHA-256 of every input; the runner refuses to compute if any file differs)",
+    "btc_price": "Coin Metrics community API PriceUSD, asset btc, frequency 1d (free, keyless). Row dated D = reference price at 00:00 UTC of D+1, i.e. the close of day D. 6,006 rows 2010-07-18..2026-12-26, no gaps.",
+    "eth_price": "same source, asset eth, 4,159 rows 2015-08-08..2026-12-26, no gaps (information-only repeat)",
+    "fear_greed": "https://api.alternative.me/fng/?limit=0&format=json (free, keyless, as DEV-023). Row timestamp = 00:00 UTC of day d. 3,248 rows 2018-02-01..2026-12-27; gaps 2018-04-14..16 and 2024-10-26.",
+    "funding": "Binance USD-M BTCUSDT funding: fapi.binance.com/fapi/v1/fundingRate for 2019-09-10..2019-12-31 (monthly archive starts 2020-01, as DEV-023) and data.binance.vision monthly fundingRate zips 2020-01..2026-11, each matching its published .CHECKSUM. Funding interval 8 h throughout.",
+    "gpr": "Caldara-Iacoviello daily Geopolitical Risk index, https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.dta (free, keyless), variable GPRD by DAY (YYYYMMDD). 15,330 rows 1985-01-01..2026-12-21; file timestamp 21 Dec 2026 10:01.",
+    "dropped_sources": "none: all four sources were reachable, so no rule is dropped"
+  },
+
+  "publication_and_lag": {
+    "decision_time": "the close of day D (00:00 UTC of D+1). Every input must have been published before that moment.",
+    "price": "row D is the close itself; the dip uses rows D and D-7 only",
+    "fear_greed": "the value timestamped D is published at about 00:00 UTC of D, a full day before the decision; D1 uses FG(D). The row timestamped D+1 is NOT used (published at the decision moment). Missing FG(D) means D1 is false that day.",
+    "funding": "a settlement is known at its funding time. D3 uses settlements with funding time in [close-72h, close), i.e. the nine 8-hourly settlements from 00:00 UTC D-2 to 16:00 UTC D. The settlement at the close itself is excluded. Fewer than 7 settlements in the window means D3 is false that day.",
+    "gpr": "the site states the daily file is updated every Monday (next business day if a federal holiday); the 2026-12-21 file contains values up to 2026-12-21. Rule: at decision day D let M = the latest Monday with M <= D-1; the latest usable GPR day is A = M-1 (the Sunday). This covers a one-day holiday shift and avoids the preliminary Monday value. Effective lag of the newest value: 2 to 8 days.",
+    "gpr_vintage_caveat": "the GPR file is today's vintage; the site says recent values are preliminary and older values can be revised slightly, and older daily vintages were not used. Values early in the windows were not published in real time in this form. This is a known limit, reported in the results; it cannot be fixed with free data in one run."
+  },
+
+  "definitions": {
+    "close": "P(D) = PriceUSD row D. Missing rows: none in the windows; if any were missing the rule is false that day and trades use the next available close (not expected).",
+    "dip": "R7(D) = P(D)/P(D-7) - 1 <= -0.10 (7-day return at the daily close, -10% or worse)",
+    "D0": "every dip day D",
+    "D1": "dip and FG(D) <= 20",
+    "D2": "dip and G7(A) > Q95(A), where G7(x) = mean of GPRD over days x-6..x (all 7 present, else false), A = latest usable GPR day for D (see gpr lag), Q95(A) = 95th percentile (linear interpolation between order statistics, numpy 'linear' convention) of {G7(x): x = A-365..A-1} (at least 300 defined values, else false)",
+    "D3": "dip and mean of the funding settlements in [close-72h, close) < 0 (at least 7 settlements)",
+    "D4": "dip and D falls between 15 November and 31 December inclusive (tax-loss selling season)",
+    "trade": "signal at the close of day S -> buy at the close of S+1 -> sell at the close of S+15 (hold 14 days). No new entry while holding: the next signal day considered is S+15 (a signal on the exit day may start a new trade at S+16). Cash at 0% otherwise. One trade = one position, 100% of NAV.",
+    "window_membership": "a trade belongs to a window if its signal day S is in the window and its exit day S+15 is on or before the window's last day; a signal that would exit after the window end is not taken and the scan continues",
+    "cost": "round trip 0.3% (0.15% per side) for the decision; 0.6% (0.3% per side) for criterion (d). Net trade return = (1-c/2)^2 * P(S+15)/P(S+1) - 1 with c the round trip",
+    "benchmark_14d": "mean over all days t of the window with t+14 also in the window of P(t+14)/P(t) - 1 (average 14-day BTC return, overlapping, no cost)",
+    "daily_nav": "strategy daily return = held: P(t)/P(t-1)-1 on days S+2..S+15, with the entry side cost charged on day S+1 and the exit side cost on day S+15; 0 otherwise. Window NAV starts at 1 at the close before the window's first day.",
+    "equal_exposure_mix": "constant mix with BTC weight w = share of window days on which the strategy holds BTC (day t counts as held if t in S+2..S+15 of a trade). Starts at weight w at the window start paying 0.15% on the BTC bought, rebalanced to w at every month-end close paying 0.15% on traded notional; rest cash at 0%.",
+    "PB1": "100% BTC bought at the close before the window start (0.15% cost), held to the window end",
+    "sharpe": "mean of daily returns / standard deviation (sample) x sqrt(365), risk-free 0",
+    "drawdown": "max over days of 1 - NAV_t / max_{s<=t} NAV_s on the daily NAV (start NAV 1 included)"
+  },
+
+  "windows": {
+    "development": {"start": "2018-02-01", "end": "2021-12-31", "rules": ["D0", "D1", "D2", "D3", "D4"], "D3_note": "D3 can only fire from 2019-09-13 (first full 72 h of funding)", "use": "run once to check the code; reported, never used to change any rule"},
+    "test": {"start": "2022-01-01", "end": "2026-11-30", "halves": [["2022-01-01", "2024-06-15"], ["2024-06-16", "2026-11-30"]], "half_membership": "by signal day", "rules": ["D0", "D1", "D2", "D3", "D4"], "use": "run once; the only window that decides the verdict"},
+    "replication": {"start": "2012-01-01", "end": "2017-12-31", "rules": ["D0", "D2", "D4"], "use": "run once; reported, cannot rescue a failed test (D1 and D3 have no data there)"},
+    "eth_information": {"windows": ["development (2018-02-01..2021-12-31)", "test (2022-01-01..2026-11-30)"], "rules": ["D0", "D1", "D2", "D3", "D4"], "definition": "dip, trades and benchmarks use ETH PriceUSD; FG, GPR and BTCUSDT funding unchanged (no ETH funding downloaded)", "use": "information only, no verdict, not counted in Holm"}
+  },
+
+  "statistics": {
+    "excess": "X_i = net trade return_i (0.3% round trip) - benchmark_14d, trades in time order",
+    "bootstrap": "moving block bootstrap (non-circular) over the time-ordered trade list: block length 3 trades, blocks drawn uniformly from start positions 0..n-3, concatenated and truncated to n; 10,000 resamples; Python random.Random(4040 + rule index 0..4) for the test window, seed 4140 + index for development, 4240 + index for replication, 4340 + index for ETH dev and 4440 + index for ETH test. If n < 3 no p-value is computed.",
+    "p_value": "one-sided p = (1 + #{b: mean_b(X) - mean(X) >= mean(X)}) / (1 + 10,000), the centred bootstrap test of mean excess <= 0",
+    "interval": "95% percentile interval of the bootstrap means (2.5% and 97.5%, nearest rank) for the mean net return and the mean excess",
+    "holm": "Holm step-down over the five test-window p-values (D0..D4); adjusted p = running max of (5 - rank + 1) x p, capped at 1. This is the 'Holm p' of criterion (a).",
+    "difference_from_D0": "for D1..D4: mean net(Dk) - mean net(D0) on the test window, with a 95% interval from independent block bootstraps of the two trade lists (same block rule, seeds 5040 + k); reported, not a pass criterion",
+    "sharpe_interval": "for criterion (c) information: 95% interval of Sharpe(rule) - Sharpe(mix) from a moving block bootstrap of the paired daily returns, block 30 days, 2,000 resamples, seed 6040 + rule index",
+    "planning_limit": "owner planning limit (decided 2026-12-27): at most a 5% chance of a fall deeper than 30% over 5 years. Reported per rule: chance that max drawdown > 30% over 1,826 days in a moving block bootstrap of the rule's test-window daily net returns (block 30 days, 2,000 paths, seed 7040 + rule index), beside PB1's chance from the same procedure (seed 7039)"
+  },
+
+  "pass_criteria_verbatim": "Pass criteria, fixed now, at 0.3% round trip: (a) mean net return per trade above the average 14-day BTC return of the same window, Holm p < 0.05 over the rules; (b) positive net mean in both test halves; (c) whole-period Sharpe above a constant BTC/cash mix with the same average exposure, and drawdown no deeper; (d) still positive at 0.6%. Fewer than 20 separate test trades means INCONCLUSIVE, never PASS. For D1 to D4 also report the difference from D0. Report BTC hold (PB1) beside every rule.",
+  "pass_criteria_operational": {
+    "a": "mean(X) > 0 and Holm-adjusted p < 0.05 (test window, 0.3% round trip)",
+    "b": "mean net trade return (0.3%) > 0 in each test half, by signal day; a half with no trade fails",
+    "c": "Sharpe(rule daily NAV) > Sharpe(equal-exposure mix) and max drawdown(rule) <= max drawdown(mix), test window, 0.3% round trip",
+    "d": "mean net trade return at 0.6% round trip minus benchmark_14d > 0 (the excess of (a) stays positive at double cost; point estimate)",
+    "verdict": "n_test_trades < 20 -> INCONCLUSIVE (whatever a-d say). Otherwise PASS if a, b, c and d all hold, else FAIL. PASS means candidate for a forward paper test only.",
+    "interpretation_note": "'still positive at 0.6%' is read as the excess over the 14-day benchmark staying above zero, the stricter of the two readings (the other being net mean > 0); both figures are reported."
+  },
+
+  "income_view": {
+    "per_rule_and_window": "trades per year; share of days invested; yearly return after cost before tax and after tax (calendar years, by the daily NAV; partial first/last years labelled); worst calendar year; longest losing spell as (i) most consecutive losing trades and (ii) longest number of days the NAV stayed below its previous peak",
+    "tax": "flat 31% tax parameter (rate 0.31, a parameter of the runner): at each exit the realised gain or loss of the trade (proceeds after cost minus purchase amount including cost) is netted against losses carried forward; a remaining gain is taxed at the rate and the tax is paid from NAV that day; a net loss is carried forward without limit inside the window; unused losses lapse at the window end. Every figure is also shown before tax.",
+    "naming": "in every file the tax is called only 'flat 31% tax parameter'"
+  },
+
+  "untested_by_design": ["other dip thresholds (-5%, -15%, -20%)", "other look-back lengths (3, 14, 30 days)", "other holding periods (7, 30, 60 days)", "other fear, GPR, funding or calendar thresholds", "position sizing, scaling in, stop losses", "other coins as the traded asset (ETH is information only)", "intraday entry"],
+
+  "multiple_testing_count": {
+    "rules_before_this_task_since_DEV021": 23,
+    "source": "docs/research-summary-2027-01.md section 2 (DEV-037, DEV-038, DEV-039 were descriptive and tested no rule)",
+    "this_task_counted": 5,
+    "total_after": 28,
+    "expected_false_passes_at_0_05": 1.4,
+    "note": "development, replication and ETH runs are not counted as separate rules"
+  },
+
+  "integrity": "the runner refuses to compute if the plan bytes differ from docs/prereg/dev-040-plan.sha256 or any input differs from docs/dev-040-step1-access.json. Each window is run once; results are written to docs/dev-040-results.json; no rule, threshold, window or criterion may change after this file is committed."
+}
